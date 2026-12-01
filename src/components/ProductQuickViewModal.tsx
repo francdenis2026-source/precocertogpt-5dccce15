@@ -79,7 +79,8 @@ export function ProductQuickViewModal({ product, onClose }: { product: Product; 
   };
 
   return (
-    <div className="pqv-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    // Toque ou clique na área escura fora da janela fecha o modal (pointerdown cobre mouse, toque e caneta).
+    <div className="pqv-overlay" role="presentation" onPointerDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <section ref={dialogRef} className="pqv-dialog" role="dialog" aria-modal="true" aria-labelledby="pqv-title">
         <div className="pqv-hero">
           <div className="pqv-hero-top">
