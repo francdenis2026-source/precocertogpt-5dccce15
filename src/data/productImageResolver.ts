@@ -128,6 +128,8 @@ const NON_PRODUCT_IMAGE_MARKERS = [
   "categoria-",
   "product-default",
   "sem-imagem",
+  // Foto de açúcar Itamarati que estava gravada no cadastro do Leite UHT Ninho 1L.
+  "bemol.vtexassets.com/arquivos/ids/170739-",
 ];
 
 /**
