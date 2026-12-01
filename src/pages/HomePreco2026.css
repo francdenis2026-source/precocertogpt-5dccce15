@@ -485,3 +485,12 @@ html[data-theme="dark"] .ph .ph-hero__search .pc26-live-search__icon { color: #0
 .ph-list-promo__copy svg { width: 28px; height: 28px; flex: none; color: var(--ph-save-ink); }
 .ph-list-promo h2 { margin: 0; font-size: 1.2rem; font-weight: 800; text-wrap: balance; }
 .ph-list-promo p { margin: 4px 0 0; color: var(--ph-muted); max-width: 60ch; }
+
+/* Celular no modo escuro: o texto do hero fica sobre a superfície escura (a foto vira faixa no topo),
+   então a tinta precisa ser clara. As regras acima fixam tinta escura para o hero com foto de fundo. */
+@media (max-width: 860px) {
+  html[data-theme="dark"] .ph .ph-hero { --ph-hero-ink: #eef3f7; --ph-hero-muted: #a9b8c4; }
+  html[data-theme="dark"] .ph .ph-hero h1 span { color: #4fd39a !important; -webkit-text-fill-color: #4fd39a !important; }
+  html[data-theme="dark"] .ph .ph-hero .ph-hero__place { color: #6fe0ad !important; background: rgba(52, 201, 138, .14) !important; }
+  html[data-theme="dark"] .ph .ph-hero .ph-hero__quick a { color: #eef3f7 !important; background: var(--ph-surface-2) !important; border-color: var(--ph-line) !important; }
+}

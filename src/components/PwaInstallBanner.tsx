@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Download, X } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { type InstallPromptEvent, clearCapturedInstallPrompt, getCapturedInstallPrompt } from "../lib/pwaInstall";
 
 function isStandalone() {
@@ -18,6 +19,8 @@ const DISMISS_KEY = "pc-pwa-banner-dismissed";
 export function PwaInstallBanner() {
   const [promptEvent, setPromptEvent] = useState<InstallPromptEvent | null>(null);
   const [visible, setVisible] = useState(false);
+  // Na home o banner completo (InstallAppBanner) já explica e oferece a instalação.
+  const isHome = useLocation().pathname === "/";
 
   useEffect(() => {
     if (isStandalone()) return;
@@ -59,7 +62,7 @@ export function PwaInstallBanner() {
     try { sessionStorage.setItem(DISMISS_KEY, "1"); } catch { /* ignora */ }
   };
 
-  if (!visible) return null;
+  if (!visible || isHome) return null;
   return (
     <div className="pc-pwa-banner" role="region" aria-label="Instalar aplicativo PreçoCerto">
       <span className="pc-pwa-banner__icon"><Download aria-hidden="true" /></span>
