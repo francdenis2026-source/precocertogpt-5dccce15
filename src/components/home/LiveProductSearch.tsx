@@ -280,7 +280,7 @@ export function LiveProductSearch({
                         style={
                           {
                             "--pc26-store-accent":
-                              product.storeColor || "#2563eb",
+                              product.storeColor || "#6b2e9e",
                           } as CSSProperties
                         }
                       >

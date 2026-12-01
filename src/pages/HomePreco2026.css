@@ -1,19 +1,22 @@
 /* Home "resposta de preço" (2026). Tokens próprios, escopo .ph — não depende
    das camadas históricas pcx/nx/pc26 além do Header/Footer/busca reaproveitados. */
 .ph {
-  --ph-canvas: #f5f7f9;
+  --ph-canvas: #f7f5fa;
   --ph-surface: #ffffff;
-  --ph-surface-2: #eef2f5;
-  --ph-ink: #0f1d2a;
-  --ph-muted: #5a6a78;
-  --ph-line: #e1e7ec;
+  --ph-surface-2: #f2ecf8;
+  --ph-ink: #1f1430;
+  --ph-muted: #5d5470;
+  --ph-line: #e2dbec;
   --ph-save: #0b8a55;
   --ph-save-soft: #e3f5ec;
   --ph-save-ink: #06603b;
-  --ph-band: #0f2a3d;
-  --ph-band-ink: #eaf3f9;
-  --ph-band-muted: #a9c0cf;
+  --ph-band: #2b0f3d;
+  --ph-band-ink: #f5eefb;
+  --ph-band-muted: #c0a8d2;
   --ph-shadow: 0 1px 2px rgba(15, 29, 42, .06), 0 8px 24px -12px rgba(15, 29, 42, .18);
+  --ph-gold: #e3a008;
+  --ph-gold-ink: #8a5a00;
+  --ph-gold-soft: #fff3d4;
   --ph-radius: 16px;
   min-height: 100vh;
   background: var(--ph-canvas);
@@ -22,16 +25,19 @@
   font-variant-numeric: tabular-nums;
 }
 html[data-theme="dark"] .ph {
-  --ph-canvas: #0d151c;
-  --ph-surface: #15212b;
-  --ph-surface-2: #1c2a35;
-  --ph-ink: #ecf2f6;
-  --ph-muted: #9fb0bd;
-  --ph-line: #253542;
+  --ph-gold: #f0b429;
+  --ph-gold-ink: #ffd27a;
+  --ph-gold-soft: rgba(240, 180, 41, .14);
+  --ph-canvas: #140d1c;
+  --ph-surface: #1e1429;
+  --ph-surface-2: #281a36;
+  --ph-ink: #f5f0fa;
+  --ph-muted: #b5a8c6;
+  --ph-line: #38294a;
   --ph-save: #34c98a;
   --ph-save-soft: rgba(52, 201, 138, .14);
   --ph-save-ink: #6fe0ad;
-  --ph-band: #102e44;
+  --ph-band: #22102f;
   --ph-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px -14px rgba(0, 0, 0, .6);
 }
 .ph ::selection { background: var(--ph-save); color: #fff; }

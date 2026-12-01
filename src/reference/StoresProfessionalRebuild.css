@@ -67,10 +67,10 @@
    das que já têm logo. */
 .ref-stores-page .ref-store-card__select>i{
   width:48px;height:48px;border-radius:11px;transition:transform .18s cubic-bezier(.2,.8,.2,1);
-  background:color-mix(in srgb,var(--pc-store-tint,var(--pc-primary,#2563eb)) 14%,var(--pc-surface,#fff))!important;
-  border:1px solid color-mix(in srgb,var(--pc-store-tint,var(--pc-primary,#2563eb)) 26%,var(--pc-border,#e2e8f0));
+  background:color-mix(in srgb,var(--pc-store-tint,var(--pc-primary,#6b2e9e)) 14%,var(--pc-surface,#fff))!important;
+  border:1px solid color-mix(in srgb,var(--pc-store-tint,var(--pc-primary,#6b2e9e)) 26%,var(--pc-border,#e2e8f0));
 }
-.ref-stores-page .ref-store-card__select>i>svg{width:21px!important;height:21px!important;color:var(--pc-store-tint,var(--pc-primary,#2563eb))!important;background:none!important}
+.ref-stores-page .ref-store-card__select>i>svg{width:21px!important;height:21px!important;color:var(--pc-store-tint,var(--pc-primary,#6b2e9e))!important;background:none!important}
 /* 4 lojas (Kelly Burgueria, Comércio Bons Amigos, Panificadora Bandeira,
    Recanto da Carne) têm o arquivo de logo desenhado pequeno, dentro de um
    selo/crachá circular com bastante margem transparente ao redor — ao lado
@@ -80,10 +80,10 @@
 /* Mesmo tratamento na lista de lojas favoritas — o card é o mesmo
    componente, reaproveitado de /estabelecimentos. */
 .pc-favorites-page .ref-store-card__select>i{
-  background:color-mix(in srgb,var(--pc-store-tint,var(--pc-primary,#2563eb)) 14%,var(--pc-surface,#fff))!important;
-  border:1px solid color-mix(in srgb,var(--pc-store-tint,var(--pc-primary,#2563eb)) 26%,var(--pc-border,#e2e8f0));
+  background:color-mix(in srgb,var(--pc-store-tint,var(--pc-primary,#6b2e9e)) 14%,var(--pc-surface,#fff))!important;
+  border:1px solid color-mix(in srgb,var(--pc-store-tint,var(--pc-primary,#6b2e9e)) 26%,var(--pc-border,#e2e8f0));
 }
-.pc-favorites-page .ref-store-card__select>i>svg{color:var(--pc-store-tint,var(--pc-primary,#2563eb))!important;background:none!important}
+.pc-favorites-page .ref-store-card__select>i>svg{color:var(--pc-store-tint,var(--pc-primary,#6b2e9e))!important;background:none!important}
 .pc-favorites-page .ref-store-card__select>i>img.ref-store-logo--tight{transform:scale(1.32)}
 .ref-stores-page .ref-store-card__select>span{gap:3px}
 .ref-stores-page .ref-store-card__select small{color:var(--pc-green-strong);font-size:9px;font-weight:800;letter-spacing:.07em}

@@ -103,9 +103,9 @@ html body .ref-page .pqv-hero-copy h2{color:#fff!important}
 .pqv-footer-price{display:grid;gap:1px}
 .pqv-footer-price small{color:var(--pc-muted,#52647a);font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.04em}
 .pqv-footer-price strong{font-family:var(--pc-font-display,"Manrope Variable",Manrope,system-ui,sans-serif);font-size:19px;color:var(--pc-ink,#14213d);font-variant-numeric:tabular-nums;white-space:nowrap}
-.pqv-footer-add{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;background:var(--pc-green,#2563eb);color:#fff;font-size:13px;font-weight:850;cursor:pointer;transition:background-color .15s ease,transform .15s ease}
+.pqv-footer-add{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;background:var(--pc-green,#6b2e9e);color:#fff;font-size:13px;font-weight:850;cursor:pointer;transition:background-color .15s ease,transform .15s ease}
 .pqv-footer-add svg{width:16px;height:16px}
-@media(hover:hover) and (pointer:fine){.pqv-footer-add:hover{background:color-mix(in srgb,var(--pc-green,#2563eb) 84%,black);transform:translateY(-1px)}}
+@media(hover:hover) and (pointer:fine){.pqv-footer-add:hover{background:color-mix(in srgb,var(--pc-green,#6b2e9e) 84%,black);transform:translateY(-1px)}}
 
 .pqv-dialog :is(button,a):focus-visible{outline:3px solid var(--pc-gold,#b77918);outline-offset:2px}
 

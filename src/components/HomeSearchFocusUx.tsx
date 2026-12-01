@@ -71,14 +71,14 @@ function injectStyles() {
       margin: 0 !important;
       border-radius: 12px !important;
       border: 0 !important;
-      background: #2563eb !important;
+      background: #6b2e9e !important;
       color: #ffffff !important;
       font-weight: 700 !important;
       box-shadow: none !important;
     }
 
     body.pc-home-search-focus .hero-actions .search-combo__button:hover {
-      background: #1d4ed8 !important;
+      background: #5b2185 !important;
       transform: none !important;
     }
 

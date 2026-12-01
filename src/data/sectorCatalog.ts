@@ -232,7 +232,7 @@ async function mergeRealEstablishments(catalog: CatalogPayload): Promise<Catalog
       slug,
       name,
       neighborhood: row.neighborhood?.trim() || "—",
-      color: row.brand_color || "#1473E6",
+      color: row.brand_color || "#6b2e9e",
       kind: row.kind || "",
       address: addressText(row.address),
       logoUrl: row.logo_url || undefined,

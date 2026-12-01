@@ -15,7 +15,7 @@
   justify-content: center;
   padding: clamp(16px, 3vw, 32px);
   background:
-    radial-gradient(640px 420px at 10% 0%, color-mix(in srgb, var(--px-brand, #2563eb) 6%, transparent), transparent 60%),
+    radial-gradient(640px 420px at 10% 0%, color-mix(in srgb, var(--px-brand, #6b2e9e) 6%, transparent), transparent 60%),
     var(--px-surface-soft, #f7f8fa);
   color: var(--px-ink, #14181d);
 }
@@ -29,7 +29,7 @@
 .mo-head > a svg { width: 15px; height: 15px; }
 .mo-head > a:hover { color: var(--px-ink, #14181d); }
 .mo-head > div { margin: 12px 0 16px; max-width: 640px; }
-.mo-head span, .mo-title span { font-size: 11px; letter-spacing: 0.1em; font-weight: 900; color: var(--px-brand, #2563eb); }
+.mo-head span, .mo-title span { font-size: 11px; letter-spacing: 0.1em; font-weight: 900; color: var(--px-brand, #6b2e9e); }
 .mo-head h1 { font-family: var(--pc-font-display, "Manrope Variable", Manrope, sans-serif); font-size: clamp(24px, 3vw, 32px); line-height: 1.12; letter-spacing: -0.03em; margin: 6px 0 6px; color: var(--px-ink, #14181d); }
 .mo-head p, .mo-title p { color: var(--px-muted, #5f6b78); line-height: 1.5; margin: 0; font-size: 13.5px; }
 
@@ -53,7 +53,7 @@
   display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%;
   background: var(--px-surface-soft, #f7f8fa); color: var(--px-muted, #5f6b78); font-size: 12px; font-weight: 800; flex: 0 0 auto;
 }
-.mo-steps > div.active b { background: var(--px-brand, #2563eb); color: var(--px-brand-ink, #fff); }
+.mo-steps > div.active b { background: var(--px-brand, #6b2e9e); color: var(--px-brand-ink, #fff); }
 .mo-steps > div.done b { background: var(--px-ink, #14181d); color: var(--px-surface, #fff); }
 .mo-steps span { display: grid; min-width: 0; }
 .mo-steps strong { font-size: 12.5px; color: var(--px-ink, #14181d); }
@@ -62,12 +62,12 @@
   border-top: 1px solid var(--px-line, #e2e7ec); margin: 8px 0 0; padding: 10px 6px 2px;
   display: flex; gap: 7px; font-size: 11px; line-height: 1.4; color: var(--px-muted, #5f6b78);
 }
-.mo-steps > p svg { width: 14px; height: 14px; flex: none; color: var(--px-brand, #2563eb); }
+.mo-steps > p svg { width: 14px; height: 14px; flex: none; color: var(--px-brand, #6b2e9e); }
 
 .mo-card { padding: clamp(16px, 2.4vw, 24px); }
 .mo-card form { display: grid; gap: 12px; }
 .mo-title { display: flex; gap: 11px; margin-bottom: 2px; }
-.mo-title > svg { width: 32px; height: 32px; padding: 7px; border-radius: 10px; background: var(--px-brand-soft, rgba(37,99,235,.1)); color: var(--px-brand, #2563eb); flex: none; }
+.mo-title > svg { width: 32px; height: 32px; padding: 7px; border-radius: 10px; background: var(--px-brand-soft, rgba(37,99,235,.1)); color: var(--px-brand, #6b2e9e); flex: none; }
 .mo-title h2 { font-size: 19px; margin: 2px 0 3px; letter-spacing: -0.02em; color: var(--px-ink, #14181d); font-weight: 750; }
 
 .mo-card label { display: grid; gap: 5px; font-size: 12.5px; font-weight: 700; color: var(--px-ink, #14181d); }
@@ -79,13 +79,13 @@
 }
 .mo-card textarea { min-height: 0; }
 .mo-card input:focus-visible, .mo-card select:focus-visible, .mo-card textarea:focus-visible {
-  border-color: var(--px-brand, #2563eb); outline: 2px solid var(--px-brand, #2563eb); outline-offset: 1px; background: var(--px-surface, #fff);
+  border-color: var(--px-brand, #6b2e9e); outline: 2px solid var(--px-brand, #6b2e9e); outline-offset: 1px; background: var(--px-surface, #fff);
 }
 .mo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
 .mo-grid.three { grid-template-columns: 0.65fr 1fr 1fr; }
 
 .mo-card button, .mo-status button {
-  border: 0; border-radius: 10px; background: var(--px-brand, #2563eb); color: var(--px-brand-ink, #fff);
+  border: 0; border-radius: 10px; background: var(--px-brand, #6b2e9e); color: var(--px-brand-ink, #fff);
   padding: 12px 18px; font-weight: 800; font-size: 13.5px; cursor: pointer; transition: opacity .15s ease, transform .15s ease;
 }
 @media (hover:hover) and (pointer:fine) { .mo-card button:not(:disabled):hover, .mo-status button:hover { opacity: .92; transform: translateY(-1px); } }
@@ -97,17 +97,17 @@
 }
 html[data-theme="dark"] .mo-error { color: #ff9a90; }
 .mo-login { text-align: center; color: var(--px-muted, #5f6b78); font-size: 12.5px; }
-.mo-login a, .mo-status a { color: var(--px-brand, #2563eb); font-weight: 700; }
+.mo-login a, .mo-status a { color: var(--px-brand, #6b2e9e); font-weight: 700; }
 .mo-submit {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
   border-top: 1px solid var(--px-line, #e2e7ec); padding-top: 12px;
 }
 .mo-submit p { display: flex; align-items: center; gap: 6px; color: var(--px-muted, #5f6b78); font-size: 11.5px; margin: 0; }
-.mo-submit svg { width: 14px; height: 14px; color: var(--px-brand, #2563eb); }
+.mo-submit svg { width: 14px; height: 14px; color: var(--px-brand, #6b2e9e); }
 
 .mo-status { width: min(560px, 100%); margin: 0 auto; padding: 30px; text-align: center; }
-.mo-status > svg { width: 38px; height: 38px; color: var(--px-brand, #2563eb); }
-.mo-status > span { display: block; color: var(--px-brand, #2563eb); font-size: 11px; font-weight: 900; letter-spacing: 0.1em; margin: 10px 0 4px; }
+.mo-status > svg { width: 38px; height: 38px; color: var(--px-brand, #6b2e9e); }
+.mo-status > span { display: block; color: var(--px-brand, #6b2e9e); font-size: 11px; font-weight: 900; letter-spacing: 0.1em; margin: 10px 0 4px; }
 .mo-status h1 { font-size: 26px; margin: 0 0 8px; color: var(--px-ink, #14181d); }
 .mo-status p { color: var(--px-muted, #5f6b78); line-height: 1.55; }
 .mo-status-note {
@@ -115,7 +115,7 @@ html[data-theme="dark"] .mo-error { color: #ff9a90; }
   background: var(--px-surface-soft, #f7f8fa); border: 1px solid var(--px-line, #e2e7ec); border-radius: 10px;
   padding: 10px; font-size: 12.5px; margin: 16px 0; color: var(--px-muted, #5f6b78);
 }
-.mo-status-note svg { width: 15px; height: 15px; color: var(--px-brand, #2563eb); }
+.mo-status-note svg { width: 15px; height: 15px; color: var(--px-brand, #6b2e9e); }
 .mo-status a { display: inline-block; margin-top: 8px; }
 
 .mo-loading { display: grid; place-items: center; min-height: 60vh; color: var(--px-muted, #5f6b78); font-size: 14px; }

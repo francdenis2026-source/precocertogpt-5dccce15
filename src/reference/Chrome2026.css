@@ -177,7 +177,7 @@ html[data-theme="dark"] .ref-brand img.ref-brand__dark{display:block}
    só quando ativa, com uma pílula suave atrás pra marcar a seleção. No
    escuro mantém o cinza neutro + verde no ativo. */
 html[data-theme="light"] .ref-dock a:nth-child(1) { --dock-color: #1AA362; } /* Início */
-html[data-theme="light"] .ref-dock a:nth-child(2) { --dock-color: #2563EB; } /* Buscar */
+html[data-theme="light"] .ref-dock a:nth-child(2) { --dock-color: #6b2e9e; } /* Buscar */
 html[data-theme="light"] .ref-dock a:nth-child(3) { --dock-color: #D97706; } /* Cesta */
 html[data-theme="light"] .ref-dock a:nth-child(4) { --dock-color: #7C3AED; } /* Lojas */
 html[data-theme="light"] .ref-dock a:nth-child(5) { --dock-color: #DB2777; } /* Favoritos */

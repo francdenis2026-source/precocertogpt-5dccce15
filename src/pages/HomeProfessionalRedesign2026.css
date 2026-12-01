@@ -28,14 +28,14 @@
   --h-subtle: #52647a;
 
   /* Azul principal com contraste AA sobre texto branco. */
-  --h-primary: #2563eb;
-  --h-primary-dark: #1d4ed8;
-  --h-primary-soft: #e8f0ff;
+  --h-primary: #6b2e9e;
+  --h-primary-dark: #5b2185;
+  --h-primary-soft: #f2e9fb;
   --h-on-primary: #ffffff;
 
   /* Azul-marinho profundo para hero, banners e blocos institucionais. */
   --h-forest: #16345f;
-  --h-forest-deep: #091c36;
+  --h-forest-deep: #2b0f3d;
 
   --h-accent: #f59e0b;
   --h-accent-dark: #9a5b00;
@@ -76,12 +76,12 @@
     --h-muted: #a9b7c9;
     --h-subtle: #a9b7c9;
 
-    --h-primary: #60A5FA;
-    --h-primary-dark: #93C5FD;
-    --h-primary-soft: #132d4f;
+    --h-primary: #c08cf0;
+    --h-primary-dark: #d7b6ff;
+    --h-primary-soft: #2e1b42;
     --h-on-primary: #08111f;
     --h-forest: #102a4c;
-    --h-forest-deep: #071426;
+    --h-forest-deep: #1a0a24;
 
     --h-accent: #fbbf24;
     --h-accent-dark: #d99a16;
@@ -105,12 +105,12 @@
   --h-muted: #a9b7c9;
   --h-subtle: #a9b7c9;
 
-  --h-primary: #60A5FA;
-  --h-primary-dark: #93C5FD;
-  --h-primary-soft: #132d4f;
+  --h-primary: #c08cf0;
+  --h-primary-dark: #d7b6ff;
+  --h-primary-soft: #2e1b42;
   --h-on-primary: #08111f;
   --h-forest: #102a4c;
-  --h-forest-deep: #071426;
+  --h-forest-deep: #1a0a24;
 
   --h-accent: #fbbf24;
   --h-accent-dark: #d99a16;
@@ -906,10 +906,10 @@ html[data-theme="light"] .pcx-hero::before {
   white-space: nowrap;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #2563eb;
+  color: #6b2e9e;
 }
 .pcx-hero__panel-live i {
-  width: 6px; height: 6px; border-radius: 50%; background: #2563eb;
+  width: 6px; height: 6px; border-radius: 50%; background: #6b2e9e;
   /* WCAG 2.2.2 (Pause, Stop, Hide): conteúdo que pisca automaticamente por
      mais de 5s precisa de um jeito de pausar. Em vez de expor um controle,
      limitamos a animação a 2 ciclos (3.6s < 5s) e ela termina no estado
@@ -1016,7 +1016,7 @@ html[data-theme="light"] .pcx-hero::before {
   align-items: center;
   padding: 0.1rem 0.35rem;
   border-radius: 999px;
-  background: #2563eb;
+  background: #6b2e9e;
   color: var(--pc-white);
   font-style: normal;
   font-size: 0.8rem;
@@ -1179,7 +1179,7 @@ html[data-theme="light"] .pcx-hero::before {
      degradê original (55%/100%) derrubava o contraste do texto branco
      pra ~2,1:1 (precisa 3:1) exatamente onde o final da frase e a segunda
      linha caem — mesmo bug já visto na versão verde deste banner. Fecha
-     em #2563eb (o azul mais saturado do meio), que sozinho garante
+     em #6b2e9e (o azul mais saturado do meio), que sozinho garante
      ~5,2:1. */
   .pcx-hero__mobile-banner {
     display: flex;
@@ -1188,7 +1188,7 @@ html[data-theme="light"] .pcx-hero::before {
     margin-top: 0.9rem;
     padding: 0.75rem 0.9rem;
     border-radius: var(--h-radius-lg);
-    background: linear-gradient(120deg, #091c36 0%, #2563eb 70%);
+    background: linear-gradient(120deg, #2b0f3d 0%, #6b2e9e 70%);
     color: #fff;
   }
   .pcx-hero__mobile-banner svg {
@@ -1219,8 +1219,8 @@ html[data-theme="light"] .pcx-hero::before {
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 .pcx-hero .pc26-hero-search:focus-within {
-  border-color: #2563eb !important;
-  box-shadow: 0 0 0 4px color-mix(in srgb, #2563eb 22%, transparent), 0 12px 30px rgba(5, 14, 28, 0.32) !important;
+  border-color: #6b2e9e !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, #6b2e9e 22%, transparent), 0 12px 30px rgba(5, 14, 28, 0.32) !important;
 }
 .pcx-hero .pc26-live-search__icon { width: 20px; height: 20px; color: var(--hero-panel-muted); }
 .pcx-hero .pc26-hero-search input {
@@ -1359,7 +1359,7 @@ html[data-theme="light"] .pcx-hero::before {
   cursor: pointer;
 }
 .pcx-hero .pc26-live-results__all--gate {
-  background: linear-gradient(120deg, #071426, #0d2b4a 55%, #2563eb);
+  background: linear-gradient(120deg, #1a0a24, #0d2b4a 55%, #6b2e9e);
   color: #fff;
 }
 .pcx-hero .pc26-live-results__all--gate svg { width: 15px; height: 15px; }
@@ -1899,7 +1899,7 @@ html[data-theme="light"] .pcx-hero::before {
   font-size: clamp(1.15rem, 2.4vw, 1.55rem);
   line-height: 1.25;
 }
-.pcx-appshowcase__copy h2 strong { color: #93c5fd; font-weight: 800; }
+.pcx-appshowcase__copy h2 strong { color: #d7b6ff; font-weight: 800; }
 .pcx-appshowcase__copy p {
   margin: 0 0 1rem;
   color: rgba(255, 255, 255, 0.82);
@@ -2272,7 +2272,7 @@ div.pcx-skeleton.pcx-store-row { aspect-ratio: auto; height: 4.4rem; }
 /* Mesmo acento único usado no rodapé das demais páginas (PublicChromeRedesign2026.css)
    — cor da marca só no destaque, em vez de uma cor por link. */
 @media (hover: hover) and (pointer: fine) {
-  .pcx-home .pcx-footer__nav a:hover { background: rgba(255, 255, 255, 0.07); color: var(--pc-gold, #2563eb); }
+  .pcx-home .pcx-footer__nav a:hover { background: rgba(255, 255, 255, 0.07); color: var(--pc-gold, #6b2e9e); }
 }
 /* O botao mantinha o preenchimento claro do desenho anterior (--h-primary-soft,
    um verde bem claro) e recebeu tinta branca quando o rodape passou a ser
@@ -2284,7 +2284,7 @@ div.pcx-skeleton.pcx-store-row { aspect-ratio: auto; height: 4.4rem; }
   background: transparent;
   color: #fff;
 }
-.pcx-home .pcx-footer__cta:hover { background: var(--pc-gold, #2563eb); border-color: var(--pc-gold, #2563eb); color: #ffffff; }
+.pcx-home .pcx-footer__cta:hover { background: var(--pc-gold, #6b2e9e); border-color: var(--pc-gold, #6b2e9e); color: #ffffff; }
 .pcx-home .pcx-footer__meta { border-top-color: rgba(255, 255, 255, 0.08); }
 /* 4.6:1 sobre #10161d. */
 .pcx-home .pcx-footer__meta,

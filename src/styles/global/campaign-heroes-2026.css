@@ -32,7 +32,7 @@ html:root body .pc-campaign::after { content:""; position:absolute; inset:0; z-i
    dono do produto pediu compactação depois de o clamp anterior (até 680px +
    88px de padding) empurrar quase a viewport inteira antes de qualquer
    conteúdo útil (categorias, ofertas) aparecer. */
-html:root body .pc-campaign--home { min-height:clamp(320px,30vw,420px)!important; background:#091c36!important; color:#fff!important; border-radius:0!important; padding:clamp(26px,3vw,40px) 0!important; }
+html:root body .pc-campaign--home { min-height:clamp(320px,30vw,420px)!important; background:#2b0f3d!important; color:#fff!important; border-radius:0!important; padding:clamp(26px,3vw,40px) 0!important; }
 html:root body .pc-campaign--home .pcx-intro__inner { position:relative; z-index:1; min-height:clamp(240px,20vw,300px); align-items:center; }
 html:root body .pc-campaign--home .pcx-intro__copy { max-width:650px; }
 html:root body .pc-campaign--home :is(.pcx-intro__eyebrow,.pcx-intro__lead,.pcx-intro__suggestions,.pcx-intro__suggestions a,.pcx-intro__store-link,.pcx-intro__stat) { color:#eef5ff!important; }

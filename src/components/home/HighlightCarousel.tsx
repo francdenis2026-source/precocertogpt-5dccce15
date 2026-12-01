@@ -82,7 +82,6 @@ const INTERVAL = 7000;
 export function HighlightCarousel() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [reduced, setReduced] = useState(false);
   const touchX = useRef<number | null>(null);
   const rootRef = useRef<HTMLElement | null>(null);
   const total = SLIDES.length;
@@ -90,19 +89,13 @@ export function HighlightCarousel() {
   const go = useCallback((next: number) => setIndex((next + total) % total), [total]);
   const step = useCallback((delta: number) => setIndex(current => (current + delta + total) % total), [total]);
 
+  // Gira mesmo com "reduzir movimento" ligado: nesse caso a troca é seca, sem
+  // transição (o CSS cuida disso) — quem quiser parar tem o botão de pausa.
   useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduced(query.matches);
-    sync();
-    query.addEventListener("change", sync);
-    return () => query.removeEventListener("change", sync);
-  }, []);
-
-  useEffect(() => {
-    if (paused || reduced) return;
+    if (paused) return;
     const timer = window.setInterval(() => setIndex(current => (current + 1) % total), INTERVAL);
     return () => window.clearInterval(timer);
-  }, [paused, reduced, total]);
+  }, [paused, total]);
 
   // Teclado, toque e pausa ficam em listeners nativos: handlers de mouse/teclado
   // direto no <section> acusam elemento não interativo no lint de acessibilidade.
@@ -189,11 +182,9 @@ export function HighlightCarousel() {
             </li>
           ))}
         </ul>
-        {!reduced && (
-          <button type="button" className="phc__play" onClick={() => setPaused(p => !p)} aria-label={paused ? "Retomar a troca automática" : "Pausar a troca automática"}>
-            {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-          </button>
-        )}
+        <button type="button" className="phc__play" onClick={() => setPaused(p => !p)} aria-label={paused ? "Retomar a troca automática" : "Pausar a troca automática"}>
+          {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+        </button>
       </div>
     </section>
   );

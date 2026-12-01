@@ -59,7 +59,7 @@
 /* Nova versão publicada, atualizando sozinho — azul, pra não ser confundido
    com o aviso verde de "conexão de volta" nem com o âmbar de "sem internet". */
 .pc-network-status.is-update { background: #0d2b4a; color: #dbeafe; }
-.pc-network-status.is-update::before { background: #60a5fa; }
+.pc-network-status.is-update::before { background: #c08cf0; }
 
 @media (max-width: 640px) {
   .pc-network-status { font-size: 12.5px; padding: 8px 12px; }

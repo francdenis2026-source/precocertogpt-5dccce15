@@ -12,8 +12,8 @@
   /* Azul da marca (o mesmo usado no resto do site), não mais o verde
      esmeralda antigo — --accent nunca era definido em lugar nenhum, então
      esta página sempre caía nos fallbacks hardcoded em verde. */
-  --pdl-accent:var(--accent,#2563eb);
-  --pdl-accent-strong:var(--accent-strong,#1d4ed8);
+  --pdl-accent:var(--accent,#6b2e9e);
+  --pdl-accent-strong:var(--accent-strong,#5b2185);
   --pdl-gap:clamp(.8rem,2vw,1.2rem);
   display:flex;flex-direction:column;min-height:100vh;color:var(--pdl-text);
 }
@@ -154,10 +154,10 @@
 /* Dark — mesma paleta navy do resto do site (não mais superfícies com viés
    verde: #0E1D16/#14271D eram um verde-preto quase imperceptível à primeira
    vista, mas destoavam de qualquer outra página no escuro). */
-:root[data-theme="dark"] .pdl-page,.dark .pdl-page{--pdl-surface:#101c2e;--pdl-surface-2:#17263b;--pdl-border:rgba(255,255,255,.14);--pdl-text:#f4f7fb;--pdl-muted:#a9b7c9;--pdl-accent:#60a5fa;--pdl-accent-strong:#3b82f6}
+:root[data-theme="dark"] .pdl-page,.dark .pdl-page{--pdl-surface:#101c2e;--pdl-surface-2:#17263b;--pdl-border:rgba(255,255,255,.14);--pdl-text:#f4f7fb;--pdl-muted:#a9b7c9;--pdl-accent:#c08cf0;--pdl-accent-strong:#8b4fc4}
 :root[data-theme="dark"] .pdl-actions__primary,.dark .pdl-actions__primary{box-shadow:0 8px 20px rgba(59,130,246,.32)}
-:root[data-theme="dark"] .pdl-live,.dark .pdl-live{background:rgba(96,165,250,.18);color:#93c5fd}
-:root[data-theme="dark"] .pdl-similar b,.dark .pdl-similar b{color:#93c5fd}
+:root[data-theme="dark"] .pdl-live,.dark .pdl-live{background:rgba(96,165,250,.18);color:#d7b6ff}
+:root[data-theme="dark"] .pdl-similar b,.dark .pdl-similar b{color:#d7b6ff}
 
 /* Responsivo */
 @media (max-width:1000px){

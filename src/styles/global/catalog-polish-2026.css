@@ -140,7 +140,7 @@ html:root body .store-pro-hero--pharmacies :is(.store-pro-status,.store-pro-favo
 }
 html:root body .store-pro-hero--pharmacies .store-pro-status { margin:0!important; }
 html:root body .store-pro-hero--pharmacies .store-pro-status strong { color:var(--pc-ink,#14243b)!important; }
-html:root body .store-pro-hero--pharmacies .store-pro-status > svg { color:var(--pc-primary,#2563eb)!important; background:transparent!important; }
+html:root body .store-pro-hero--pharmacies .store-pro-status > svg { color:var(--pc-primary,#6b2e9e)!important; background:transparent!important; }
 html:root body .store-pro-hero--pharmacies .store-pro-favorite.is-active { background:#E0503C!important; color:#fff!important; }
 .store-pro-pharmacy-photo { min-width:0; margin:0; }
 html:root body .store-pro-pharmacy-photo img {

@@ -10,10 +10,10 @@
   --auth-bg:#f4f7fb;--auth-surface:#fff;--auth-text:#14213d;--auth-muted:#52647a;--auth-line:#d9e2ef;--auth-green:#c0922c;--auth-green-strong:#96721f;--auth-green-soft:#f7ecd6;--auth-gold:#c0922c;
   height:100dvh!important;max-height:100dvh!important;display:grid!important;grid-template-columns:minmax(380px,.92fr) minmax(480px,1.08fr)!important;background:var(--auth-bg)!important;color:var(--auth-text)!important;overflow:hidden!important
 }
-.ref-auth__story{position:relative!important;height:100%!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;padding:26px clamp(28px,4vw,56px)!important;isolation:isolate!important;overflow:hidden!important;background:#071426!important;color:#fff!important}
+.ref-auth__story{position:relative!important;height:100%!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;padding:26px clamp(28px,4vw,56px)!important;isolation:isolate!important;overflow:hidden!important;background:#1a0a24!important;color:#fff!important}
 /* O nome do arquivo aqui não batia com o que existe em /public (só a foto
    caiu no repositório com outro nome) — o navegador nunca conseguia
-   carregar a imagem, então a coluna inteira era só o fundo sólido #071426
+   carregar a imagem, então a coluna inteira era só o fundo sólido #1a0a24
    com o véu escuro por cima do nada. O "apagado" não era o véu forte: era
    a ausência total de foto. */
 .ref-auth__story::before{content:""!important;position:absolute!important;inset:0!important;z-index:-2!important;background:url('/hero-supermercado-comparando-precos-2026.webp') 80% 28%/cover no-repeat!important;transform:scale(1.015)!important}

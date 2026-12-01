@@ -1,47 +1,47 @@
 /* Shared public palette. Legacy aliases are kept to avoid changing business components.
    Status/error colors and store-specific identities are intentionally not remapped. */
 :root {
-  --brand-canvas: #f4f7fb;
+  --brand-canvas: #f7f5fa;
   --brand-surface: #ffffff;
-  --brand-soft: #edf3fa;
-  --brand-ink: #14213d;
-  --brand-muted: #52647a;
-  --brand-line: #d9e2ef;
-  --brand-lineStrong: #bdcadb;
-  --brand-primary: #2563eb;
-  --brand-primaryText: #1d4ed8;
-  --brand-primarySoft: #e8f0ff;
+  --brand-soft: #f2ecf8;
+  --brand-ink: #1f1430;
+  --brand-muted: #5d5470;
+  --brand-line: #e2dbec;
+  --brand-lineStrong: #c7bcd8;
+  --brand-primary: #6b2e9e;
+  --brand-primaryText: #5b2185;
+  --brand-primarySoft: #f2e9fb;
   --brand-onPrimary: #ffffff;
-  --brand-navy: #091c36;
+  --brand-navy: #2b0f3d;
 }
 html[data-theme="dark"] {
-  --brand-canvas: #08111f;
-  --brand-surface: #101c2e;
-  --brand-soft: #17263b;
-  --brand-ink: #f4f7fb;
-  --brand-muted: #a9b7c9;
-  --brand-line: #293b52;
-  --brand-lineStrong: #52647a;
-  --brand-primary: #60a5fa;
-  --brand-primaryText: #93c5fd;
-  --brand-primarySoft: #132d4f;
-  --brand-onPrimary: #08111f;
-  --brand-navy: #071426;
+  --brand-canvas: #140d1c;
+  --brand-surface: #1e1429;
+  --brand-soft: #281a36;
+  --brand-ink: #f5f0fa;
+  --brand-muted: #b5a8c6;
+  --brand-line: #38294a;
+  --brand-lineStrong: #5b4a71;
+  --brand-primary: #c08cf0;
+  --brand-primaryText: #d7b6ff;
+  --brand-primarySoft: #2e1b42;
+  --brand-onPrimary: #190a24;
+  --brand-navy: #120a1a;
 }
 @media (prefers-color-scheme: dark) {
 html:not([data-theme="light"]) {
-  --brand-canvas: #08111f;
-  --brand-surface: #101c2e;
-  --brand-soft: #17263b;
-  --brand-ink: #f4f7fb;
-  --brand-muted: #a9b7c9;
-  --brand-line: #293b52;
-  --brand-lineStrong: #52647a;
-  --brand-primary: #60a5fa;
-  --brand-primaryText: #93c5fd;
-  --brand-primarySoft: #132d4f;
-  --brand-onPrimary: #08111f;
-  --brand-navy: #071426;
+  --brand-canvas: #140d1c;
+  --brand-surface: #1e1429;
+  --brand-soft: #281a36;
+  --brand-ink: #f5f0fa;
+  --brand-muted: #b5a8c6;
+  --brand-line: #38294a;
+  --brand-lineStrong: #5b4a71;
+  --brand-primary: #c08cf0;
+  --brand-primaryText: #d7b6ff;
+  --brand-primarySoft: #2e1b42;
+  --brand-onPrimary: #190a24;
+  --brand-navy: #120a1a;
 }
 }
 html:root, html:root body, html:root body :is(.pcx-home,.ref-page,.ref-auth,.search26-page,.msearch26-page,.sector26-page,.smart-basket-page,.pro-basket-page,.store-pro-page,.product-pro-page,.pharmacy-directory-page) {
@@ -109,20 +109,20 @@ html:root, html:root body, html:root body :is(.pcx-home,.ref-page,.ref-auth,.sea
   --pc-light-accent: var(--brand-primaryText) !important;
   --pc-light-accent-strong: var(--brand-primaryText) !important;
   --pc-light-accent-soft: var(--brand-primarySoft) !important;
-  /* Legacy filled buttons have white labels; use an AA blue in both themes. */
-  --pc-primary: #2563eb !important;
-  --pc-green: #2563eb !important;
-  --ref-green: #2563eb !important;
-  --ref-gold: #2563eb !important;
-  --pc-gold: #2563eb !important;
-  --accent: #2563eb !important;
+  /* Botões cheios legados têm rótulo branco: roxo açaí com AA nos dois temas. */
+  --pc-primary: #6b2e9e !important;
+  --pc-green: #6b2e9e !important;
+  --ref-green: #6b2e9e !important;
+  --ref-gold: #6b2e9e !important;
+  --pc-gold: #6b2e9e !important;
+  --accent: #6b2e9e !important;
   --pc-forest-950: var(--brand-navy) !important;
-  --pc-forest-900: #102a4c !important;
-  --pc-forest-850: #16345f !important;
-  --pc-forest-800: #1d4ed8 !important;
-  --pc-green-600: #2563eb !important;
-  --pc-green-500: #2563eb !important;
-  --pc-green-400: #60a5fa !important;
+  --pc-forest-900: #38164d !important;
+  --pc-forest-850: #45215c !important;
+  --pc-forest-800: #5b2185 !important;
+  --pc-green-600: #6b2e9e !important;
+  --pc-green-500: #6b2e9e !important;
+  --pc-green-400: #c08cf0 !important;
   --pc-off-white: var(--brand-canvas) !important;
   --pc-surface-soft: var(--brand-soft) !important;
   --pc-graphite: var(--brand-ink) !important;
@@ -158,7 +158,7 @@ html:root body .ref-header .ref-theme[data-active-theme="light"] {
 html:root body .ref-header .ref-theme[data-active-theme="dark"] {
   background:#16233f !important; color:#a9c6ff !important; border-color:#3b6fd6 !important;
 }
-html:root body .ref-header .ref-signin { background:#2563eb !important; color:#fff !important; }
+html:root body .ref-header .ref-signin { background:#6b2e9e !important; color:#fff !important; }
 html:root body .ref-dock a { color:var(--brand-muted) !important; }
 html:root body .ref-dock a.is-active, html:root body .ref-nav a.is-active {
   background:var(--brand-primarySoft) !important; color:var(--brand-primaryText) !important;
@@ -167,7 +167,7 @@ html:root body .ref-header__home { color:var(--brand-primaryText) !important; }
 html:root body .ref-footer { background:var(--brand-navy) !important; color:#f4f7fb !important; }
 html:root body .ref-footer :is(a,p,small) { color:#c4d1e2 !important; }
 html:root body :is(.search26-search,.ref-directory-search) button[type="submit"] {
-  background:#2563eb !important; color:#fff !important;
+  background:#6b2e9e !important; color:#fff !important;
 }
 html .pcx-home .pcx-product { border:1px solid var(--h-border) !important; box-shadow:none !important; }
 html .pcx-home .pcx-product:hover { border-color:var(--h-border-strong) !important; }
