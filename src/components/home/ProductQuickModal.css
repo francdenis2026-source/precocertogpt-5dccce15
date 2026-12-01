@@ -1,6 +1,10 @@
-.pqm-overlay { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(15, 23, 42, 0.45); overflow: hidden; overscroll-behavior: contain; }
+/* O modal vive no <body>, fora de .ph: define aqui as cores para claro e escuro. */
+.pqm-overlay { --ph-surface: #ffffff; --ph-surface-2: #f2ecf8; --ph-ink: #1f1430; --ph-muted: #5d5470; --ph-line: #e2dbec; --pqm-accent: #5b2185; --pqm-up: #b42318; --pqm-down: #146c3a; }
+html[data-theme="dark"] .pqm-overlay { --ph-surface: #1e1429; --ph-surface-2: #281a36; --ph-ink: #f5f0fa; --ph-muted: #b5a8c6; --ph-line: #38294a; --pqm-accent: #d7b6ff; --pqm-up: #ff9b8f; --pqm-down: #7fe0a2; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .pqm-overlay { --ph-surface: #1e1429; --ph-surface-2: #281a36; --ph-ink: #f5f0fa; --ph-muted: #b5a8c6; --ph-line: #38294a; --pqm-accent: #d7b6ff; --pqm-up: #ff9b8f; --pqm-down: #7fe0a2; } }
+.pqm-overlay { position: fixed; width: 100%; max-width: 100vw; touch-action: none; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(15, 23, 42, 0.45); overflow: hidden; overscroll-behavior: contain; }
 .pqm-backdrop { position: absolute; inset: 0; border: 0; padding: 0; background: transparent; cursor: default; }
-.pqm { position: relative; width: min(440px, 100%); max-height: min(640px, calc(100dvh - 32px)); display: flex; flex-direction: column; border-radius: 18px; background: var(--ph-surface, #fff); color: var(--ph-ink, #0f172a); box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); overflow: hidden; }
+.pqm { position: relative; box-sizing: border-box; max-width: 100%; touch-action: pan-y; width: min(440px, 100%); max-height: min(640px, calc(100dvh - 32px)); display: flex; flex-direction: column; border-radius: 18px; background: var(--ph-surface, #fff); color: var(--ph-ink, #0f172a); box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); overflow: hidden; }
 .pqm__head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; }
 .pqm__thumb { flex: none; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--ph-line, #e2e8f0); background: #fff; overflow: hidden; }
 .pqm__thumb img { width: 100%; height: 100%; object-fit: contain; }
@@ -13,7 +17,7 @@
 .pqm__summary > div { padding: 8px 10px; border-radius: 12px; background: var(--ph-surface-2, #f1f5f9); }
 .pqm__summary dt { font-size: .7rem; color: var(--ph-muted, #64748b); }
 .pqm__summary dd { margin: 2px 0 0; font-size: .9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.pqm__offers { list-style: none; margin: 0; padding: 0 8px; overflow-y: auto; overscroll-behavior: contain; flex: 1 1 auto; min-height: 0; }
+.pqm__offers { touch-action: pan-y; list-style: none; margin: 0; padding: 0 8px; overflow-y: auto; overscroll-behavior: contain; flex: 1 1 auto; min-height: 0; }
 .pqm__offers li { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 8px; border-top: 1px solid var(--ph-line, #e2e8f0); }
 .pqm__store { min-width: 0; display: grid; gap: 2px; }
 .pqm__store strong { font-size: .9rem; overflow-wrap: anywhere; }
@@ -21,11 +25,11 @@
 .pqm__price { flex: none; display: grid; justify-items: end; gap: 2px; text-align: right; }
 .pqm__price b { font-size: .95rem; font-variant-numeric: tabular-nums; }
 .pqm-status { font-size: .72rem; color: var(--ph-muted, #64748b); }
-.pqm-status.is-up { color: #b42318; font-weight: 700; }
-.pqm-status.is-down { color: #146c3a; font-weight: 700; }
+.pqm-status.is-up { color: var(--pqm-up); font-weight: 700; }
+.pqm-status.is-down { color: var(--pqm-down); font-weight: 700; }
 .pqm__empty { color: var(--ph-muted, #64748b); font-size: .85rem; }
 .pqm__foot { padding: 12px 16px 16px; border-top: 1px solid var(--ph-line, #e2e8f0); }
-.pqm__foot a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: #6b2e9e; text-decoration: none; }
+.pqm__foot a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--pqm-accent); text-decoration: none; }
 .pqm__foot a:hover { text-decoration: underline; }
 @media (max-width: 480px) { .pqm__summary { grid-template-columns: 1fr 1fr; } }
 

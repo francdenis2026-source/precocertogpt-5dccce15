@@ -41,9 +41,15 @@ export function ProductQuickModal({ product, onClose }: ProductQuickModalProps) 
 
   // Trava a rolagem da página enquanto o modal está aberto.
   useEffect(() => {
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = previous; };
+    // position:fixed impede a página de rolar por trás (iOS ignora só overflow:hidden).
+    const y = window.scrollY;
+    const b = document.body;
+    const prev = { position: b.style.position, top: b.style.top, left: b.style.left, right: b.style.right, width: b.style.width, overflow: b.style.overflow };
+    b.style.position = "fixed"; b.style.top = `-${y}px`; b.style.left = "0"; b.style.right = "0"; b.style.width = "100%"; b.style.overflow = "hidden";
+    return () => {
+      Object.assign(b.style, prev);
+      window.scrollTo(0, y);
+    };
   }, []);
 
   useEffect(() => {
