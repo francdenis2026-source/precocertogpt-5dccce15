@@ -108,6 +108,7 @@ initializePwaRuntime();
 
 import "./styles/global/public-palette-search-2026.css";
 import "./styles/global/wide-screen-2026.css";
+import "./styles/global/mobile-scale-2026.css";
 import "./styles/global/hero-cleanup-2026.css";
 import "./styles/global/catalog-polish-2026.css";
 
