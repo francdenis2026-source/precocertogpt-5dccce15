@@ -38,6 +38,8 @@ import { DeveloperContact } from "../components/home/DeveloperContact";
 import { ShoppingListPromo } from "../components/home/ShoppingListPromo";
 import { InstallAppBanner } from "../components/home/InstallAppBanner";
 import { HighlightCarousel } from "../components/home/HighlightCarousel";
+import { OtherProjects } from "../components/home/OtherProjects";
+import { SiteIntro } from "../components/home/SiteIntro";
 import { ProductCardActions } from "../components/catalog/ProductCardActions";
 import "./HomeProfessionalRedesign2026.css";
 import "./HomePreco2026.css";
@@ -278,6 +280,7 @@ export function HomeNew2026() {
 
   return (
     <div className="ph">
+      <SiteIntro />
       <Header products={products} />
       {syncFailed && !syncNoticeDismissed && (
         <div className="pcx-sync-notice" role="status" aria-live="polite">
@@ -447,6 +450,8 @@ export function HomeNew2026() {
             <Link className="ph-btn ph-btn--primary" to="/cadastro-lojista">Cadastrar minha loja <ArrowRight aria-hidden="true" /></Link>
           </div>
         </section>
+        <OtherProjects />
+
         <DeveloperContact />
       </main>
       <Footer />

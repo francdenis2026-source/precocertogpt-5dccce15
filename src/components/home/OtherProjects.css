@@ -1,0 +1,33 @@
+.pop__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.pop__card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  border: 1px solid var(--ph-line);
+  border-radius: var(--ph-radius);
+  background: var(--ph-surface);
+  overflow: hidden;
+  transition: transform .18s ease-out, border-color .18s ease-out, box-shadow .18s ease-out;
+}
+.pop__shot { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ph-surface-2); }
+.pop__shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+/* Linha na cor da marca de cada projeto, sem pintar o cartão inteiro. */
+.pop__shot::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 3px; background: var(--pop-accent); }
+.pop__body { display: grid; align-content: start; gap: 6px; padding: 16px 18px 18px; }
+.pop__name { font-size: 17px; font-weight: 800; color: var(--ph-ink); }
+.pop__tagline { font-size: 13px; font-weight: 700; color: var(--pop-accent); }
+.pop__text { font-size: 14px; line-height: 1.5; color: var(--ph-muted); text-wrap: pretty; }
+.pop__link { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--ph-ink); }
+.pop__link svg { width: 15px; height: 15px; }
+
+@media (hover: hover) {
+  .pop__card:hover { transform: translateY(-3px); border-color: var(--pop-accent); box-shadow: 0 18px 36px -20px rgba(15, 10, 25, .4); }
+}
+.pop__card:focus-visible { outline: 3px solid var(--ph-save); outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .pop__list { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop__card { transition: none; }
+}
