@@ -35,7 +35,7 @@ html:root body .pc-campaign::after { content:""; position:absolute; inset:0; z-i
 html:root body .pc-campaign--home { min-height:clamp(320px,30vw,420px)!important; background:#2b0f3d!important; color:#fff!important; border-radius:0!important; padding:clamp(26px,3vw,40px) 0!important; }
 html:root body .pc-campaign--home .pcx-intro__inner { position:relative; z-index:1; min-height:clamp(240px,20vw,300px); align-items:center; }
 html:root body .pc-campaign--home .pcx-intro__copy { max-width:650px; }
-html:root body .pc-campaign--home :is(.pcx-intro__eyebrow,.pcx-intro__lead,.pcx-intro__suggestions,.pcx-intro__suggestions a,.pcx-intro__store-link,.pcx-intro__stat) { color:#eef5ff!important; }
+html:root body .pc-campaign--home :is(.pcx-intro__eyebrow,.pcx-intro__lead,.pcx-intro__suggestions,.pcx-intro__suggestions a,.pcx-intro__store-link,.pcx-intro__stat) { color:#f5eeff!important; }
 /* O número dentro de .pcx-intro__stat (ex.: "23", "3.633") fica em <strong>,
    que home-refinement-2026.css pinta com var(--h-ink) (escuro, pensado pra
    variante sem foto) -- a regra acima não alcança o <strong> porque ele é
@@ -46,29 +46,29 @@ html:root body .pc-campaign--home .pcx-intro__stat strong { color:#fff!important
    redundante com o próprio título), o espaço que ele abria entre o chip de
    localização e o h1 precisa vir do título em vez do parágrafo que sumiu. */
 html:root body .pc-campaign--home h1 { color:#fff!important; font-size:clamp(34px,4.4vw,58px)!important; margin-top:16px!important; max-width:13ch; }
-html:root body .pc-campaign--home h1 strong { color:#9bc7ff!important; }
-html:root body .pc-campaign--home .pc26-hero-search { background:#fff!important; color:#14213d!important; }
+html:root body .pc-campaign--home h1 strong { color:#c2a9ff!important; }
+html:root body .pc-campaign--home .pc26-hero-search { background:#fff!important; color:#1f1430!important; }
 /* A barra de busca da home é sempre um pílula branca, de propósito, mesmo no
    tema escuro do site (contraste contra a foto/hero escuro) — mas uma regra
    de tema (home-refinement-2026.css) pintava o texto do campo com a tinta
    clara do modo escuro, ganhando por especificidade e deixando o texto
    digitado (quase) invisível sobre esse fundo sempre branco. Força de volta
    a tinta escura, sempre, aqui dentro. */
-html:root body .pc-campaign--home .pc26-hero-search input { color:#14213d!important; }
+html:root body .pc-campaign--home .pc26-hero-search input { color:#1f1430!important; }
 html:root body .pc-campaign--home .pc26-hero-search input::placeholder { color:#6b7686!important; opacity:1!important; }
 html:root body .pc-campaign--home .pcx-intro__stats { border-color:rgb(255 255 255 / .25)!important; }
 /* Mesmo problema, mesma causa: uma regra genérica de tema pintava o nome do
    produto (strong) com a tinta clara do modo escuro, mas a tela do mockup
    do celular é sempre um retângulo branco — texto quase invisível. */
-html:root body .pcx-appshowcase__phone-list strong { color:#14213d!important; }
+html:root body .pcx-appshowcase__phone-list strong { color:#1f1430!important; }
 html:root body .pc-campaign--home .pc-campaign-credit,
 html:root body .pc-campaign--guide .pc-campaign-credit { position:absolute; right:18px; bottom:12px; z-index:2; color:rgb(255 255 255 / .72); font-size:10px; }
 html:root body .pc-campaign--guide { min-height:clamp(300px,34vw,430px)!important; margin-top:20px; background:#102a43!important; color:#fff!important; border:0!important; }
 html:root body .pc-campaign--guide .sector-hub__hero-grid { position:relative; z-index:1; height:auto!important; min-height:clamp(300px,34vw,430px); padding:clamp(30px,6vw,72px)!important; grid-template-columns:1fr!important; }
 html:root body .pc-campaign--guide .sector-hub__hero-copy { max-width:630px; }
-html:root body .pc-campaign--guide :is(.sector-hub__eyebrow,.sector-hub__hero-copy>p,.sector-hub__hero-stats span) { color:#eef5ff!important; }
+html:root body .pc-campaign--guide :is(.sector-hub__eyebrow,.sector-hub__hero-copy>p,.sector-hub__hero-stats span) { color:#f5eeff!important; }
 html:root body .pc-campaign--guide h1 { color:#fff!important; font-size:clamp(40px,6vw,76px)!important; max-width:10ch; }
-html:root body .pc-campaign--guide h1 em { display:block; color:#a9d1ff!important; }
+html:root body .pc-campaign--guide h1 em { display:block; color:#c9b5ff!important; }
 html:root body .pc-campaign--guide .sector-hub__hero-actions a { background:#fff!important; color:#122a3a!important; border-color:#fff!important; }
 
 /* Tratamento editorial da foto: um leve corte de cor (menos saturada, um

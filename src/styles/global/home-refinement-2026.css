@@ -13,7 +13,7 @@ html .pcx-home .pcx-card { border-radius:16px !important; box-shadow:none !impor
 html .pcx-home .pcx-card__name { font-size:14px !important; line-height:1.45 !important; font-weight:600 !important; }
 html .pcx-home .pcx-trustbar { background:var(--h-surface) !important; }
 html .pcx-home .pcx-spotlight { background:var(--h-forest-deep) !important; box-shadow:none !important; border-radius:20px !important; }
-html .pcx-home .pcx-spotlight__mock-saving strong { color:#bfdbfe; }
+html .pcx-home .pcx-spotlight__mock-saving strong { color:#ded0fe; }
 .pcx-home .pcx-intro { position:relative; background:var(--h-canvas); color:var(--h-ink); border-bottom:1px solid var(--h-border); padding:clamp(28px,4vw,56px) 0; }
 .pcx-intro__inner { width:min(1240px,100%); margin-inline:auto; padding-inline:var(--h-section-x); display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); align-items:center; gap:clamp(24px,4vw,56px); }
 .pcx-intro__copy { min-width:0; position:relative; z-index:2; }

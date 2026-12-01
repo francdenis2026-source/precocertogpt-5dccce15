@@ -72,7 +72,7 @@
   border: 1px solid rgba(255, 255, 255, .14);
   box-shadow: 0 10px 26px rgba(2, 8, 20, .22);
 }
-.ref-stores-page .ref-stores-hero__copy > span { color: #8ab4ff !important; font-size: 11px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+.ref-stores-page .ref-stores-hero__copy > span { color: #c0a4ff !important; font-size: 11px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
 .ref-stores-page .ref-stores-hero__copy > h1,
 html:not([data-theme="dark"]) .ref-stores-page .ref-stores-hero__copy > h1,
 html[data-theme="dark"] .ref-stores-page .ref-stores-hero__copy > h1 { margin: 0 !important; max-width: none !important; color: #fff !important; font-family: var(--pc-font-display); font-size: clamp(1.35rem, 2.4vw, 1.85rem) !important; line-height: 1.12 !important; letter-spacing: -.02em !important; }
@@ -82,7 +82,7 @@ html[data-theme="dark"] .ref-stores-page .ref-stores-hero__copy > p { margin: 0 
 
 .ref-stores-page .ref-stores-hero__row { position: relative; display: flex !important; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 !important; padding: 0 !important; min-height: 0 !important; border: 0 !important; background: none !important; flex: 0 0 auto; }
 .ref-stores-page div.ref-stores-hero__stat { display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .22) !important; border-radius: 999px; background: rgba(255, 255, 255, .1) !important; color: #fff !important; font-size: 12px; font-weight: 800; white-space: nowrap; }
-.ref-stores-page .ref-stores-hero__stat svg { width: 14px; height: 14px; color: #8ab4ff !important; }
+.ref-stores-page .ref-stores-hero__stat svg { width: 14px; height: 14px; color: #c0a4ff !important; }
 .ref-stores-page a.ref-stores-hero__cta { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: var(--pc-radius-control); background: var(--pc-primary, #6b2e9e) !important; color: #fff !important; font-size: 13px; font-weight: 850; text-decoration: none; white-space: nowrap; }
 .ref-stores-page .ref-stores-hero__cta svg { width: 15px; height: 15px; color: #fff !important; }
 

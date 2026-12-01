@@ -132,7 +132,7 @@ html:root body .store-pro-hero--pharmacies .store-pro-copy h1 {
   font-size:clamp(24px,3vw,36px)!important; line-height:1.12!important; text-shadow:none!important;
 }
 html:root body .store-pro-hero--pharmacies :is(.store-pro-copy > span,.store-pro-copy p,.store-pro-status small) {
-  color:var(--pc-muted,#52647a)!important; text-shadow:none!important;
+  color:var(--pc-muted,#5d5470)!important; text-shadow:none!important;
 }
 html:root body .store-pro-hero--pharmacies :is(.store-pro-status,.store-pro-favorite,.store-pro-specialties li,.store-pro-specialties b) {
   background:var(--pc-surface-2,#eef3fa)!important; color:var(--pc-ink,#14243b)!important;
@@ -148,7 +148,7 @@ html:root body .store-pro-pharmacy-photo img {
   object-fit:contain!important; object-position:center!important;
   border-radius:16px; filter:none!important; opacity:1!important;
 }
-.store-pro-pharmacy-photo figcaption { margin-top:8px; color:var(--pc-muted,#52647a); font-size:11px; line-height:1.4; }
+.store-pro-pharmacy-photo figcaption { margin-top:8px; color:var(--pc-muted,#5d5470); font-size:11px; line-height:1.4; }
 @media(max-width:760px) {
   html:root body .store-pro-page .store-pro-hero--pharmacies { grid-template-columns:1fr; padding:16px!important; gap:16px; }
   /* Sem rolagem lateral: 2 colunas no celular, cartão de capa em largura cheia. */

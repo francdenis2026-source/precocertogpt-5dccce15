@@ -156,7 +156,7 @@ html:root body .ref-header .ref-theme[data-active-theme="light"] {
   background:#fff6df !important; color:#92660c !important; border-color:#e7b64e !important;
 }
 html:root body .ref-header .ref-theme[data-active-theme="dark"] {
-  background:#16233f !important; color:#a9c6ff !important; border-color:#3b6fd6 !important;
+  background:#16233f !important; color:#cdb4ff !important; border-color:#8b5cd6 !important;
 }
 html:root body .ref-header .ref-signin { background:#6b2e9e !important; color:#fff !important; }
 html:root body .ref-dock a { color:var(--brand-muted) !important; }
@@ -164,7 +164,7 @@ html:root body .ref-dock a.is-active, html:root body .ref-nav a.is-active {
   background:var(--brand-primarySoft) !important; color:var(--brand-primaryText) !important;
 }
 html:root body .ref-header__home { color:var(--brand-primaryText) !important; }
-html:root body .ref-footer { background:var(--brand-navy) !important; color:#f4f7fb !important; }
+html:root body .ref-footer { background:var(--brand-navy) !important; color:#f7f5fa !important; }
 html:root body .ref-footer :is(a,p,small) { color:#c4d1e2 !important; }
 html:root body :is(.search26-search,.ref-directory-search) button[type="submit"] {
   background:#6b2e9e !important; color:#fff !important;
@@ -193,7 +193,7 @@ html:root .pcx-search-panel__list > button {
   border-radius:0; text-align:left; font-family:var(--h-font); cursor:pointer; box-shadow:none;
 }
 html:root .pcx-search-panel__list > button:is(:hover,:focus-visible,.is-active) { background:var(--h-primary-soft); border-radius:8px; }
-.pcx-search-panel__thumb { width:48px; height:48px; border:1px solid var(--h-border); border-radius:10px; display:grid; place-items:center; background:#fff; color:#52647a; }
+.pcx-search-panel__thumb { width:48px; height:48px; border:1px solid var(--h-border); border-radius:10px; display:grid; place-items:center; background:#fff; color:#5d5470; }
 .pcx-search-panel__thumb img { width:42px; height:42px; object-fit:contain; }
 .pcx-search-panel__copy { min-width:0; display:grid; gap:3px; }
 .pcx-search-panel__copy strong { font-size:14px; font-weight:600; line-height:1.4; overflow-wrap:anywhere; }

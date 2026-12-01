@@ -8,7 +8,7 @@ const css = `
   --pc-bg:#f6f8fb;--pc-surface:#fff;--pc-surface-2:#eef3f7;--pc-surface-3:#e4ebf1;
   --pc-ink:#0b1f33;--pc-text:#31445a;--pc-muted:#6b7b8f;--pc-line:#d8e1e8;
   --pc-brand:#0f8a57;--pc-brand-strong:#087044;--pc-brand-soft:#e6f6ee;
-  --pc-accent:#0b6ff4;--pc-accent-soft:#e9f2ff;--pc-danger:#d94b5b;
+  --pc-accent:#7a3df4;--pc-accent-soft:#e9f2ff;--pc-danger:#d94b5b;
   --pc-radius-sm:10px;--pc-radius:14px;--pc-radius-lg:20px;--pc-radius-xl:28px;
   --pc-shadow-sm:0 1px 3px rgba(13,36,55,.08);--pc-shadow:0 14px 40px rgba(13,36,55,.08);--pc-shadow-lg:0 28px 70px rgba(13,36,55,.14);
   --pc-container:min(1240px,calc(100vw - 40px));--pc-header:72px;
@@ -17,7 +17,7 @@ const css = `
   --pc-bg:#08131f;--pc-surface:#0f1d2b;--pc-surface-2:#152638;--pc-surface-3:#1d3145;
   --pc-ink:#f4f7fa;--pc-text:#c7d1dc;--pc-muted:#91a0b0;--pc-line:#263a4e;
   --pc-brand:#46d69a;--pc-brand-strong:#65e5ad;--pc-brand-soft:rgba(70,214,154,.12);
-  --pc-accent:#79b2ff;--pc-accent-soft:rgba(121,178,255,.12);--pc-danger:#ff7f8e;
+  --pc-accent:#ab8fff;--pc-accent-soft:rgba(121,178,255,.12);--pc-danger:#ff7f8e;
   --pc-shadow-sm:0 1px 3px rgba(0,0,0,.22);--pc-shadow:0 14px 40px rgba(0,0,0,.22);--pc-shadow-lg:0 28px 70px rgba(0,0,0,.35)
 }
 

@@ -209,9 +209,9 @@ html:root body .store-pro-hero:not(.store-pro-hero--pharmacies) .store-pro-copy 
    contraste ao texto e às formas do esqueleto — em vez de uma página em
    branco com spinner ou de um gradiente de cor liso. Fica igual em modo
    claro e escuro de propósito — é o mesmo tratamento escuro das heros. */
-.store-pro-skeleton{min-height:100dvh;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:22px;padding:56px max(20px,calc((100% - 1180px)/2)) 64px;background:var(--pc-canvas,#f4f7fb)}
+.store-pro-skeleton{min-height:100dvh;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:22px;padding:56px max(20px,calc((100% - 1180px)/2)) 64px;background:var(--pc-canvas,#f7f5fa)}
 .store-pro-skeleton__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.store-pro-skeleton__hero{position:relative;z-index:1;display:flex;align-items:center;gap:22px;padding:26px 30px;border-radius:20px;background:var(--pc-surface,#fff);border:1px solid var(--pc-border,#d9e2ef)}
+.store-pro-skeleton__hero{position:relative;z-index:1;display:flex;align-items:center;gap:22px;padding:26px 30px;border-radius:20px;background:var(--pc-surface,#fff);border:1px solid var(--pc-border,#e2dbec)}
 .store-pro-skeleton__logo{width:72px;height:72px;flex-shrink:0;border-radius:18px}
 .store-pro-skeleton__lines{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
 .store-pro-skeleton__bar{display:block;height:13px;border-radius:7px}
@@ -220,7 +220,7 @@ html:root body .store-pro-hero:not(.store-pro-hero--pharmacies) .store-pro-copy 
 .store-pro-skeleton__bar--text{width:min(78%,520px)}
 .store-pro-skeleton__grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
 .store-pro-skeleton__card{height:184px;border-radius:16px}
-.store-pro-skeleton__logo,.store-pro-skeleton__bar,.store-pro-skeleton__card{background:linear-gradient(100deg,color-mix(in srgb,var(--pc-surface-2,#edf3fa) 80%,transparent) 8%,var(--pc-surface-2,#edf3fa) 22%,color-mix(in srgb,var(--pc-surface-2,#edf3fa) 80%,transparent) 36%);background-size:220% 100%;animation:store-pro-shimmer 1.5s ease-in-out infinite}
+.store-pro-skeleton__logo,.store-pro-skeleton__bar,.store-pro-skeleton__card{background:linear-gradient(100deg,color-mix(in srgb,var(--pc-surface-2,#f2ecf8) 80%,transparent) 8%,var(--pc-surface-2,#f2ecf8) 22%,color-mix(in srgb,var(--pc-surface-2,#f2ecf8) 80%,transparent) 36%);background-size:220% 100%;animation:store-pro-shimmer 1.5s ease-in-out infinite}
 @keyframes store-pro-shimmer{0%{background-position:160% 0}100%{background-position:-60% 0}}
 @media(prefers-reduced-motion:reduce){.store-pro-skeleton__logo,.store-pro-skeleton__bar,.store-pro-skeleton__card{animation:none;background-position:0 0}}
 @media(max-width:620px){.store-pro-skeleton{padding:40px 16px 48px;gap:18px}.store-pro-skeleton__hero{flex-direction:column;align-items:flex-start;padding:20px}.store-pro-skeleton__bar--title{width:80%}.store-pro-skeleton__grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.store-pro-skeleton__card{height:150px}}

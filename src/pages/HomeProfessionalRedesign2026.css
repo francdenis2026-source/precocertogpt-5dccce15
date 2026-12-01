@@ -11,21 +11,21 @@
 .pcx-home {
   /* Paleta azul profissional da homepage. O modo claro usa azul real sobre
      superfícies neutras; o escuro usa azul luminoso sobre marinho profundo. */
-  --h-canvas: #f4f7fb;
+  --h-canvas: #f7f5fa;
   --h-surface: #ffffff;
-  --h-surface-2: #edf3fa;
-  --h-border: #d9e2ef;
+  --h-surface-2: #f2ecf8;
+  --h-border: #e2dbec;
   --h-border-strong: #bdcadb;
-  --h-ink: #14213d;
+  --h-ink: #1f1430;
   /* #66756d dava 4.4:1 sobre --h-surface-2/--h-primary-soft (abaixo de
      4.5:1). Escurecido mais um pouco para folgar em qualquer superfície
      clara do tema. */
-  --h-muted: #52647a;
+  --h-muted: #5d5470;
   /* Era #8993a1: 3.11:1 sobre a superfície branca, abaixo do mínimo AA de
      4.5:1 e usado justamente nos rótulos pequenos (preço anterior, "menor
      preço", datas de atualização). Escurecido para 4.7:1 e, na revisão
      seguinte, para 4.9:1+ por segurança. */
-  --h-subtle: #52647a;
+  --h-subtle: #5d5470;
 
   /* Azul principal com contraste AA sobre texto branco. */
   --h-primary: #6b2e9e;
@@ -67,19 +67,19 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .pcx-home {
-    --h-canvas: #08111f;
-    --h-surface: #101c2e;
-    --h-surface-2: #17263b;
+    --h-canvas: #140d1c;
+    --h-surface: #1e1429;
+    --h-surface-2: #281a36;
     --h-border: rgba(255, 255, 255, 0.08);
     --h-border-strong: rgba(255, 255, 255, 0.14);
-    --h-ink: #f4f7fb;
+    --h-ink: #f7f5fa;
     --h-muted: #a9b7c9;
     --h-subtle: #a9b7c9;
 
     --h-primary: #c08cf0;
     --h-primary-dark: #d7b6ff;
     --h-primary-soft: #2e1b42;
-    --h-on-primary: #08111f;
+    --h-on-primary: #140d1c;
     --h-forest: #102a4c;
     --h-forest-deep: #1a0a24;
 
@@ -96,19 +96,19 @@
   }
 }
 [data-theme="dark"] .pcx-home {
-  --h-canvas: #08111f;
-  --h-surface: #101c2e;
-  --h-surface-2: #17263b;
+  --h-canvas: #140d1c;
+  --h-surface: #1e1429;
+  --h-surface-2: #281a36;
   --h-border: rgba(255, 255, 255, 0.08);
   --h-border-strong: rgba(255, 255, 255, 0.14);
-  --h-ink: #f4f7fb;
+  --h-ink: #f7f5fa;
   --h-muted: #a9b7c9;
   --h-subtle: #a9b7c9;
 
   --h-primary: #c08cf0;
   --h-primary-dark: #d7b6ff;
   --h-primary-soft: #2e1b42;
-  --h-on-primary: #08111f;
+  --h-on-primary: #140d1c;
   --h-forest: #102a4c;
   --h-forest-deep: #1a0a24;
 
@@ -503,8 +503,8 @@ html[data-theme="dark"] .pcx-home :is(.pc26-search button, .pc26-hero-search but
    do clique. Âmbar para claro, azul-índigo para escuro. */
 .pcx-header__theme[data-active-theme="light"] { background: #fff6df; border-color: #e7b64e; color: #92660c; }
 .pcx-header__theme[data-active-theme="light"]:hover { background: #fdedc4; border-color: #d9a53a; }
-.pcx-header__theme[data-active-theme="dark"] { background: #16233f; border-color: #3b6fd6; color: #a9c6ff; }
-.pcx-header__theme[data-active-theme="dark"]:hover { background: #1c2b4d; border-color: #5a8bea; }
+.pcx-header__theme[data-active-theme="dark"] { background: #16233f; border-color: #8b5cd6; color: #cdb4ff; }
+.pcx-header__theme[data-active-theme="dark"]:hover { background: #1c2b4d; border-color: #a07aea; }
 @media (max-width: 480px) {
   .pcx-header__theme { width: 36px; height: 36px; }
   .pcx-header__theme svg { width: 16px; height: 16px; }
@@ -1580,14 +1580,14 @@ html[data-theme="light"] .pcx-hero::before {
 .pcx-category i.pcx-category--red { background: color-mix(in srgb, #e8503f 16%, var(--h-surface)); color: #c03a2a; }
 .pcx-category i.pcx-category--amber { background: color-mix(in srgb, #e8a83f 18%, var(--h-surface)); color: #935f0c; }
 .pcx-category i.pcx-category--orange { background: color-mix(in srgb, #ef8a3f 18%, var(--h-surface)); color: #a4540f; }
-.pcx-category i.pcx-category--blue { background: color-mix(in srgb, #4f7de8 16%, var(--h-surface)); color: #2e50ad; }
+.pcx-category i.pcx-category--blue { background: color-mix(in srgb, #9566e8 16%, var(--h-surface)); color: #5a3dad; }
 .pcx-category i.pcx-category--violet { background: color-mix(in srgb, #8a63e0 16%, var(--h-surface)); color: #5b3ec2; }
 .pcx-category i.pcx-category--pink { background: color-mix(in srgb, #e563a0 16%, var(--h-surface)); color: #b23d78; }
 .pcx-category i.pcx-category--slate { background: var(--h-surface-2); color: var(--h-muted); }
 [data-theme="dark"] .pcx-category i.pcx-category--red { background: rgba(232,80,63,.16); color: #f3897a; }
 [data-theme="dark"] .pcx-category i.pcx-category--amber { background: rgba(232,168,63,.16); color: #f0c675; }
 [data-theme="dark"] .pcx-category i.pcx-category--orange { background: rgba(239,138,63,.16); color: #f4ab72; }
-[data-theme="dark"] .pcx-category i.pcx-category--blue { background: rgba(79,125,232,.18); color: #9db4f0; }
+[data-theme="dark"] .pcx-category i.pcx-category--blue { background: rgba(79,125,232,.18); color: #c3b0f0; }
 [data-theme="dark"] .pcx-category i.pcx-category--violet { background: rgba(138,99,224,.18); color: #bda7ef; }
 [data-theme="dark"] .pcx-category i.pcx-category--pink { background: rgba(229,99,160,.18); color: #f0a5c8; }
 .pcx-category__text { display: grid; gap: 0.1rem; min-width: 0; }
@@ -2357,11 +2357,11 @@ div.pcx-skeleton.pcx-store-row { aspect-ratio: auto; height: 4.4rem; }
    comunidade/orgulho local=rosa-vermelho do coração). */
 .pcx-trustbar__list li:nth-child(1) .pcx-trustbar__icon{background:#dff2e6;color:#1c6b3f}
 .pcx-trustbar__list li:nth-child(2) .pcx-trustbar__icon{background:#faecd2;color:#935f0c}
-.pcx-trustbar__list li:nth-child(3) .pcx-trustbar__icon{background:#e1e9fb;color:#2e50ad}
+.pcx-trustbar__list li:nth-child(3) .pcx-trustbar__icon{background:#e1e9fb;color:#5a3dad}
 .pcx-trustbar__list li:nth-child(4) .pcx-trustbar__icon{background:#fbe1ec;color:#b23d78}
 [data-theme="dark"] .pcx-trustbar__list li:nth-child(1) .pcx-trustbar__icon{background:#1c3327;color:#6fd6a0}
 [data-theme="dark"] .pcx-trustbar__list li:nth-child(2) .pcx-trustbar__icon{background:#3a2f18;color:#f0c675}
-[data-theme="dark"] .pcx-trustbar__list li:nth-child(3) .pcx-trustbar__icon{background:#1c2740;color:#9db4f0}
+[data-theme="dark"] .pcx-trustbar__list li:nth-child(3) .pcx-trustbar__icon{background:#1c2740;color:#c3b0f0}
 [data-theme="dark"] .pcx-trustbar__list li:nth-child(4) .pcx-trustbar__icon{background:#3a2030;color:#f0a5c8}
 .pcx-trustbar__icon svg { width: 18px; height: 18px; }
 .pcx-trustbar__list strong { display: block; font-size: 0.86rem; font-weight: 800; color: var(--h-ink); line-height: 1.25; }

@@ -118,8 +118,8 @@
 .ref-page .ref-theme svg { width: 16px; height: 16px; }
 .ref-page .ref-theme[data-active-theme="light"] { background: #fff6df !important; color: #92660c !important; border-color: #e7b64e !important; }
 .ref-page .ref-theme[data-active-theme="light"]:hover { background: #fdedc4 !important; border-color: #d9a53a !important; }
-.ref-page .ref-theme[data-active-theme="dark"] { background: #16233f !important; color: #a9c6ff !important; border-color: #3b6fd6 !important; }
-.ref-page .ref-theme[data-active-theme="dark"]:hover { background: #1c2b4d !important; border-color: #5a8bea !important; }
+.ref-page .ref-theme[data-active-theme="dark"] { background: #16233f !important; color: #cdb4ff !important; border-color: #8b5cd6 !important; }
+.ref-page .ref-theme[data-active-theme="dark"]:hover { background: #1c2b4d !important; border-color: #a07aea !important; }
 .ref-page .ref-favorites-link {
   display: flex; align-items: center; justify-content: center;
   width: 34px !important; height: 34px !important; border-radius: 999px !important;

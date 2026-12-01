@@ -16,11 +16,11 @@
   --pc-card-shadow-hover: 0 18px 42px rgb(9 28 54 / 10%), 0 3px 8px rgb(9 28 54 / 5%);
 
   /* Aliases legados usados pelos painéis de lojista com estilos inline. */
-  --pc-color-background: var(--brand-canvas, #f4f7fb);
+  --pc-color-background: var(--brand-canvas, #f7f5fa);
   --pc-color-surface: var(--brand-surface, #fff);
-  --pc-color-foreground: var(--brand-ink, #14213d);
-  --pc-color-muted: var(--brand-muted, #52647a);
-  --pc-color-border: var(--brand-line, #d9e2ef);
+  --pc-color-foreground: var(--brand-ink, #1f1430);
+  --pc-color-muted: var(--brand-muted, #5d5470);
+  --pc-color-border: var(--brand-line, #e2dbec);
   --pc-color-primary: var(--brand-primary, #6b2e9e);
   --pc-color-primary-foreground: var(--brand-onPrimary, #fff);
   --pc-color-primary-hover: var(--brand-primaryText, #5b2185);
@@ -28,23 +28,23 @@
   --pc-color-accent-foreground: var(--brand-primaryText, #5b2185);
   --pc-color-success: #0b9568;
   --pc-color-danger: #c83d4b;
-  --pc-card-bg: var(--brand-soft, #edf3fa);
+  --pc-card-bg: var(--brand-soft, #f2ecf8);
 }
 
 html[data-theme="dark"] {
-  --pc-color-background: var(--brand-canvas, #08111f);
-  --pc-color-surface: var(--brand-surface, #101c2e);
-  --pc-color-foreground: var(--brand-ink, #f4f7fb);
+  --pc-color-background: var(--brand-canvas, #140d1c);
+  --pc-color-surface: var(--brand-surface, #1e1429);
+  --pc-color-foreground: var(--brand-ink, #f7f5fa);
   --pc-color-muted: var(--brand-muted, #a9b7c9);
-  --pc-color-border: var(--brand-line, #293b52);
+  --pc-color-border: var(--brand-line, #38294a);
   --pc-color-primary: var(--brand-primary, #c08cf0);
-  --pc-color-primary-foreground: var(--brand-onPrimary, #08111f);
+  --pc-color-primary-foreground: var(--brand-onPrimary, #140d1c);
   --pc-color-primary-hover: var(--brand-primaryText, #d7b6ff);
   --pc-color-accent: var(--brand-primarySoft, #2e1b42);
   --pc-color-accent-foreground: var(--brand-primaryText, #d7b6ff);
   --pc-color-success: #42c99a;
   --pc-color-danger: #fb7185;
-  --pc-card-bg: var(--brand-soft, #17263b);
+  --pc-card-bg: var(--brand-soft, #281a36);
 }
 
 html,
@@ -54,13 +54,13 @@ body {
 }
 
 body {
-  color: var(--brand-ink, #14213d);
-  background: var(--brand-canvas, #f4f7fb);
+  color: var(--brand-ink, #1f1430);
+  background: var(--brand-canvas, #f7f5fa);
 }
 
 html[data-theme="dark"] body {
-  color: var(--brand-ink, #f4f7fb);
-  background: var(--brand-canvas, #08111f);
+  color: var(--brand-ink, #f7f5fa);
+  background: var(--brand-canvas, #140d1c);
 }
 
 /* A mesma base visual em todas as experiências públicas. */
@@ -139,7 +139,7 @@ html:root body :is(.ref-theme, .pcx-header__theme, .pcx-header__icon) {
 
 html:root body .ref-footer {
   background: var(--brand-navy);
-  color: #f4f7fb;
+  color: #f7f5fa;
 }
 
 html:root body .ref-footer :is(a, p, small) {
@@ -315,7 +315,7 @@ html:root body :is(.search26-page, .sector-hub, .store-pro-page, .pdl-page) :is(
 
 .pc-merchant-sidebar {
   background: var(--brand-navy) !important;
-  color: #f4f7fb !important;
+  color: #f7f5fa !important;
   border-right: 1px solid color-mix(in srgb, #fff 9%, transparent);
 }
 
@@ -400,7 +400,7 @@ html:root body :is(.acc-sidebar, .acw-sidebar) {
   top: 0;
   height: 100dvh;
   background: var(--brand-navy) !important;
-  color: #f4f7fb !important;
+  color: #f7f5fa !important;
   border-right: 1px solid color-mix(in srgb, #fff 10%, transparent);
 }
 
@@ -1159,7 +1159,7 @@ html:root body .acw-gap-hero p {
 }
 
 html:root body .acw-gap-hero small {
-  color: #a9c7f3 !important;
+  color: #cbb3f3 !important;
 }
 
 html:root body .acw-gap-hero select {
@@ -1928,7 +1928,7 @@ html:root body .pc-user-avatar {
 html:root body .pc-user-menu {
   border-color: color-mix(in srgb, var(--brand-primary) 40%, #fff);
   background: var(--brand-navy);
-  color: #f4f7fb;
+  color: #f7f5fa;
 }
 
 html:root body .pc-user-menu > header {
@@ -1945,7 +1945,7 @@ html:root body .pc-user-menu > button {
 html:root body .pc-user-menu > header em,
 html:root body .pc-user-menu nav a > svg {
   background: color-mix(in srgb, var(--brand-primary) 22%, var(--brand-navy));
-  color: #cfe0f7;
+  color: #e6dbf7;
 }
 
 html:root body .pc-user-menu nav a:is(:hover, :focus-visible),
@@ -2259,7 +2259,7 @@ html:root body .pc-offers__badge {
 }
 
 html[data-theme="dark"] body .pc-offers__badge {
-  color: #08111f;
+  color: #140d1c;
 }
 
 
@@ -2405,3 +2405,9 @@ html:root body .ref-info > a:focus-visible {
     width: 100%;
   }
 }
+
+
+/* Item ativo da navegação de setores: o link fica branco sobre o roxo, mas os
+   textos internos mantinham tinta escura e sumiam no fundo. */
+.sector-nav > a.is-active :is(strong, small),
+.sector-nav--compact > a.is-active :is(strong, small) { color: inherit !important; }
