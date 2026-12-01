@@ -1,0 +1,21 @@
+/* Telas grandes: o conteúdo parava em ~1200px e sobravam 360px de cada lado em
+   um monitor de 1920px. Acima de 1600px os blocos principais crescem até
+   1440px, o bastante para aproveitar a tela sem esticar demais a linha de
+   texto (que continua limitada dentro de cada bloco). */
+@media (min-width: 1600px) {
+  .ph-wrap,
+  .phc { width: min(1440px, calc(100% - 64px)); }
+
+  /* O limite real está nos contêineres-pai (shell) de cada página. */
+  .search26-shell,
+  .ref-shell,
+  .pro-basket-shell,
+  .pdl-shell,
+  .store-pro-shell,
+  .ref-directory__main,
+  .sector-shell { width: min(1400px, calc(100% - 48px)) !important; max-width: none !important; }
+}
+@media (min-width: 2200px) {
+  .ph-wrap,
+  .phc { width: min(1560px, calc(100% - 80px)); }
+}

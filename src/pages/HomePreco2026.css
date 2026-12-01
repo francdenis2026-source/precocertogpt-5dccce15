@@ -14,6 +14,7 @@
   --ph-band-ink: #f5eefb;
   --ph-band-muted: #c0a8d2;
   --ph-shadow: 0 1px 2px rgba(15, 29, 42, .06), 0 8px 24px -12px rgba(15, 29, 42, .18);
+  --ph-gap: clamp(36px, 5vw, 64px);
   --ph-gold: #e3a008;
   --ph-gold-ink: #8a5a00;
   --ph-gold-soft: #fff3d4;
@@ -40,6 +41,21 @@ html[data-theme="dark"] .ph {
   --ph-band: #22102f;
   --ph-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px -14px rgba(0, 0, 0, .6);
 }
+/* Fundo contínuo: uma textura clara fixa atrás de toda a página, para ela não
+   ficar plana depois do hero. O hero tem fundo próprio e cobre a textura. */
+.ph { position: relative; isolation: isolate; }
+.ph::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/home-2026/fundo-continuo-2026.webp") center / cover no-repeat;
+  opacity: .55;
+  pointer-events: none;
+}
+html[data-theme="dark"] .ph::before { opacity: .07; }
+@media (prefers-reduced-motion: no-preference) { .ph::before { will-change: auto; } }
+
 .ph ::selection { background: var(--ph-save); color: #fff; }
 .ph a { color: inherit; text-decoration: none; }
 .ph :focus-visible { outline: 3px solid var(--ph-save); outline-offset: 2px; border-radius: 8px; }
@@ -104,7 +120,13 @@ html[data-theme="dark"] .ph-thumb--empty { background: var(--ph-surface-2); }
 .ph-thumb--empty svg { width: 40%; height: 40%; }
 
 /* Seções */
-.ph-section { padding-top: clamp(40px, 6vw, 72px); }
+/* Ritmo vertical único: o espaço entre blocos vem de uma só medida, em vez de
+   cada bloco trazer a sua (antes alternava 0, 28, 32, 40 e 88px). */
+.ph-section { padding-top: 0; }
+.ph main > * + *:not(.ph-board-strip) { margin-top: var(--ph-gap); }
+.ph-notes-banner, .ph-list-promo { margin-bottom: 0; }
+.ph main > .ph-band { margin-top: calc(var(--ph-gap) * 1.5); }
+.ph main > .ph-band + * { margin-top: calc(var(--ph-gap) * 1.5); }
 .ph-section__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
 .ph-section__head h2 { margin: 0; font-size: clamp(1.45rem, 2.4vw, 1.9rem); font-weight: 800; letter-spacing: -0.025em; }
 .ph-section__head p { margin: 6px 0 0; color: var(--ph-muted); font-size: 15px; }
@@ -135,7 +157,29 @@ html[data-theme="dark"] .ph-thumb--empty { background: var(--ph-surface-2); }
 .ph-empty a { color: var(--ph-save-ink); font-weight: 700; }
 
 /* Faixa Cesta Inteligente */
-.ph-band { margin-top: clamp(48px, 7vw, 88px); padding: clamp(40px, 6vw, 72px) 0; background: var(--ph-band); color: var(--ph-band-ink); }
+.ph-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(40px, 6vw, 72px) 0;
+  background: var(--ph-band);
+  color: var(--ph-band-ink);
+}
+.ph-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url("../assets/home-2026/faixa-mercado-2026.webp") 70% 50% / cover no-repeat;
+}
+/* Véu: garante o contraste do texto claro sobre a foto. */
+.ph-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, rgba(34, 14, 46, .96) 0%, rgba(34, 14, 46, .92) 46%, rgba(34, 14, 46, .88) 100%);
+}
 .ph-band__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
 .ph-band h2 { max-width: 18ch; margin: 0; font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
 .ph-band p { max-width: 52ch; margin: 16px 0 0; color: var(--ph-band-muted); font-size: 1.05rem; line-height: 1.6; }
@@ -422,7 +466,7 @@ html[data-theme="dark"] .ph .ph-hero__search .pc26-live-search__icon { color: #0
   .ph-board-strip .ph-board__row .ph-thumb { grid-row: auto; }
   .ph-board-strip .ph-board__price { grid-column: auto; display: grid; justify-items: end; }
   .ph-board__price strong { white-space: nowrap; }
-  .ph-section { padding-top: 38px; }
+  .ph-section { padding-top: 0; }
   .ph-section__head { align-items: flex-start; gap: 12px; }
   .ph-section__head > a { font-size: 13px; }
   .ph-offer__name { min-height: 2.6em; }
