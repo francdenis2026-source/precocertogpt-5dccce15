@@ -20,6 +20,7 @@ import { useFavorites } from "../features/favorites/FavoritesProvider";
 import { useStoreFavorites } from "../features/favorites/StoreFavoritesProvider";
 import { usePriceVisibility } from "../hooks/usePriceVisibility";
 import { ProductCardActions } from "../components/catalog/ProductCardActions";
+import { CatalogViewToggle, useCatalogView } from "../components/catalog/CatalogViewToggle";
 import { formatProductSpec, humanizeCategory, properCaseIfShouting, whatsappHref } from "./storeDisplayFormat";
 import "./StoreDetailProfessional.css";
 import "./StoreExperienceAcai2026.css";
@@ -208,6 +209,7 @@ export function StoreDetailProfessional() {
     return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 3);
   }, [allProducts]);
 
+  const [catalogView, setCatalogView] = useCatalogView();
   const categories = useMemo(() => ["Todos", ...Array.from(new Set(allProducts.map(product => product.category).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt-BR"))], [allProducts]);
 
   // Um mercado que também tem açougue interno aparece no diretório de
@@ -404,9 +406,10 @@ export function StoreDetailProfessional() {
           <label className="store-pro-search"><Search /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Ex.: refresco, Brassuk, leite em pó…" aria-label="Buscar no catálogo do estabelecimento" /></label>
           <label className="store-pro-select"><SlidersHorizontal /><select value={category} onChange={event => setCategory(event.target.value)} aria-label="Filtrar por categoria">{categories.map(item => <option key={item} value={item}>{item === "Todos" ? item : humanizeCategory(item)}</option>)}</select></label>
           <label className="store-pro-select"><select value={sort} onChange={event => setSort(event.target.value as typeof sort)} aria-label="Ordenar produtos"><option value="name">Ordenar: A-Z</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option></select></label>
+          <CatalogViewToggle value={catalogView} onChange={setCatalogView} className="store-pro-view" />
         </div>
 
-        {visibleProducts.length ? <div className="ref-product-grid store-pro-grid">
+        {visibleProducts.length ? <div className="ref-product-grid store-pro-grid" data-view={catalogView}>
           {shownProducts.map(product => {
             const brandKnown = cleanBrand(product.brand) !== "Marca não informada";
             return <Link key={product.id} to={`/produto/${product.slug || product.id}`}>

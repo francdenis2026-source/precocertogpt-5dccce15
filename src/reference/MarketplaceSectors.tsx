@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
+import { CatalogViewToggle, useCatalogView } from "../components/catalog/CatalogViewToggle";
 import { ArrowRight, BadgeCheck, BookOpen, BriefcaseBusiness, Croissant, Grid2X2, HeartPulse, LockKeyhole, MapPin, Pill, Plus, Sandwich, Scale, ShieldCheck, ShoppingBasket, Sparkles, Store, UserPlus, type LucideIcon } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import type { CatalogPayload } from "../data/catalog";
@@ -184,6 +185,7 @@ function DirectoryFooter({ sector }: { sector: MarketplaceSector }) {
 }
 
 function SectorProductList({ catalog, sector }: { catalog: CatalogPayload | null; sector: MarketplaceSector }) {
+  const [catalogView, setCatalogView] = useCatalogView();
   const location = useLocation();
   const { userId } = useFavorites();
   const { allPricesVisible } = usePriceVisibility();
@@ -201,9 +203,9 @@ function SectorProductList({ catalog, sector }: { catalog: CatalogPayload | null
   return <section className="sector-product-list" aria-label={`Produtos de ${sector.shortLabel}`}>
     <div className="sector-product-list__heading">
       <div><span>PRODUTOS PUBLICADOS</span><h2>Itens com preço nesta categoria</h2></div>
-      <Link to="/buscar">Ver todos <ArrowRight aria-hidden="true" /></Link>
+      <div className="sector-product-list__tools"><CatalogViewToggle value={catalogView} onChange={setCatalogView} /><Link to="/buscar">Ver todos <ArrowRight aria-hidden="true" /></Link></div>
     </div>
-    <div className="sector-product-list__grid">
+    <div className="sector-product-list__grid" data-view={catalogView}>
       {shownProducts.map(product => (
         <Link key={product.id} className="sector-product-card" to={`/produto/${product.slug || product.id}`}>
           <span className="sector-product-card__media"><CatalogProductThumb product={product} size="md" /></span>

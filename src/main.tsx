@@ -116,4 +116,5 @@ import "./styles/global/public-pages-layout-2026.css";
 
 import "./styles/global/campaign-heroes-2026.css";
 import "./styles/global/native-select-contrast-2026.css";
+import "./styles/global/catalog-view-modes-2026.css";
 
