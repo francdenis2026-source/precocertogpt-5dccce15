@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="120" viewBox="0 0 180 120" role="img" aria-label="Mercantil Bartolomeu">
+  <rect width="180" height="120" rx="18" fill="#F6F1E4"/>
+  <!-- selo: cesta com B -->
+  <g transform="translate(90 44)">
+    <circle r="31" fill="#2F6B4F"/>
+    <circle r="27" fill="none" stroke="#E9B949" stroke-width="2"/>
+    <path d="M-17 -4 L-11 -15 M17 -4 L11 -15" stroke="#E9B949" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-21 -4 H21 L16 17 Q15 20 12 20 H-12 Q-15 20 -16 17 Z" fill="#E9B949"/>
+    <text x="0" y="14" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#2F6B4F">B</text>
+  </g>
+  <text x="90" y="95" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="9.5" letter-spacing="3" font-weight="700" fill="#2F6B4F">MERCANTIL</text>
+  <text x="90" y="111" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#1F3D2E">Bartolomeu</text>
+</svg>
