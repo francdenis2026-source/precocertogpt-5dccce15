@@ -187,7 +187,12 @@ export function StoreDetailProfessional() {
 
   const allProducts = useMemo(() => {
     if (!catalog || !store) return [];
-    return catalog.products.filter(item => item.offers?.some(offer => String(offer.establishmentId) === String(store.id)) || String(item.establishmentId) === String(store.id));
+    // Na página da loja o preço mostrado é o DESTA loja, não o menor da cidade.
+    return catalog.products.flatMap(item => {
+      const own = item.offers?.find(offer => String(offer.establishmentId) === String(store.id));
+      if (own) return [{ ...item, minPrice: own.value, capturedAt: own.capturedAt || item.capturedAt }];
+      return String(item.establishmentId) === String(store.id) ? [item] : [];
+    });
   }, [catalog, store]);
 
   // Data da coleta de preço mais recente entre os produtos da loja — o que
@@ -421,7 +426,7 @@ export function StoreDetailProfessional() {
               em vez de anunciar a ausência dela. */}
           <span className={`store-pro-brand${brandKnown ? "" : " store-pro-brand--empty"}`} aria-hidden={brandKnown ? undefined : true}>{brandKnown && <><Tag aria-hidden="true"/><b>Marca</b> {cleanBrand(product.brand)}</>}</span>
           <span className="store-pro-spec">{formatProductSpec(product.size, product.unit)}</span>
-          <footer><em>Menor preço</em><b>{brl.format(product.minPrice)}</b></footer>
+          <footer><em>Preço aqui</em><b>{brl.format(product.minPrice)}</b></footer>
         </Link>;
           })}
           {teaserProducts.map(product => {
@@ -431,7 +436,7 @@ export function StoreDetailProfessional() {
           <small className="store-pro-category">{humanizeCategory(product.category)}</small>
           <strong>{properCaseIfShouting(product.name)}</strong>
           <span className={`store-pro-brand${brandKnown ? "" : " store-pro-brand--empty"}`} aria-hidden={brandKnown ? undefined : true}>{brandKnown && <><Tag aria-hidden="true"/><b>Marca</b> {cleanBrand(product.brand)}</>}</span>
-          <footer className="store-pro-product__blur"><em>Menor preço</em><b>{brl.format(product.minPrice)}</b></footer>
+          <footer className="store-pro-product__blur"><em>Preço aqui</em><b>{brl.format(product.minPrice)}</b></footer>
           <i className="store-pro-product__lock"><LockKeyhole aria-hidden="true"/></i>
         </Link>;
           })}
