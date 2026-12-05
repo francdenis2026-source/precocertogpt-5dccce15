@@ -15,6 +15,7 @@ import {
   ArrowLeft, BadgeCheck, Building2, Code2, Heart, Home, Info, LayoutDashboard, Mail,
   MapPin, Menu, MessageCircle, Moon, Search, ShieldCheck, ShoppingBag, ShoppingBasket,
   SlidersHorizontal, Store, Sun, UserRound, X,
+  ListChecks,
 } from "lucide-react";
 import { OnlinePresence } from "../components/OnlinePresence";
 import { HeaderRadioPlayer } from "../components/PersistentRadio";
@@ -294,6 +295,7 @@ export function PublicHeader({ current, backOnly = false, title }: { current?: P
         <Link {...activeProps("search")} to="/buscar">Buscar</Link>
         <Link {...activeProps("stores")} to="/estabelecimentos">Estabelecimentos</Link>
         <Link {...activeProps("basket")} to="/cesta-basica">Lista {count > 0 && <b>{count}</b>}</Link>
+        <Link to="/minha-lista">Minha lista</Link>
       </nav>
       <div className="ref-header__utility">
         <span className="ref-location"><MapPin aria-hidden="true" /><span><small>Você está em</small><strong>Feijó, AC</strong></span></span>
@@ -316,6 +318,7 @@ export function PublicHeader({ current, backOnly = false, title }: { current?: P
       <Link {...activeProps("search")} to="/buscar" onClick={() => setMenu(false)}><Search aria-hidden="true" /> Buscar no PreçoCerto</Link>
       <Link {...activeProps("stores")} to="/estabelecimentos" onClick={() => setMenu(false)}><Store aria-hidden="true" /> Estabelecimentos</Link>
       <Link {...activeProps("basket")} to="/cesta-basica" onClick={() => setMenu(false)}><ShoppingBasket aria-hidden="true" /> Lista de compras</Link>
+      <Link to="/minha-lista" onClick={() => setMenu(false)}><ListChecks aria-hidden="true" /> Minha lista (comparar preços)</Link>
       <Link {...activeProps("profile")} to="/favoritos" onClick={() => setMenu(false)}><Heart aria-hidden="true" /> Meus favoritos</Link>
       <Link to="/lojista" onClick={() => setMenu(false)}><Building2 aria-hidden="true" /> Para negócios</Link>
       <div className="ref-mobile-menu__footer"><ThemeButton /><span>Alterar tema</span></div>
