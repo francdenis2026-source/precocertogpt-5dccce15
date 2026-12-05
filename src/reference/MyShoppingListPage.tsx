@@ -65,6 +65,7 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 export function MyShoppingListPage() {
   const [products, setProducts] = useState<Product[] | null>(null);
   const [userKey, setUserKey] = useState<string | null>(null);
+  const [cloudUser, setCloudUser] = useState<string | null>(null);
   const [items, setItems] = useState<Item[]>([]);
   const [draft, setDraft] = useState("");
   const [store, setStore] = useState("all");
@@ -75,11 +76,20 @@ export function MyShoppingListPage() {
     let alive = true;
     fetchCatalog().then(d => { if (alive) setProducts(d.products); }).catch(() => alive && setProducts([]));
     const session = supabase ? supabase.auth.getSession().then(r => r.data.session) : Promise.resolve(null);
-    session.then(sess => {
+    session.then(async sess => {
       if (!alive) return;
-      const key = `pc-minha-lista:${sess?.user.id ?? "anon"}`;
+      const id = sess?.user.id ?? null;
+      const key = `pc-minha-lista:${id ?? "anon"}`;
+      let saved: { items?: Item[]; store?: string; sort?: SortMode } | null = null;
+      try { saved = JSON.parse(localStorage.getItem(key) || "null"); } catch { /* sem armazenamento */ }
+      // Na conta (tabela my_shopping_list); se a tabela ainda não existir, fica só no navegador.
+      if (supabase && id) {
+        const { data, error } = await supabase.from("my_shopping_list").select("items,store,sort").eq("user_id", id).maybeSingle();
+        if (!error) { setCloudUser(id); if (data) saved = data as typeof saved; }
+      }
+      if (!alive) return;
+      if (saved?.items) { setItems(saved.items); setStore(saved.store ?? "all"); setSort((saved.sort as SortMode) ?? "price"); }
       setUserKey(key);
-      try { const saved = JSON.parse(localStorage.getItem(key) || "null"); if (saved?.items) { setItems(saved.items); setStore(saved.store ?? "all"); setSort(saved.sort ?? "price"); } } catch { /* sem armazenamento */ }
     });
     return () => { alive = false; };
   }, []);
@@ -87,7 +97,13 @@ export function MyShoppingListPage() {
   useEffect(() => {
     if (!userKey) return;
     try { localStorage.setItem(userKey, JSON.stringify({ items, store, sort })); } catch { /* sem armazenamento */ }
-  }, [items, store, sort, userKey]);
+    if (!supabase || !cloudUser) return;
+    const client = supabase;
+    const timer = window.setTimeout(() => {
+      void client.from("my_shopping_list").upsert({ user_id: cloudUser, items, store, sort, updated_at: new Date().toISOString() });
+    }, 600);
+    return () => window.clearTimeout(timer);
+  }, [items, store, sort, userKey, cloudUser]);
 
   const stores = useMemo(() => {
     const map = new Map<string, string>();
