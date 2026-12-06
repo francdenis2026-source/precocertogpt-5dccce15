@@ -33,6 +33,7 @@ import { AppDock } from "../reference/PublicChrome";
 import { Footer } from "../components/home/Footer";
 import { Header } from "../components/home/Header";
 import { LiveProductSearch } from "../components/home/LiveProductSearch";
+import { readableName } from "../lib/displayName";
 import { RecentUpdates, ShareReceiptsBanner } from "../components/home/RecentUpdates";
 import { DeveloperContact } from "../components/home/DeveloperContact";
 import { ShoppingListPromo } from "../components/home/ShoppingListPromo";
@@ -97,7 +98,6 @@ function ProductThumb({ product, size }: { product: Product; size: number }) {
       aria-label={`Foto de ${product.name} indisponível`}
     >
       <ImageOff aria-hidden="true" />
-      {size >= 100 && <small>Imagem indisponível</small>}
     </span>
   );
 }
@@ -131,8 +131,8 @@ function BestPriceBoard({ products, loading, guest }: { products: Product[]; loa
               <Link className={`ph-board__row${locked ? " is-locked" : ""}`} to={locked ? SIGNUP_HREF : productHref(product)} aria-label={locked ? `${product.name}: crie sua conta grátis para ver o preço` : undefined}>
                 <ProductThumb product={product} size={48} />
                 <span className="ph-board__info">
-                  <strong>{product.name}</strong>
-                  <small><StoreIcon aria-hidden="true" /> {product.establishment || `${product.storeCount} lojas`}</small>
+                  <strong>{readableName(product.name)}</strong>
+                  <small><StoreIcon aria-hidden="true" /> {readableName(product.establishment) || `${product.storeCount} lojas`}</small>
                 </span>
                 {locked ? (
                   <span className="ph-board__price ph-board__price--locked">
@@ -164,8 +164,8 @@ function LockedOfferCard({ product }: { product: Product }) {
     <article className="ph-offer ph-offer--locked" aria-hidden="true">
       <span className="ph-offer__link">
         <span className="ph-offer__media"><ProductThumb product={product} size={200} /></span>
-        <span className="ph-offer__store"><StoreIcon aria-hidden="true" /><span>{product.establishment || "Estabelecimento"}</span></span>
-        <span className="ph-offer__name">{product.name}</span>
+        <span className="ph-offer__store"><StoreIcon aria-hidden="true" /><span>{readableName(product.establishment) || "Estabelecimento"}</span></span>
+        <span className="ph-offer__name">{readableName(product.name)}</span>
         {product.size && product.size.trim() !== "-" && <span className="ph-offer__size">{product.size}</span>}
         <span className="ph-offer__price"><small>a partir de</small><strong>{MASKED_PRICE}</strong><del>{MASKED_PRICE}</del></span>
         <span className="ph-offer__save"><TrendingDown aria-hidden="true" /> Economize {MASKED_PRICE}</span>
@@ -203,8 +203,8 @@ function OfferCard({ product }: { product: Product }) {
           <ProductThumb product={product} size={200} />
           {percent >= 5 && <span className="ph-offer__badge">-{percent}%</span>}
         </span>
-        <StoreLine name={product.establishment} />
-        <span className="ph-offer__name">{product.name}</span>
+        <StoreLine name={readableName(product.establishment)} />
+        <span className="ph-offer__name">{readableName(product.name)}</span>
         {product.size && product.size.trim() !== "-" && <span className="ph-offer__size">{product.size}</span>}
         <span className="ph-offer__price">
           <small>a partir de</small>
@@ -373,8 +373,10 @@ export function HomeNew2026() {
         </section>
 
         <RecentUpdates products={products} stores={catalog.stores} />
-        <ShareReceiptsBanner />
-        <ShoppingListPromo guest={guest} />
+        <div className="ph-wrap ph-duo">
+          <ShareReceiptsBanner />
+          <ShoppingListPromo guest={guest} />
+        </div>
 
         <section className="ph-band" aria-labelledby="ph-basket-title">
           <div className="ph-wrap ph-band__grid">
@@ -409,7 +411,7 @@ export function HomeNew2026() {
                 <li key={store.id}>
                   <Link className="ph-store" to={`/estabelecimento/${store.slug}`}>
                     <StoreMark store={store} />
-                    <span><strong>{store.name}</strong><small>{store.neighborhood || "Feijó"} · {integer.format(store.products)} produtos</small></span>
+                    <span><strong>{readableName(store.name)}</strong><small>{store.neighborhood || "Feijó"} · {integer.format(store.products)} produtos</small></span>
                   </Link>
                 </li>
               ))}
@@ -429,7 +431,8 @@ export function HomeNew2026() {
           </section>
         )}
 
-        <section className="ph-section ph-wrap" aria-labelledby="ph-qr-title">
+        <div className="ph-wrap ph-duo">
+        <section aria-labelledby="ph-qr-title">
           <div className="ph-qr">
             <div>
               <h2 id="ph-qr-title">Leve o PreçoCerto no bolso</h2>
@@ -440,7 +443,7 @@ export function HomeNew2026() {
           </div>
         </section>
 
-        <section className="ph-section ph-wrap" aria-labelledby="ph-merchant-title">
+        <section aria-labelledby="ph-merchant-title">
           <div className="ph-merchant">
             <span className="ph-merchant__icon" aria-hidden="true"><BadgeCheck /></span>
             <div>
@@ -450,6 +453,7 @@ export function HomeNew2026() {
             <Link className="ph-btn ph-btn--primary" to="/cadastro-lojista">Cadastrar minha loja <ArrowRight aria-hidden="true" /></Link>
           </div>
         </section>
+        </div>
         <OtherProjects />
 
         <DeveloperContact />

@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { X } from "lucide-react";
 import type { Product } from "../../data/catalog";
 import { resolveProductImage } from "../../data/productImageResolver";
+import { readableName } from "../../lib/displayName";
 import "./ProductQuickModal.css";
 
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -70,7 +71,7 @@ export function ProductQuickModal({ product, onClose }: ProductQuickModalProps) 
             {image ? <img src={image} alt="" width="64" height="64" loading="lazy" decoding="async" /> : null}
           </div>
           <div className="pqm__title">
-            <h2 id="pqm-title">{product.name}</h2>
+            <h2 id="pqm-title">{readableName(product.name)}</h2>
             <p>{[product.brand, product.size && product.size !== "-" ? product.size : product.category].filter(Boolean).join(" · ")}</p>
           </div>
           <button type="button" className="pqm__close" onClick={onClose} aria-label="Fechar">
@@ -88,7 +89,7 @@ export function ProductQuickModal({ product, onClose }: ProductQuickModalProps) 
           {offers.map(offer => (
             <li key={String(offer.establishmentId)}>
               <div className="pqm__store">
-                <strong>{offer.establishment}</strong>
+                <strong>{readableName(offer.establishment)}</strong>
                 <small>{formatDate(offer.capturedAt)}</small>
               </div>
               <div className="pqm__price">

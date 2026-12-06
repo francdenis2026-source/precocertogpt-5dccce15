@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Receipt } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Receipt, Store } from "lucide-react";
 import type { Product, StoreRow } from "../../data/catalog";
+import { readableName } from "../../lib/displayName";
 
 const TIME_ZONE = "America/Rio_Branco";
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -82,9 +83,24 @@ export function buildRecentUpdates(products: Product[], stores: StoreRow[], limi
 const changedOf = (group: UpdateGroup) =>
   group.changes.filter(change => change.previous !== undefined && change.previous !== change.value);
 
-function variation(change: Change) {
-  const delta = (change.value - (change.previous ?? change.value)) / (change.previous ?? change.value);
-  return `${money.format(change.previous ?? change.value)} → ${money.format(change.value)} (${percent.format(delta)})`;
+const plural = (n: number, one: string, many: string) => `${integer.format(n)} ${n === 1 ? one : many}`;
+
+function Variation({ change }: { change: Change }) {
+  const previous = change.previous ?? change.value;
+  const delta = (change.value - previous) / previous;
+  const up = delta > 0;
+  return (
+    <span className="ph-update__price">
+      <b>{money.format(change.value)}</b>
+      <small>
+        <s>{money.format(previous)}</s>
+        <span className={`ph-update__delta ${up ? "is-up" : "is-down"}`}>
+          {up ? <ArrowUpRight aria-hidden="true" /> : <ArrowDownRight aria-hidden="true" />}
+          <span className="sr-only">{up ? "subiu" : "baixou"} </span>{percent.format(delta).replace("-", "−")}
+        </span>
+      </small>
+    </span>
+  );
 }
 
 export function RecentUpdates({ products, stores }: { products: Product[]; stores: StoreRow[] }) {
@@ -96,38 +112,41 @@ export function RecentUpdates({ products, stores }: { products: Product[]; store
       <header className="ph-section__head">
         <div>
           <h2 id="ph-updates-title">Últimas atualizações</h2>
-          <p>De qual loja vieram os novos preços e quando. Cada atualização traz apenas alguns produtos.</p>
+          <p>Preços que mudaram na última nota de cada loja.</p>
         </div>
       </header>
       <ul className="ph-updates">
         {groups.map(group => {
           const changed = changedOf(group);
           const shown = changed.slice(0, 3);
-          const scope = group.total
-            ? `${integer.format(changed.length)} de ${integer.format(group.total)} produtos com preço novo. Os demais seguem com o último preço registrado.`
-            : `${integer.format(changed.length)} produtos com preço novo. Os demais seguem com o último preço registrado.`;
+          const rest = changed.length - shown.length;
           return (
             <li key={group.key} className="ph-update">
-              <div className="ph-update__head">
-                <strong>{group.store}</strong>
+              <header className="ph-update__head">
+                <span className="ph-update__icon"><Store aria-hidden="true" /></span>
+                <div className="ph-update__who">
+                  <strong>{readableName(group.store)}</strong>
+                  <small>
+                    {plural(changed.length, "preço novo", "preços novos")}
+                    {group.total ? ` de ${plural(group.total, "produto", "produtos")}` : ""}
+                  </small>
+                </div>
                 <time dateTime={group.capturedAt}>{dayLabel(group.capturedAt)}</time>
-              </div>
-              <p className="ph-update__scope">{scope}</p>
+              </header>
               <ul className="ph-update__items">
                 {shown.map(change => (
                   <li key={change.productId}>
-                    <span>{change.name}</span>
-                    <span>{variation(change)}</span>
+                    <span className="ph-update__name">{readableName(change.name)}</span>
+                    <Variation change={change} />
                   </li>
                 ))}
               </ul>
-              {changed.length > shown.length && (
-                <p className="ph-update__more">+ {integer.format(changed.length - shown.length)} produtos com preço novo</p>
-              )}
+              {rest > 0 && <p className="ph-update__more">e mais {plural(rest, "produto", "produtos")} com preço novo</p>}
             </li>
           );
         })}
       </ul>
+      <p className="ph-updates__note">Os outros produtos de cada loja mantêm o último preço registrado.</p>
     </section>
   );
 }
