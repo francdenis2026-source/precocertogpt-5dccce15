@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ImageOff } from "lucide-react";
+import { CategoryPlaceholder } from "./CategoryPlaceholder";
 import type { Product } from "../../data/catalog";
 import { resolveProductImage } from "../../data/productImageResolver";
 import "./ProductThumb.css";
@@ -41,9 +41,7 @@ export function ProductThumb({ product, size = "md", className = "", eager = fal
         />
       )}
       {state === "failed" && (
-        <span className="pthumb__fallback" role="img" aria-label={`Foto de ${product.name} indisponível`}>
-          <><ImageOff aria-hidden="true" /><small>Imagem indisponível</small></>
-        </span>
+        <span className="pthumb__fallback"><CategoryPlaceholder category={product.category} name={product.name} /></span>
       )}
     </span>
   );

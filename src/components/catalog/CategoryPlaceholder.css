@@ -1,0 +1,14 @@
+/* Produto sem foto: ícone da categoria sobre um fundo suave na cor dela. */
+.pc-cat-ph{position:relative;display:grid;place-items:center;align-content:center;gap:6px;width:100%;height:100%;min-height:inherit;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--ph) 16%,#fff) 0%,color-mix(in srgb,var(--ph) 7%,#fff) 70%);color:var(--ph)}
+.pc-cat-ph__icon{display:grid;place-items:center;width:clamp(34px,38%,64px);aspect-ratio:1;border-radius:30%;background:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--ph) 22%,transparent)}
+.pc-cat-ph__icon svg{width:56%;height:56%;stroke-width:1.8}
+.pc-cat-ph small{max-width:90%;overflow:hidden;color:color-mix(in srgb,var(--ph) 80%,#222);font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-overflow:ellipsis;white-space:nowrap}
+html[data-theme="dark"] .pc-cat-ph{background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--ph) 26%,#161b21) 0%,color-mix(in srgb,var(--ph) 12%,#161b21) 70%)}
+html[data-theme="dark"] .pc-cat-ph__icon{background:#1e252c}
+html[data-theme="dark"] .pc-cat-ph small{color:color-mix(in srgb,var(--ph) 60%,#fff)}
+/* Miniaturas pequenas (listas): só o ícone */
+.pthumb--sm .pc-cat-ph>small,.search26-thumb .pc-cat-ph>small,.ref-search-results__image .pc-cat-ph>small,.pro-basket-thumb .pc-cat-ph>small,[data-view="list"] .pc-cat-ph>small{display:none!important}
+/* Garante o tamanho certo mesmo dentro das molduras antigas de "sem foto" */
+:is(.store-pro-fallback,.pthumb__fallback,.ref-product-fallback,.pcx-product__no-photo):has(>.pc-cat-ph){padding:0!important;overflow:hidden}
+.pc-cat-ph .pc-cat-ph__icon svg{width:56%!important;height:56%!important;max-width:none!important;max-height:none!important;opacity:1!important}
+.pc-cat-ph>small{display:block}

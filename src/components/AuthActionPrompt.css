@@ -39,15 +39,19 @@ html[data-theme="dark"] .pc-auth-prompt__actions a{border-color:#2a323a;backgrou
 html[data-theme="dark"] .pc-auth-prompt__actions a.is-primary{border-color:#28cc70;background:linear-gradient(135deg,#28cc70,#21c768);color:#06120d}
 html[data-theme="dark"] .pc-auth-prompt__body>small{color:#7d868f}
 
+/* Celular: folha que sobe de baixo, só com a altura do conteúdo
+   (antes ocupava a tela inteira e deixava um vão branco no meio). */
 @media(max-width:480px){
-  .pc-auth-prompt{padding:0}
-  .pc-auth-prompt__card{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;justify-content:flex-end}
-  .pc-auth-prompt__hero{height:38vh;min-height:190px;max-height:280px}
-  .pc-auth-prompt__body{display:flex;flex-direction:column;flex:1;padding:20px 22px calc(18px + env(safe-area-inset-bottom))}
-  .pc-auth-prompt__copy h2{font-size:1.55rem}
-  .pc-auth-prompt__actions{margin-top:auto;padding-top:16px}
-  .pc-auth-prompt__actions a{min-height:52px}
+  .pc-auth-prompt{place-items:end center;padding:0}
+  .pc-auth-prompt__card{width:100vw;max-width:100vw;height:auto;max-height:calc(100dvh - max(24px,env(safe-area-inset-top)));border:0;border-radius:24px 24px 0 0;animation:pc-auth-sheet 260ms cubic-bezier(.2,.8,.2,1) both}
+  .pc-auth-prompt__hero{height:clamp(130px,22vh,180px)}
+  .pc-auth-prompt__body{padding:18px 20px calc(18px + env(safe-area-inset-bottom))}
+  .pc-auth-prompt__copy h2{font-size:1.5rem}
+  .pc-auth-prompt__copy p{font-size:14px}
+  .pc-auth-prompt__benefits{margin:12px 0 14px}
+  .pc-auth-prompt__actions a{min-height:50px;font-size:14px}
 }
+@keyframes pc-auth-sheet{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){.pc-auth-prompt,.pc-auth-prompt__card{animation:none}}
 @keyframes pc-auth-fade{from{opacity:0}}
 @keyframes pc-auth-rise{from{opacity:0;transform:translateY(14px) scale(.985)}}

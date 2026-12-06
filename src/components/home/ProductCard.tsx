@@ -1,8 +1,8 @@
 import { memo, useState } from "react";
+import { CategoryPlaceholder } from "../catalog/CategoryPlaceholder";
 import {
   ArrowUpRight,
   Clock3,
-  ImageOff,
   Store,
   TrendingDown,
 } from "lucide-react";
@@ -62,14 +62,7 @@ export const ProductCard = memo(function ProductCard({
             onError={() => setFailedSource(image)}
           />
         ) : (
-          <span
-            className="pcx-product__no-photo"
-            role="img"
-            aria-label={`Foto de ${product.name} indisponível`}
-          >
-            <ImageOff aria-hidden="true" />
-            <small>Foto indisponível</small>
-          </span>
+          <span className="pcx-product__no-photo"><CategoryPlaceholder category={product.category} name={product.name} /></span>
         )}
       </div>
 

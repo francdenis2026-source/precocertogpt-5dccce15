@@ -20,6 +20,7 @@ import { useFavorites } from "../features/favorites/FavoritesProvider";
 import { useStoreFavorites } from "../features/favorites/StoreFavoritesProvider";
 import { usePriceVisibility } from "../hooks/usePriceVisibility";
 import { ProductCardActions } from "../components/catalog/ProductCardActions";
+import { CategoryPlaceholder } from "../components/catalog/CategoryPlaceholder";
 import { CatalogViewToggle, useCatalogView } from "../components/catalog/CatalogViewToggle";
 import { formatProductSpec, humanizeCategory, properCaseIfShouting, whatsappHref } from "./storeDisplayFormat";
 import "./StoreDetailProfessional.css";
@@ -103,7 +104,7 @@ function ProductImage({ product }: { product: Product }) {
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [source]);
   if (source && !failed) return <img src={source} alt={product.name} width="200" height="160" loading="lazy" onError={() => setFailed(true)} />;
-  return <span className="store-pro-fallback" role="img" aria-label={`Foto de ${product.name} indisponível`}><PackageSearch aria-hidden="true" /><small>Foto indisponível</small></span>;
+  return <span className="store-pro-fallback"><CategoryPlaceholder category={product.category} name={product.name} /></span>;
 }
 
 export function StoreDetailProfessional() {
