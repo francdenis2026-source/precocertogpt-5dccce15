@@ -1,9 +1,10 @@
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { BadgePercent, ChevronDown, ListPlus, LoaderCircle, MapPinned, Minus, PackageSearch, Plus, Sparkles, Store, Trash2, TrendingDown, Trophy, X } from "lucide-react";
 import { fetchCatalog } from "../data/remoteCatalog";
 import type { Product, ProductOffer } from "../data/catalog";
 import { supabase } from "../lib/supabase";
+import { liveSuggest, type LiveSuggestion } from "../lib/liveDetection";
 import { formatCategoryLabel } from "../lib/categoryLabels";
 import { PromoBadge } from "../components/catalog/PriceChangeBadge";
 import { AppDock, PublicFooter, PublicHeader } from "./PublicChrome";
@@ -155,6 +156,8 @@ export function MyShoppingListPage() {
   const [sort, setSort] = useState<SortMode>("price");
   const [open, setOpen] = useState<string | null>(null);
   const [planKey, setPlanKey] = useState<string | null>(null);
+  const [typing, setTyping] = useState(false);
+  const [hi, setHi] = useState(-1);
 
   useEffect(() => {
     let alive = true;
@@ -172,7 +175,15 @@ export function MyShoppingListPage() {
         if (!error) { setCloudUser(id); if (data) saved = data as typeof saved; }
       }
       if (!alive) return;
-      if (saved?.items) { setItems(saved.items); setStore(saved.store ?? "all"); setSort((saved.sort as SortMode) ?? "price"); }
+      let next: Item[] = saved?.items ?? [];
+      if (saved?.items) { setStore(saved.store ?? "all"); setSort((saved.sort as SortMode) ?? "price"); }
+      // Vindo do botão "Pôr na Minha lista" (/minha-lista?add=Nome do produto).
+      const add = new URLSearchParams(window.location.search).get("add");
+      if (add) {
+        if (!next.some(i => i.text.toLowerCase() === add.toLowerCase())) next = [...next, { id: uid(), ...parseEntry(add) }];
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+      setItems(next);
       setUserKey(key);
     });
     return () => { alive = false; };
@@ -233,6 +244,20 @@ export function MyShoppingListPage() {
   const activePlan = plans.find(p => p.key === planKey) ?? recommended;
   const base = plans.find(p => p.key === "k1");
 
+  // Detecção ao vivo: sugere produtos para o trecho que está sendo digitado.
+  const segment = draft.split(/\n|;|,(?!\d)/).pop() ?? "";
+  const qtyPrefix = segment.match(/^\s*(\d+(?:[.,]\d+)?\s*(?:kg|quilos?|g|gramas?|x|un|unid|unidades?)?\s+)/i)?.[1] ?? "";
+  const deferredQuery = useDeferredValue(segment.slice(qtyPrefix.length).trim());
+  const live = useMemo(() => products && deferredQuery.length >= 2 ? liveSuggest(products, deferredQuery, 7) : null, [products, deferredQuery]);
+  useEffect(() => setHi(-1), [deferredQuery]);
+
+  function choose(sug: LiveSuggestion) {
+    const entry = parseEntry(`${qtyPrefix}${sug.name}`.trim());
+    setItems(prev => [...prev, { id: uid(), ...entry, pinned: String(sug.product.id) }]);
+    setDraft(d => d.slice(0, d.length - segment.length).replace(/[\s,;]+$/, ""));
+    setHi(-1);
+  }
+
   function add(e: FormEvent) {
     e.preventDefault();
     const parts = draft.split(/\n|;|,(?!\d)/).map(s => s.trim()).filter(Boolean);
@@ -253,9 +278,37 @@ export function MyShoppingListPage() {
       </header>
 
       <form className="msl-add" onSubmit={add}>
-        <textarea value={draft} onChange={e => setDraft(e.target.value)} rows={2}
+        <div className="msl-live">
+        <textarea value={draft} onChange={e => { setDraft(e.target.value); setTyping(true); }} rows={2}
+          onFocus={() => setTyping(true)} onBlur={() => window.setTimeout(() => setTyping(false), 150)}
+          role="combobox" aria-expanded={Boolean(typing && live?.items.length)} aria-controls="msl-live-list" aria-autocomplete="list"
           placeholder="Ex.: 2 arroz miragina 1kg, 4 lamen nissin, 2,35 kg frango, 500 g calabresa"
-          onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); add(e as unknown as FormEvent); } }} />
+          onKeyDown={e => {
+            const list = typing ? live?.items ?? [] : [];
+            if (e.key === "ArrowDown" && list.length) { e.preventDefault(); setHi(h => (h + 1) % list.length); return; }
+            if (e.key === "ArrowUp" && list.length) { e.preventDefault(); setHi(h => (h <= 0 ? list.length : h) - 1); return; }
+            if (e.key === "Escape") { setTyping(false); return; }
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              if (hi >= 0 && list[hi]) choose(list[hi]); else add(e as unknown as FormEvent);
+            }
+          }} />
+        {typing && live && deferredQuery.length >= 2 && <div className="msl-live__pop" id="msl-live-list" role="listbox">
+          {live.items.length === 0
+            ? <p className="msl-live__none">Nada parecido com “{deferredQuery}”. Tente outra palavra ou a marca.</p>
+            : <>
+              <p className="msl-live__head">{live.exact ? <>Produtos para “{deferredQuery}”</> : <>Não achamos “{deferredQuery}” exato. <b>Você quis dizer:</b></>}</p>
+              <ul>{live.items.map((sug, i) => <li key={sug.key}>
+                <button type="button" role="option" aria-selected={i === hi} className={i === hi ? "is-hi" : undefined}
+                  onMouseDown={e => e.preventDefault()} onClick={() => choose(sug)} onMouseEnter={() => setHi(i)}>
+                  <span><strong>{sug.name}</strong><small>{sug.stores} loja{sug.stores === 1 ? "" : "s"}{sug.fuzzy ? " · nome parecido" : ""}</small></span>
+                  <b>a partir de {brl.format(sug.minPrice)}</b>
+                </button>
+              </li>)}</ul>
+              <p className="msl-live__tip">↑ ↓ para escolher · Enter adiciona · ou continue digitando</p>
+            </>}
+        </div>}
+        </div>
         <button type="submit"><Plus aria-hidden="true" /> Adicionar</button>
         <small>Separe por linha ou ponto e vírgula. Número na frente é a quantidade (“3 sabonete”); para peso use kg ou g (“0,5 kg cebola”).</small>
       </form>
@@ -320,7 +373,13 @@ export function MyShoppingListPage() {
                 {pick ? <>
                   <Link to={`/produto/${pick.product.slug || pick.product.id}`}><strong>{pick.product.name}</strong></Link>
                   <span className="msl-store">{pick.offer.establishment}{pick.offer.promo && <PromoBadge promo={pick.offer.promo} />}{!pick.offer.promo && pick.saving > 0 && <em className="msl-drop">baixou {brl.format(pick.saving)}</em>}</span>
-                </> : <strong className="msl-none">{products === null ? "Procurando…" : store === "all" ? "Não encontrado no catálogo" : "Esta loja não tem esse produto"}</strong>}
+                </> : <>
+                  <strong className="msl-none">{products === null ? "Procurando…" : store === "all" ? "Não encontrado no catálogo" : "Esta loja não tem esse produto"}</strong>
+                  {products && store === "all" && (() => {
+                    const alt = liveSuggest(products, item.text.replace(/\s+kg$/i, ""), 3).items;
+                    return alt.length > 0 && <span className="msl-didyou">Você quis dizer: {alt.map(a => <button key={a.key} type="button" onClick={() => update(item.id, { text: item.kg && !/kg/i.test(a.name) ? `${a.name} kg` : a.name, pinned: String(a.product.id) })}>{a.name}</button>)}</span>;
+                  })()}
+                </>}
               </div>
               <div className="msl-item__price">
                 {pick && <><b>{brl.format(pick.offer.value * item.qty)}</b>{(item.kg || item.qty > 1) && <small>{brl.format(pick.offer.value)}{item.kg ? "/kg" : " cada"}</small>}</>}

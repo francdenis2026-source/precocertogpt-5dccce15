@@ -326,7 +326,7 @@ export function ProductDetailLive2026() {
           <span><small>Menor preço</small><b>{brl.format(storeOffers[0]?.value ?? price)}</b></span>
           <span><small>Preço médio</small><b>{brl.format(average)}</b></span>
           <span><small>Maior preço</small><b>{brl.format(maxPrice)}</b></span>
-          <span><small>Última verificação</small><b>{formatDate(displayed?.capturedAt || product.updated_at || product.capturedAt)}</b></span>
+          <span><small>Última verificação</small><b>{formatDate(storeOffers.reduce<string | undefined>((max, o) => o.capturedAt && (!max || o.capturedAt > max) ? o.capturedAt : max, undefined) || displayed?.capturedAt || product.updated_at || product.capturedAt)}</b></span>
         </section>
 
         <div className="pdl-columns">

@@ -1,0 +1,63 @@
+/* Botão "Ações rápidas" (todas as telas) e painel que abre a partir dele. */
+.pc-qa-fab{position:fixed;z-index:95;right:max(18px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 15px;border:0;border-radius:999px;background:linear-gradient(135deg,#7b3fc4,#5a2596);color:#fff;font:inherit;font-size:14px;font-weight:850;box-shadow:0 12px 28px rgb(70 30 120 / 34%),0 0 0 1px rgb(255 255 255 / 14%) inset;cursor:pointer;transition:transform 160ms ease,box-shadow 160ms ease}
+.pc-qa-fab svg{width:19px;height:19px;fill:#ffd54a;stroke:#ffd54a}
+.pc-qa-fab:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgb(70 30 120 / 40%)}
+.pc-qa-fab:focus-visible{outline:3px solid #ffd54a;outline-offset:3px}
+.pc-qa-fab.is-open{opacity:0;pointer-events:none}
+@media(max-width:767px){
+  .pc-qa-fab{right:12px;bottom:calc(var(--pc-shell-dock,78px) + 12px + env(safe-area-inset-bottom));min-height:46px;padding:0 14px 0 12px;font-size:13px}
+}
+@media print{.pc-qa-fab{display:none}}
+
+.pc-qa{position:fixed;inset:0;z-index:10040;display:grid;place-items:end end;padding:18px;background:rgb(15 10 30 / 34%);animation:pc-qa-fade 160ms ease both}
+.pc-qa__panel{position:relative;display:flex;flex-direction:column;width:min(420px,100%);max-height:min(680px,calc(100dvh - 36px));overflow:hidden;border:1px solid #e4def0;border-radius:22px;background:#fff;color:#1d1830;box-shadow:0 24px 60px rgb(30 15 60 / 30%);animation:pc-qa-rise 200ms cubic-bezier(.2,.8,.2,1) both}
+.pc-qa__panel>header{position:relative;padding:16px 52px 10px 18px}
+.pc-qa__panel>header>span{display:inline-flex;align-items:center;gap:5px;color:#6d2fa8;font-size:10.5px;font-weight:900;letter-spacing:.1em}
+.pc-qa__panel>header>span svg{width:13px;height:13px;fill:#ffd54a;stroke:#b8860b}
+.pc-qa__panel h2{margin:3px 0 0;font-size:17px;line-height:1.25;letter-spacing:-.01em}
+.pc-qa__close{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:36px;height:36px;border:1px solid #e4def0;border-radius:11px;background:#fff;color:#4a4360;cursor:pointer}
+.pc-qa__close svg{width:18px;height:18px}
+.pc-qa__loading,.pc-qa__empty{margin:12px 18px;padding:16px;border-radius:12px;background:#f6f3fb;color:#645d75;font-size:13.5px;text-align:center}
+.pc-qa__hero{display:grid;margin:0 18px 10px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#eaf8ef,#f3fbf6);border:1px solid #c8ead5}
+.pc-qa__hero small{color:#146c3a;font-size:11.5px;font-weight:800}
+.pc-qa__hero strong{color:#0e5a30;font-size:26px;letter-spacing:-.02em}
+.pc-qa__hero em{color:#3d6a50;font-size:12.5px;font-style:normal}
+.pc-qa__tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 18px 10px}
+.pc-qa__tabs button{position:relative;display:grid;justify-items:center;gap:4px;min-height:64px;padding:8px 6px;border:1px solid #e4def0;border-radius:13px;background:#fff;color:#4a4360;font:inherit;font-size:12px;font-weight:800;line-height:1.15;text-align:center;cursor:pointer}
+.pc-qa__tabs button svg{width:19px;height:19px}
+.pc-qa__tabs button b{position:absolute;top:5px;right:6px;min-width:18px;padding:0 5px;border-radius:999px;background:#efe7fa;color:#6d2fa8;font-size:10px;line-height:18px}
+html:root body .pc-qa__tabs button[aria-selected="true"]{border-color:#6d2fa8;background:#6d2fa8;color:#fff !important}
+html:root body .pc-qa__tabs button[aria-selected="true"] b{background:rgb(255 255 255 / 22%);color:#fff !important}
+.pc-qa__list{flex:1;min-height:0;margin:0;padding:0 10px 6px;overflow-y:auto;list-style:none;overscroll-behavior:contain}
+.pc-qa__list a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 8px;border-bottom:1px solid #f0ecf6;border-radius:10px;color:inherit;text-decoration:none}
+.pc-qa__list a:hover{background:#f8f5fc}
+.pc-qa__list a>span:first-child{display:grid;min-width:0}
+.pc-qa__list strong{overflow:hidden;font-size:13.5px;font-weight:750;text-overflow:ellipsis;white-space:nowrap}
+.pc-qa__list small{color:#7a7390;font-size:11.5px}
+.pc-qa__price{display:grid;justify-items:end;flex:none}
+.pc-qa__price b{color:#6d2fa8;font-size:15px}
+.pc-qa__price em{display:inline-flex;align-items:center;gap:2px;font-size:11px;font-style:normal;font-weight:800}
+.pc-qa__price em svg{width:12px;height:12px}
+.pc-qa__price .is-down{color:#146c3a}.pc-qa__price .is-up{color:#b3412f}
+.pc-qa__shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #f0ecf6;background:#fbfafd}
+.pc-qa__shortcuts a,.pc-qa__shortcuts button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 6px;border:1px solid #e4def0;border-radius:11px;background:#fff;color:#1d1830;font:inherit;font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer}
+.pc-qa__shortcuts svg{width:15px;height:15px;color:#6d2fa8;flex:none}
+html[data-theme="dark"] .pc-qa__panel{border-color:#2f2a3d;background:#17141f;color:#efeaf8}
+html[data-theme="dark"] :is(.pc-qa__close,.pc-qa__tabs button,.pc-qa__shortcuts a,.pc-qa__shortcuts button){border-color:#2f2a3d;background:#1f1b2a;color:#e4def0}
+html[data-theme="dark"] .pc-qa__shortcuts{border-color:#2f2a3d;background:#141119}
+html[data-theme="dark"] :is(.pc-qa__loading,.pc-qa__empty){background:#211c2d;color:#b7aecb}
+html[data-theme="dark"] .pc-qa__list a{border-color:#2a2536}
+html[data-theme="dark"] .pc-qa__list a:hover{background:#211c2d}
+html[data-theme="dark"] .pc-qa__price b{color:#c9a4f5}
+html[data-theme="dark"] .pc-qa__hero{border-color:#24573a;background:#123222}
+html[data-theme="dark"] .pc-qa__hero :is(small,strong,em){color:#9be3b6}
+@media(max-width:767px){
+  .pc-qa{place-items:end center;padding:0}
+  .pc-qa__panel{width:100%;max-height:calc(100dvh - max(28px,env(safe-area-inset-top)));border:0;border-radius:22px 22px 0 0;animation:pc-qa-sheet 240ms cubic-bezier(.2,.8,.2,1) both}
+}
+@media(prefers-reduced-motion:reduce){.pc-qa,.pc-qa__panel{animation:none}.pc-qa-fab{transition:none}}
+@keyframes pc-qa-fade{from{opacity:0}}
+@keyframes pc-qa-rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes pc-qa-sheet{from{transform:translateY(100%)}}
+/* No celular, some enquanto a pessoa digita (não cobre teclado nem sugestões) */
+@media(max-width:767px){body:has(:is(input,textarea,select):focus) .pc-qa-fab{display:none}}
