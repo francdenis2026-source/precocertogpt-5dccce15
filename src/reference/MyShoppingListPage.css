@@ -94,3 +94,46 @@ html:root body .msl-seg button[aria-pressed="true"] { background: var(--msl-bran
   .msl-more { margin-left: 0; }
   .msl-clear { margin-left: 0; }
 }
+
+/* Quantidade editável (unidades ou kg) */
+.msl-qty input{width:46px;height:32px;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:800;text-align:center}
+.msl-qty input:focus{outline:2px solid var(--msl-brand);border-radius:6px}
+.msl-qty em{margin-left:-4px;color:var(--msl-muted);font-size:11px;font-style:normal;font-weight:700}
+
+/* Lista inteligente: planos de compra */
+.msl-plan{margin:0 0 16px;padding:16px;border:1px solid color-mix(in srgb,var(--msl-brand) 28%,var(--msl-line));border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--msl-brand) 6%,var(--msl-surface)),var(--msl-surface) 140px)}
+.msl-plan>header{display:grid;gap:12px}
+.msl-plan>header span{display:inline-flex;align-items:center;gap:6px;color:var(--msl-brand);font-size:11.5px;font-weight:900;letter-spacing:.1em}
+.msl-plan>header span svg{width:14px;height:14px}
+.msl-plan h2{margin:2px 0 0;font-size:20px;letter-spacing:-.02em}
+.msl-plan__tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.msl-plan__tabs button{display:grid;gap:2px;padding:9px 12px;border:1px solid var(--msl-line);border-radius:12px;background:var(--msl-surface);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.msl-plan__tabs small{color:var(--msl-muted);font-size:11.5px;font-weight:800}
+.msl-plan__tabs b{font-size:17px}
+html:root body .msl-plan__tabs button[aria-selected="true"],html:root body .msl-plan__tabs button[aria-selected="true"] b{border-color:var(--msl-brand);background:var(--msl-brand);color:#fff !important}
+html:root body .msl-plan__tabs button[aria-selected="true"] small{color:rgb(255 255 255 / 88%) !important}
+.msl-plan__summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+.msl-plan__summary>div{display:grid;gap:1px;padding:10px 12px;border-radius:12px;background:var(--msl-surface);border:1px solid var(--msl-line)}
+.msl-plan__summary small{color:var(--msl-muted);font-size:11.5px;font-weight:700}
+.msl-plan__summary strong{font-size:20px;letter-spacing:-.02em}
+.msl-plan__summary em{color:var(--msl-muted);font-size:11.5px;font-style:normal}
+.msl-plan__summary .is-save{border-color:#bfe5cc;background:#eef9f1}
+.msl-plan__summary .is-save strong{color:#146c3a}
+.msl-plan__stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.msl-plan__stores article{border:1px solid var(--msl-line);border-radius:14px;background:var(--msl-surface);overflow:hidden}
+.msl-plan__stores article>header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--msl-line);background:color-mix(in srgb,var(--msl-brand) 5%,var(--msl-surface))}
+.msl-plan__stores article>header svg{width:16px;height:16px;color:var(--msl-brand);flex:none}
+.msl-plan__stores article>header strong{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msl-plan__stores article>header b{color:var(--msl-brand);font-size:16px}
+.msl-plan__stores ul{display:grid;margin:0;padding:4px 12px;list-style:none}
+.msl-plan__stores li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--msl-line)}
+.msl-plan__stores li:last-child{border-bottom:0}
+.msl-plan__stores li span{display:grid;min-width:0}
+.msl-plan__stores li strong{font-size:13px;font-weight:700}
+.msl-plan__stores li small{color:var(--msl-muted);font-size:11.5px}
+.msl-plan__stores li b{font-size:13.5px;white-space:nowrap}
+.msl-plan__missing{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#fff7e6;color:#7a4b00;font-size:12.5px}
+.msl-plan__note{margin:8px 0 0;color:var(--msl-muted);font-size:11.5px}
+html[data-theme="dark"] .msl-plan__summary .is-save{border-color:#24573a;background:#123222}
+html[data-theme="dark"] .msl-plan__missing{background:#3a2c10;color:#ffd58a}
+@media (max-width:520px){.msl-plan{padding:12px}.msl-plan__tabs{grid-template-columns:1fr 1fr}.msl-plan__stores{grid-template-columns:1fr}}

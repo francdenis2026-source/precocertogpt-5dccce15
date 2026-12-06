@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { BadgePercent, ChevronDown, ListPlus, LoaderCircle, Minus, PackageSearch, Plus, Store, Trash2, TrendingDown, Trophy, X } from "lucide-react";
+import { BadgePercent, ChevronDown, ListPlus, LoaderCircle, MapPinned, Minus, PackageSearch, Plus, Sparkles, Store, Trash2, TrendingDown, Trophy, X } from "lucide-react";
 import { fetchCatalog } from "../data/remoteCatalog";
 import type { Product, ProductOffer } from "../data/catalog";
 import { supabase } from "../lib/supabase";
@@ -13,7 +13,7 @@ const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" 
 const norm = (v: string) => v.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const STOP = new Set(["de", "do", "da", "dos", "das", "e", "com", "para", "o", "a"]);
 
-type Item = { id: string; text: string; qty: number; pinned?: string };
+type Item = { id: string; text: string; qty: number; kg?: boolean; pinned?: string };
 type SortMode = "price" | "promo";
 type Pick = { product: Product; offer: ProductOffer; saving: number };
 
@@ -22,10 +22,93 @@ function tokens(text: string) { return norm(text).split(" ").filter(t => t && !S
 function matchProducts(products: Product[], text: string): Product[] {
   const tks = tokens(text);
   if (!tks.length) return [];
-  return products.filter(p => {
-    const hay = ` ${norm(`${p.name} ${p.brand} ${p.category} ${p.size}${p.unit}`)} `;
+  const all = products.filter(p => {
+    const hay = ` ${norm(`${p.name} ${p.brand} ${p.category} ${p.size} ${p.unit}`)} `;
     return tks.every(t => hay.includes(` ${t}`));
   });
+  // "cebola" não deve achar "Salgadinho sabor Cebola", nem "batata" achar
+  // "Batata Doce": o que vem depois de "sabor" ou um tipo diferente do
+  // produto só conta se a pessoa escreveu essa palavra.
+  const VARIANT = ["doce", "roxa", "palha", "palito", "frita", "baroa", "ralada", "desidratada", "inglesa", "salsa"];
+  return all.filter(p => {
+    const name = ` ${norm(p.name)} `;
+    if (tks.some(t => new RegExp(` (sabor|aroma|tempero|caldo) (de )?${t} `).test(name))) return false;
+    return !VARIANT.some(v => name.includes(` ${v} `) && !tks.includes(v) && name.indexOf(` ${v} `) < 12);
+  });
+}
+
+const fmtQty = (it: Item) => it.kg ? `${it.qty.toLocaleString("pt-BR", { maximumFractionDigits: 3 })} kg` : String(it.qty);
+
+/** Lê "2 arroz", "2,35 kg frango", "500 g calabresa" ou só "feijão". */
+function parseEntry(raw: string): Omit<Item, "id"> {
+  const m = raw.match(/^(\d+(?:[.,]\d+)?)\s*(kg|quilos?|g|gramas?|x|un|unid|unidades?)?\s+(.+)$/i);
+  if (!m) return { text: raw, qty: 1 };
+  let qty = Number(m[1].replace(",", "."));
+  const unit = (m[2] || "").toLowerCase();
+  let text = m[3].trim();
+  const byWeight = /^(kg|quilo|g|grama)/.test(unit);
+  if (/^(g|grama)/.test(unit)) qty = qty / 1000;
+  if (byWeight && !/\bkg\b/i.test(text)) text = `${text} kg`;
+  if (!byWeight) qty = Math.max(1, Math.round(qty));
+  return { text, qty: qty > 0 ? qty : 1, kg: byWeight || undefined };
+}
+
+type PlanLine = { item: Item; product: Product; value: number };
+type Plan = { key: string; label: string; stores: number; total: number; covered: number; groups: Array<{ id: string; name: string; subtotal: number; lines: PlanLine[] }> };
+
+/** Monta os planos de compra: 1, 2 ou 3 comércios, e cada item no mais barato. */
+function buildPlans(items: Item[], matchesById: Map<string, Product[]>, stores: Array<[string, string]>): Plan[] {
+  // Melhor preço de cada item em cada loja.
+  const cell = items.map(it => {
+    const m = new Map<string, { product: Product; value: number }>();
+    let candidates = matchesById.get(it.id) ?? [];
+    if (it.pinned) { const pin = candidates.filter(p => String(p.id) === it.pinned); if (pin.length) candidates = pin; }
+    for (const p of candidates) for (const o of offersOf(p)) {
+      const sid = String(o.establishmentId), cur = m.get(sid);
+      if (!cur || o.value < cur.value) m.set(sid, { product: p, value: o.value });
+    }
+    return m;
+  });
+  const name = new Map(stores);
+  const useful = stores.map(s => s[0]).filter(id => cell.some(c => c.has(id)));
+  const evaluate = (ids: string[]) => {
+    let total = 0, covered = 0;
+    const groups = new Map<string, PlanLine[]>();
+    items.forEach((it, i) => {
+      let best: { id: string; product: Product; value: number } | null = null;
+      for (const id of ids) { const c = cell[i].get(id); if (c && (!best || c.value < best.value)) best = { id, ...c }; }
+      if (!best) return;
+      covered++; total += best.value * it.qty;
+      (groups.get(best.id) ?? groups.set(best.id, []).get(best.id)!).push({ item: it, product: best.product, value: best.value });
+    });
+    return { total, covered, groups };
+  };
+  const pick = (k: number) => {
+    let best: (ReturnType<typeof evaluate> & { ids: string[] }) | null = null;
+    const rec = (start: number, chosen: string[]) => {
+      if (chosen.length === k) {
+        const r = evaluate(chosen);
+        if (!best || r.covered > best.covered || (r.covered === best.covered && r.total < best.total - 0.001)) best = { ...r, ids: [...chosen] };
+        return;
+      }
+      for (let i = start; i < useful.length; i++) rec(i + 1, [...chosen, useful[i]]);
+    };
+    rec(0, []);
+    return best as (ReturnType<typeof evaluate> & { ids: string[] }) | null;
+  };
+  const toPlan = (key: string, label: string, r: ReturnType<typeof evaluate> | null): Plan | null => r && r.covered ? ({
+    key, label, total: r.total, covered: r.covered, stores: r.groups.size,
+    groups: [...r.groups.entries()].map(([id, lines]) => ({ id, name: name.get(id) ?? "Loja", lines, subtotal: lines.reduce((s, l) => s + l.value * l.item.qty, 0) })).sort((a, b) => b.subtotal - a.subtotal),
+  }) : null;
+  const plans: Plan[] = [];
+  const max = Math.min(3, useful.length);
+  for (let k = 1; k <= max; k++) {
+    const p = toPlan(`k${k}`, k === 1 ? "1 comércio" : `${k} comércios`, pick(k));
+    if (p && !plans.some(x => x.stores === p.stores && Math.abs(x.total - p.total) < 0.005 && x.covered === p.covered)) plans.push(p);
+  }
+  const cheapest = toPlan("all", "Mais barato", evaluate(useful));
+  if (cheapest && !plans.some(x => Math.abs(x.total - cheapest.total) < 0.005 && x.covered === cheapest.covered)) plans.push(cheapest);
+  return plans;
 }
 
 /** Quanto o cliente economiza nessa oferta: promoção ativa ou queda desde o preço anterior. */
@@ -71,6 +154,7 @@ export function MyShoppingListPage() {
   const [store, setStore] = useState("all");
   const [sort, setSort] = useState<SortMode>("price");
   const [open, setOpen] = useState<string | null>(null);
+  const [planKey, setPlanKey] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -142,14 +226,18 @@ export function MyShoppingListPage() {
     }).filter(r => r.got > 0).sort((a, b) => b.got - a.got || a.sum - b.sum).slice(0, 6);
   }, [stores, items, matchesById]);
 
+  const plans = useMemo(() => products ? buildPlans(items, matchesById, stores) : [], [products, items, matchesById, stores]);
+  // Recomendado: cada comércio a mais precisa economizar pelo menos R$ 5 (o deslocamento).
+  const maxCovered = Math.max(0, ...plans.map(p => p.covered));
+  const recommended = plans.filter(p => p.covered === maxCovered).sort((a, b) => (a.total + 5 * a.stores) - (b.total + 5 * b.stores))[0];
+  const activePlan = plans.find(p => p.key === planKey) ?? recommended;
+  const base = plans.find(p => p.key === "k1");
+
   function add(e: FormEvent) {
     e.preventDefault();
-    const parts = draft.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+    const parts = draft.split(/\n|;|,(?!\d)/).map(s => s.trim()).filter(Boolean);
     if (!parts.length) return;
-    setItems(prev => [...prev, ...parts.map(text => {
-      const m = text.match(/^(\d+)\s*x?\s+(.+)$/i);
-      return { id: uid(), text: m ? m[2] : text, qty: m ? Math.max(1, Number(m[1])) : 1 };
-    })]);
+    setItems(prev => [...prev, ...parts.map(text => ({ id: uid(), ...parseEntry(text) }))]);
     setDraft("");
   }
   const update = (id: string, patch: Partial<Item>) => setItems(prev => prev.map(i => i.id === id ? { ...i, ...patch } : i));
@@ -166,10 +254,10 @@ export function MyShoppingListPage() {
 
       <form className="msl-add" onSubmit={add}>
         <textarea value={draft} onChange={e => setDraft(e.target.value)} rows={2}
-          placeholder="Ex.: 2 arroz 5kg, feijão, leite ninho, óleo de soja"
+          placeholder="Ex.: 2 arroz miragina 1kg, 4 lamen nissin, 2,35 kg frango, 500 g calabresa"
           onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); add(e as unknown as FormEvent); } }} />
         <button type="submit"><Plus aria-hidden="true" /> Adicionar</button>
-        <small>Separe por vírgula ou linha. Coloque o número na frente para a quantidade (ex.: “3 sabonete”).</small>
+        <small>Separe por linha ou ponto e vírgula. Número na frente é a quantidade (“3 sabonete”); para peso use kg ou g (“0,5 kg cebola”).</small>
       </form>
 
       {items.length > 0 && <div className="msl-filters">
@@ -186,15 +274,46 @@ export function MyShoppingListPage() {
 
       {products === null && items.length > 0 && <p className="msl-loading"><LoaderCircle aria-hidden="true" /> Buscando preços…</p>}
 
+      {activePlan && <section className="msl-plan" aria-labelledby="msl-plan-title">
+        <header>
+          <div><span><Sparkles aria-hidden="true" /> LISTA INTELIGENTE</span><h2 id="msl-plan-title">Onde comprar para gastar menos</h2></div>
+          <div className="msl-plan__tabs" role="tablist">
+            {plans.map(p => <button key={p.key} type="button" role="tab" aria-selected={p.key === activePlan.key} onClick={() => setPlanKey(p.key)}>
+              <small>{p.label}{p === recommended ? " · recomendado" : ""}</small><b>{brl.format(p.total)}</b>
+            </button>)}
+          </div>
+        </header>
+        <div className="msl-plan__summary">
+          <div><small>Total desta opção</small><strong>{brl.format(activePlan.total)}</strong></div>
+          {base && activePlan.key !== "k1" && base.covered === activePlan.covered && base.total - activePlan.total > 0.004 && <div className="is-save"><small>Economia</small><strong>{brl.format(base.total - activePlan.total)}</strong><em>em vez de tudo em {base.groups[0]?.name}</em></div>}
+          <div><small>Itens</small><strong>{activePlan.covered} de {items.length}</strong>{activePlan.covered < items.length && <em>{items.length - activePlan.covered} sem preço {activePlan.stores < 3 ? "nestas lojas" : "cadastrado"}</em>}</div>
+          <div><small>Comércios</small><strong>{activePlan.stores}</strong></div>
+        </div>
+        <div className="msl-plan__stores">
+          {activePlan.groups.map(g => <article key={g.id}>
+            <header><MapPinned aria-hidden="true" /><strong>{g.name}</strong><b>{brl.format(g.subtotal)}</b></header>
+            <ul>{g.lines.map(l => <li key={l.item.id}>
+              <span><strong>{l.product.name}</strong><small>{fmtQty(l.item)} × {brl.format(l.value)}{l.item.kg ? "/kg" : ""}</small></span>
+              <b>{brl.format(l.value * l.item.qty)}</b>
+            </li>)}</ul>
+          </article>)}
+        </div>
+        {activePlan.covered < items.length && <p className="msl-plan__missing">Fora desta opção: {items.filter(it => !activePlan.groups.some(g => g.lines.some(l => l.item.id === it.id))).map(it => it.text).join(", ")}.</p>}
+        <p className="msl-plan__note">Preços cadastrados no Preço Certo; o recomendado considera R$ 5 de deslocamento por comércio a mais. Confira na hora da compra.</p>
+      </section>}
+
       {items.length === 0 ? <div className="msl-empty"><PackageSearch aria-hidden="true" /><h2>Sua lista está vazia</h2><p>Adicione os produtos acima para comparar os preços.</p></div> :
       <div className="msl-layout">
         <ol className="msl-items">
           {rows.map(({ item, options, pick }) => <li key={item.id} className={pick ? undefined : "is-missing"}>
             <div className="msl-item__top">
               <div className="msl-qty">
-                <button type="button" aria-label="Diminuir" onClick={() => update(item.id, { qty: Math.max(1, item.qty - 1) })}><Minus /></button>
-                <b>{item.qty}</b>
-                <button type="button" aria-label="Aumentar" onClick={() => update(item.id, { qty: item.qty + 1 })}><Plus /></button>
+                <button type="button" aria-label="Diminuir" onClick={() => update(item.id, { qty: item.kg ? Math.max(0.05, +(item.qty - 0.1).toFixed(3)) : Math.max(1, item.qty - 1) })}><Minus /></button>
+                <input key={`${item.id}-${item.qty}`} defaultValue={item.qty.toLocaleString("pt-BR", { maximumFractionDigits: 3 })} inputMode="decimal" aria-label={item.kg ? "Peso em kg" : "Quantidade"}
+                  onBlur={e => { const v = Number(e.target.value.replace(",", ".")); if (v > 0) update(item.id, { qty: item.kg ? v : Math.round(v) || 1 }); }}
+                  onKeyDown={e => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }} />
+                {item.kg && <em>kg</em>}
+                <button type="button" aria-label="Aumentar" onClick={() => update(item.id, { qty: item.kg ? +(item.qty + 0.1).toFixed(3) : item.qty + 1 })}><Plus /></button>
               </div>
               <div className="msl-item__body">
                 <small>{item.text}</small>
@@ -204,7 +323,7 @@ export function MyShoppingListPage() {
                 </> : <strong className="msl-none">{products === null ? "Procurando…" : store === "all" ? "Não encontrado no catálogo" : "Esta loja não tem esse produto"}</strong>}
               </div>
               <div className="msl-item__price">
-                {pick && <><b>{brl.format(pick.offer.value * item.qty)}</b>{item.qty > 1 && <small>{brl.format(pick.offer.value)} cada</small>}</>}
+                {pick && <><b>{brl.format(pick.offer.value * item.qty)}</b>{(item.kg || item.qty > 1) && <small>{brl.format(pick.offer.value)}{item.kg ? "/kg" : " cada"}</small>}</>}
               </div>
               <button type="button" className="msl-remove" aria-label={`Remover ${item.text}`} onClick={() => remove(item.id)}><X /></button>
             </div>
