@@ -19,6 +19,7 @@ import { PriceChangeBadge } from "../components/catalog/PriceChangeBadge";
 import { PriceStatus } from "../components/home/ProductQuickModal";
 import { PublicFooter, PublicHeader } from "./PublicChrome";
 import "./ProductDetailLive2026.css";
+import { UpdatedTag } from "../components/catalog/UpdatedTag";
 
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
@@ -280,6 +281,7 @@ export function ProductDetailLive2026() {
                   <small>{single ? "PREÇO REGISTRADO" : selected ? "OFERTA SELECIONADA" : "MENOR PREÇO ENCONTRADO"}</small>
                   <strong>{brl.format(price)}</strong>
                   <Link to={storeHref}><Store aria-hidden="true" />{displayed?.establishment || product.establishment}</Link>
+                  <UpdatedTag iso={displayed?.capturedAt || product.capturedAt} category={product.category} prefix="preço conferido" className="pdl-upd" />
                 </div>
                 {!single && spread > 0 && (price > storeOffers[0].value ? (
                   <span className="pdl-price__save"><TrendingUp aria-hidden="true" />{brl.format(price - storeOffers[0].value)} acima do menor preço</span>

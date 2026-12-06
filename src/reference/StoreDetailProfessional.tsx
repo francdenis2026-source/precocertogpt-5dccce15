@@ -26,6 +26,7 @@ import { formatProductSpec, humanizeCategory, properCaseIfShouting, whatsappHref
 import "./StoreDetailProfessional.css";
 import "./StoreExperienceAcai2026.css";
 import "./StoreSectorHero.css";
+import { UpdatedTag } from "../components/catalog/UpdatedTag";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -427,7 +428,7 @@ export function StoreDetailProfessional() {
               em vez de anunciar a ausência dela. */}
           <span className={`store-pro-brand${brandKnown ? "" : " store-pro-brand--empty"}`} aria-hidden={brandKnown ? undefined : true}>{brandKnown && <><Tag aria-hidden="true"/><b>Marca</b> {cleanBrand(product.brand)}</>}</span>
           <span className="store-pro-spec">{formatProductSpec(product.size, product.unit)}</span>
-          <footer><em>Preço aqui</em><b>{brl.format(product.minPrice)}</b></footer>
+          <footer><em>Preço aqui</em><b>{brl.format(product.minPrice)}</b><UpdatedTag iso={product.capturedAt} category={product.category} className="store-pro-upd" /></footer>
         </Link>;
           })}
           {teaserProducts.map(product => {

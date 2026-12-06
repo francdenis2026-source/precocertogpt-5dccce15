@@ -12,3 +12,6 @@ html[data-theme="dark"] .pc-cat-ph small{color:color-mix(in srgb,var(--ph) 60%,#
 :is(.store-pro-fallback,.pthumb__fallback,.ref-product-fallback,.pcx-product__no-photo):has(>.pc-cat-ph){padding:0!important;overflow:hidden}
 .pc-cat-ph .pc-cat-ph__icon svg{width:56%!important;height:56%!important;max-width:none!important;max-height:none!important;opacity:1!important}
 .pc-cat-ph>small{display:block}
+/* A ilustração nunca passa da largura do cartão */
+html:root body .sector-product-card__media,html:root body .sector-product-card__media .pthumb,html:root body .sector-product-card__media .pthumb__fallback{width:100% !important;max-width:100% !important;min-width:0 !important;overflow:hidden !important;box-sizing:border-box}
+html:root body .sector-product-card{min-width:0;overflow:hidden}
