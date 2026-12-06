@@ -5,6 +5,7 @@ import { fetchCatalog } from "../data/remoteCatalog";
 import type { Product, ProductOffer } from "../data/catalog";
 import { supabase } from "../lib/supabase";
 import { liveSuggest, type LiveSuggestion } from "../lib/liveDetection";
+import { matchesQueryFamily } from "../lib/productSearch";
 import { formatCategoryLabel } from "../lib/categoryLabels";
 import { PromoBadge } from "../components/catalog/PriceChangeBadge";
 import { AppDock, PublicFooter, PublicHeader } from "./PublicChrome";
@@ -25,7 +26,7 @@ function matchProducts(products: Product[], text: string): Product[] {
   if (!tks.length) return [];
   const all = products.filter(p => {
     const hay = ` ${norm(`${p.name} ${p.brand} ${p.category} ${p.size} ${p.unit}`)} `;
-    return tks.every(t => hay.includes(` ${t}`));
+    return tks.every(t => hay.includes(` ${t}`)) || matchesQueryFamily(p, text);
   });
   // "cebola" não deve achar "Salgadinho sabor Cebola", nem "batata" achar
   // "Batata Doce": o que vem depois de "sabor" ou um tipo diferente do

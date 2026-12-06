@@ -47,9 +47,14 @@ const searchFamilies: SearchFamily[] = [
   { id: "macarrao-instantaneo", pattern: /\b(?:miojo|lamen|macarrao\s+instantaneo)\b/g },
 ];
 
+// Cereal Nescau, Nescau gelado de padaria, bebida láctea achocolatada e
+// biscoitos "sabor achocolatado" não são o achocolatado em pó.
+const NOT_POWDER_DRINK = /\b(?:cereal|cereais|gelado|quente|liquido|bebida\s+lactea|pao\s+de\s+mel|bolachao|biscoito|bolo|barra)\b/;
+
 function familyInText(value: string) {
   const normalized = normalizeSearchText(value);
   return searchFamilies.find(family => {
+    if (family.id === "achocolatado" && NOT_POWDER_DRINK.test(normalized)) return false;
     family.pattern.lastIndex = 0;
     return family.pattern.test(normalized);
   });
@@ -130,7 +135,7 @@ export function suggestProducts(products: Product[], query: string, limit = 6) {
 
   const unique = new Map<string, Product>();
   for (const product of matches.sort((a, b) => productSearchScore(b, q) - productSearchScore(a, q) || a.minPrice - b.minPrice)) {
-    const key = normalizeSearchText([product.name, product.brand, product.size].join("|"));
+    const key = productGroupKey(product);
     const saved = unique.get(key);
     if (!saved || product.minPrice < saved.minPrice) unique.set(key, product);
   }
@@ -310,4 +315,45 @@ export function findSimilarProducts(products: Product[], reference: Product, lim
     .sort((a, b) => b.score - a.score || a.product.minPrice - b.product.minPrice || a.product.name.localeCompare(b.product.name, "pt-BR"))
     .slice(0, limit)
     .map(item => item.product);
+}
+
+const EMPTY_BRAND = new Set(["", "-", "sem marca", "generico", "diversos"]);
+
+/**
+ * Chave de "mesmo produto": cadastros diferentes do mesmo item viram um só.
+ * "Nescau 350g", "Nescau Nestlé 350g" e "ACHOCOLATADO NESCAU NESTLÉ 350G"
+ * têm a mesma família (achocolatado), a mesma marca e a mesma embalagem.
+ * Sem família reconhecida, vale o nome normalizado com a embalagem.
+ */
+export function productGroupKey(product: Product) {
+  const family = recognizedProductFamily(product);
+  const measure = productMeasure(product);
+  const brand = normalizeSearchText(product.brand || "");
+  if (family && measure && !EMPTY_BRAND.has(brand)) return `f:${family}|${brand}|${measure.base}|${Math.round(measure.quantity * 1000)}`;
+  return `n:${normalizeSearchText([product.name, product.size].join(" "))}`;
+}
+
+/** Mantém um cartão por produto (o de menor preço), na posição do primeiro. */
+export function dedupeEquivalentProducts(products: Product[]) {
+  const index = new Map<string, number>();
+  const out: Product[] = [];
+  for (const product of products) {
+    const key = productGroupKey(product);
+    const at = index.get(key);
+    if (at === undefined) { index.set(key, out.length); out.push(product); }
+    else if (product.minPrice > 0 && (out[at].minPrice <= 0 || product.minPrice < out[at].minPrice)) out[at] = product;
+  }
+  return out;
+}
+
+/**
+ * Sinônimos comerciais na busca por palavras: "achocolatado" acha "Nescau
+ * 350g" e "Toddy 370g"; "miojo" acha lámen. As outras palavras digitadas
+ * (marca, tamanho) ainda precisam aparecer no produto.
+ */
+export function matchesQueryFamily(product: Product, query: string) {
+  const alias = queryFamily(query);
+  if (!alias || recognizedFamilyFromName(product.name) !== alias.family) return false;
+  const all = normalizeSearchText([product.name, product.brand, product.size, product.unit].filter(Boolean).join(" "));
+  return alias.remainderTokens.every(token => tokenMatchesText(token, all));
 }

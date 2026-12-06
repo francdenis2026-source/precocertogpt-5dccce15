@@ -1,5 +1,5 @@
 import type { Product } from "../data/catalog";
-import { normalizeSearchText, suggestProducts } from "./productSearch";
+import { normalizeSearchText, productGroupKey, suggestProducts } from "./productSearch";
 
 /** Distância de edição com limite (para tolerar erros de digitação). */
 function lev(a: string, b: string, max: number) {
@@ -68,7 +68,7 @@ export function liveSuggest(products: Product[], text: string, limit = 8): { exa
 
   const groups = new Map<string, LiveSuggestion & { storeSet: Set<string>; score: number }>();
   for (const { product, fuzzy, score } of pool) {
-    const key = normalizeSearchText(product.name);
+    const key = productGroupKey(product);
     let g = groups.get(key);
     if (!g) { g = { key, name: product.name, product, minPrice: product.minPrice, stores: 0, fuzzy, storeSet: new Set(), score }; groups.set(key, g); }
     for (const o of product.offers?.length ? product.offers : [{ establishmentId: product.establishmentId, value: product.minPrice }]) {
@@ -79,7 +79,7 @@ export function liveSuggest(products: Product[], text: string, limit = 8): { exa
   }
   // Os mesmos nomes vindos de outros cadastros (sem estar no pool) completam a contagem de lojas.
   if (groups.size) for (const p of products) {
-    const g = groups.get(normalizeSearchText(p.name));
+    const g = groups.get(productGroupKey(p));
     if (!g) continue;
     for (const o of p.offers ?? []) if (o.value > 0) { g.storeSet.add(String(o.establishmentId)); if (o.value < g.minPrice) { g.minPrice = o.value; g.product = p; } }
   }
