@@ -84,9 +84,9 @@ export function liveSuggest(products: Product[], text: string, limit = 8): { exa
     for (const o of p.offers ?? []) if (o.value > 0) { g.storeSet.add(String(o.establishmentId)); if (o.value < g.minPrice) { g.minPrice = o.value; g.product = p; } }
   }
   const items = [...groups.values()]
-    // Exatos: primeiro os que mais lojas vendem; parecidos: primeiro os mais parecidos.
+    // Exatos: do menor para o maior preço; parecidos: primeiro os mais parecidos.
     .sort((a, b) => Number(a.fuzzy) - Number(b.fuzzy)
-      || (a.fuzzy ? b.score - a.score || b.storeSet.size - a.storeSet.size : b.storeSet.size - a.storeSet.size || b.score - a.score)
+      || (a.fuzzy ? b.score - a.score || a.minPrice - b.minPrice : a.minPrice - b.minPrice || b.storeSet.size - a.storeSet.size)
       || a.minPrice - b.minPrice)
     .slice(0, limit)
     .map(({ storeSet, score: _s, ...rest }) => ({ ...rest, stores: storeSet.size }));

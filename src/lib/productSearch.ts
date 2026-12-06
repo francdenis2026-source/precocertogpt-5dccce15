@@ -139,7 +139,7 @@ export function suggestProducts(products: Product[], query: string, limit = 6) {
     const saved = unique.get(key);
     if (!saved || product.minPrice < saved.minPrice) unique.set(key, product);
   }
-  return [...unique.values()].slice(0, limit);
+  return sortByRelevanceThenPrice([...unique.values()], q).slice(0, limit);
 }
 
 const similarityNoise = new Set([
@@ -356,4 +356,30 @@ export function matchesQueryFamily(product: Product, query: string) {
   if (!alias || recognizedFamilyFromName(product.name) !== alias.family) return false;
   const all = normalizeSearchText([product.name, product.brand, product.size, product.unit].filter(Boolean).join(" "));
   return alias.remainderTokens.every(token => tokenMatchesText(token, all));
+}
+
+/**
+ * Faixa de relevância para ordenar por preço sem misturar coisas diferentes:
+ * 0 = todas as palavras estão no nome do produto ou batem por sinônimo
+ * ("achocolatado" → Nescau); 2 = bate só pela marca/categoria.
+ * Dentro de cada faixa a ordem é sempre do menor para o maior preço.
+ */
+export function productMatchTier(product: Product, query: string) {
+  const q = normalizeSearchText(query);
+  if (!q) return 0;
+  const words = normalizeSearchText(product.name).split(" ");
+  const tokens = q.split(" ").filter(Boolean);
+  if (tokens.every(token => words.some(word => tokenMatchesWord(token, word)))) return 0;
+  if (matchesQueryFamily(product, q)) return 0;
+  return 2;
+}
+
+/** Ordena por faixa de relevância e, dentro dela, pelo menor preço. */
+export function sortByRelevanceThenPrice(products: Product[], query: string) {
+  const tier = new Map(products.map(p => [p, productMatchTier(p, query)]));
+  // Havendo produtos que batem pelo nome, os que batem só por marca/categoria
+  // saem: assim a lista fica numa ordem única de preço, sem "voltar" a subir.
+  if ([...tier.values()].some(t => t < 2)) products = products.filter(p => tier.get(p)! < 2);
+  const price = (p: Product) => (p.minPrice > 0 ? p.minPrice : Number.POSITIVE_INFINITY);
+  return [...products].sort((a, b) => tier.get(a)! - tier.get(b)! || price(a) - price(b) || a.name.localeCompare(b.name, "pt-BR"));
 }
