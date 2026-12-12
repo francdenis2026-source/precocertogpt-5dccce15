@@ -1,8 +1,11 @@
 import {
+  ChevronRight,
   Heart,
+  House,
   LayoutGrid,
   Menu,
   Moon,
+  Search,
   ShoppingBasket,
   Store,
   Sun,
@@ -78,6 +81,11 @@ export function Header({ products = [] }: { products?: Product[] }) {
   useBodyScrollLock(menuOpen);
 
   useEffect(() => {
+    document.body.classList.toggle("pc-menu-open", menuOpen);
+    return () => document.body.classList.remove("pc-menu-open");
+  }, [menuOpen]);
+
+  useEffect(() => {
     const syncScrolledState = () => {
       setScrolled(window.scrollY > 8);
       setPastHero(window.scrollY > 420);
@@ -116,53 +124,97 @@ export function Header({ products = [] }: { products?: Product[] }) {
           </div>
         )}
 
+        {menuOpen && (
+          <button
+            className="pcx-header__scrim"
+            type="button"
+            aria-label="Fechar menu"
+            onClick={() => setMenuOpen(false)}
+          />
+        )}
         <nav
           id="pcx-navigation"
           className={`pcx-header__nav${menuOpen ? " is-open" : ""}`}
           aria-label="Navegação principal"
         >
-          {/* .pcx-header__login some em telas estreitas (≤640px) e vira só um
-              ícone entre 641-860px — sem esta entrada, quem não estava logado
-              ficava sem nenhum jeito de chegar em /login no mobile. */}
-          {!profile && (
-            <Link className="pcx-header__nav-login" to="/login" onClick={() => setMenuOpen(false)}>
-              <UserRound aria-hidden="true" />
-              <span>Entrar ou criar conta</span>
-            </Link>
-          )}
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                aria-current={isCurrent(item.to) ? "page" : undefined}
-                onMouseEnter={() => prefetchRoute(item.to)}
-                onFocus={() => prefetchRoute(item.to)}
-                onTouchStart={() => prefetchRoute(item.to)}
-              >
-                <Icon aria-hidden="true" />
-                <span>{item.label}</span>
+          {/* Menu mobile refeito (print de Franc, 2026-12-12): painel na
+              altura do conteúdo, grupos com propósito e linhas uniformes.
+              No desktop os grupos viram display:contents e só os itens de
+              navegação aparecem na barra, como antes. */}
+          <div className="pcx-header__menu-group">
+            <span className="pcx-header__menu-label">Conta</span>
+            {!profile ? (
+              <Link className="pcx-header__nav-login" to="/login" onClick={() => setMenuOpen(false)}>
+                <span className="pcx-header__menu-icon"><UserRound aria-hidden="true" /></span>
+                <span className="pcx-header__menu-text"><strong>Entrar ou criar conta</strong><small>Favoritos, cesta e comparações</small></span>
+                <ChevronRight className="pcx-header__menu-chevron" aria-hidden="true" />
               </Link>
-            );
-          })}
+            ) : (
+              <Link className="pcx-header__nav-login" to="/minha-conta" onClick={() => setMenuOpen(false)}>
+                <span className="pcx-header__menu-icon"><UserRound aria-hidden="true" /></span>
+                <span className="pcx-header__menu-text"><strong>Minha conta</strong><small>Perfil e preferências</small></span>
+                <ChevronRight className="pcx-header__menu-chevron" aria-hidden="true" />
+              </Link>
+            )}
+          </div>
+          <div className="pcx-header__menu-group">
+            <span className="pcx-header__menu-label">Navegar</span>
+            <Link className="pcx-header__nav-mobile-only" to="/" onClick={() => setMenuOpen(false)}>
+              <span className="pcx-header__menu-icon"><House aria-hidden="true" /></span>
+              <span className="pcx-header__menu-text"><strong>Início</strong></span>
+              <ChevronRight className="pcx-header__menu-chevron" aria-hidden="true" />
+            </Link>
+            <Link className="pcx-header__nav-mobile-only" to="/buscar" onClick={() => setMenuOpen(false)}>
+              <span className="pcx-header__menu-icon"><Search aria-hidden="true" /></span>
+              <span className="pcx-header__menu-text"><strong>Buscar produtos</strong></span>
+              <ChevronRight className="pcx-header__menu-chevron" aria-hidden="true" />
+            </Link>
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  aria-current={isCurrent(item.to) ? "page" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  onMouseEnter={() => prefetchRoute(item.to)}
+                  onFocus={() => prefetchRoute(item.to)}
+                  onTouchStart={() => prefetchRoute(item.to)}
+                >
+                  <span className="pcx-header__menu-icon"><Icon aria-hidden="true" /></span>
+                  <span className="pcx-header__menu-text"><strong>{item.label}</strong></span>
+                  <ChevronRight className="pcx-header__menu-chevron" aria-hidden="true" />
+                </Link>
+              );
+            })}
+          </div>
           {/* Mobile: rádio, presença, favoritos e cesta saem do topo
               (cabeçalho lotado cortava o botão de favoritos) e vivem aqui
               dentro do menu, sempre inteiros e tocáveis. No desktop este
               bloco fica oculto e os controles seguem na barra. */}
           <div className="pcx-header__menu-extras">
+            <span className="pcx-header__menu-label">Minha área</span>
+            <Link to="/favoritos" onClick={() => setMenuOpen(false)}>
+              <span className="pcx-header__menu-icon"><Heart aria-hidden="true" /></span>
+              <span className="pcx-header__menu-text"><strong>Meus favoritos</strong></span>
+              <ChevronRight className="pcx-header__menu-chevron" aria-hidden="true" />
+            </Link>
+            <Link to="/cesta-inteligente" onClick={() => setMenuOpen(false)}>
+              <span className="pcx-header__menu-icon"><ShoppingBasket aria-hidden="true" /></span>
+              <span className="pcx-header__menu-text"><strong>Minha cesta</strong></span>
+              <ChevronRight className="pcx-header__menu-chevron" aria-hidden="true" />
+            </Link>
             <div className="pcx-header__menu-radio">
               <HeaderRadioPlayer />
               <OnlinePresence />
             </div>
-            <Link to="/favoritos" onClick={() => setMenuOpen(false)}>
-              <Heart aria-hidden="true" />
-              <span>Meus favoritos</span>
-            </Link>
-            <Link to="/cesta-inteligente" onClick={() => setMenuOpen(false)}>
-              <ShoppingBasket aria-hidden="true" />
-              <span>Minha cesta</span>
-            </Link>
+            <div className="pcx-header__menu-shortcuts" aria-label="Atalhos rápidos">
+              <Link to="/buscar?categoria=Mercearia" onClick={() => setMenuOpen(false)}>Mercearia</Link>
+              <Link to="/buscar?categoria=Limpeza" onClick={() => setMenuOpen(false)}>Limpeza</Link>
+              <Link to="/buscar?categoria=Higiene" onClick={() => setMenuOpen(false)}>Higiene</Link>
+              <Link to="/buscar?q=arroz" onClick={() => setMenuOpen(false)}>Arroz</Link>
+              <Link to="/buscar?q=caf%C3%A9" onClick={() => setMenuOpen(false)}>Café</Link>
+            </div>
           </div>
         </nav>
 

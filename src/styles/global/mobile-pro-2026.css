@@ -404,12 +404,33 @@
   html body .pcx-header__bar:has(.pcx-header__search) { flex-wrap: wrap !important; }
   html body .pcx-header__search { order: 3; flex: 1 1 100%; min-width: 0; }
 
-  /* Menu mobile: extras inteiros e tocáveis */
-  .pcx-header__menu-extras { display: grid; gap: 4px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--ph-line, #e2dbec); }
-  .pcx-header__menu-radio { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 2px 4px 8px; }
-  .pcx-header__menu-radio .pc-radio__copy { display: block !important; }
-  .ref-mobile-menu__radio { padding: 10px 4px 2px; }
-  .ref-mobile-menu__radio .pc-radio__copy { display: block !important; }
+  /* Menu mobile da home: desenho em HeaderPro2026.css (painel compacto).
+     Menu das páginas internas (.ref-mobile-menu): mesmo padrão — altura do
+     conteúdo, linhas uniformes e rádio inteira sem transbordo. */
+  html body .ref-mobile-menu {
+    height: auto !important; bottom: auto !important;
+    max-height: calc(100dvh - 60px); overflow-y: auto;
+    padding: 8px 14px 16px !important; gap: 2px !important;
+    border-radius: 0 0 22px 22px;
+    box-shadow: 0 24px 48px -18px rgb(36 10 58 / 38%) !important;
+  }
+  html body .ref-mobile-menu a {
+    min-height: 52px !important; padding: 6px 10px !important;
+    border-radius: 14px !important; font-size: 15px !important; font-weight: 700 !important;
+  }
+  html body .ref-mobile-menu__radio { padding: 12px 0 2px; }
+  html body .ref-mobile-menu__radio .pc-radio {
+    width: 100%; min-width: 0 !important; height: auto; padding: 10px 12px;
+    border-radius: 16px; box-shadow: none;
+  }
+  html body .ref-mobile-menu__radio .pc-radio__play { flex: 1 1 auto; min-width: 0; }
+  html body .ref-mobile-menu__radio .pc-radio__copy { display: grid !important; min-width: 0; }
+  html body .ref-mobile-menu__radio .pc-radio__copy small { white-space: nowrap; }
+  html body .ref-mobile-menu__radio .pc-radio__copy strong {
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+  html body .ref-mobile-menu__radio .pc-radio__signal,
+  html body .ref-mobile-menu__radio .pc-radio__track { display: none !important; }
 
   /* --- Homepage enxuta: primeira tela de aplicativo --- */
   .ph { --ph-gap: 20px; }

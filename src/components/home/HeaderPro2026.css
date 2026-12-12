@@ -93,6 +93,124 @@
 
 /* Extras do menu (rádio/presença/favoritos/cesta) só existem no mobile;
    no desktop esses controles já estão na barra do cabeçalho. */
-@media (min-width: 768px) {
+@media (min-width: 861px) {
   .pcx-header__menu-extras { display: none !important; }
+  html .pcx-header__menu-group { display: contents; }
+  html .pcx-header__menu-label,
+  html .pcx-header__menu-chevron,
+  html .pcx-header__nav-mobile-only,
+  html .pcx-header__scrim { display: none !important; }
+  html .pcx-header__menu-icon { display: inline-flex; }
+  html .pcx-header__menu-text strong { font: inherit; }
+  html .pcx-header__menu-text small { display: none; }
 }
+
+
+/* ── Menu mobile refeito (print de Franc, 2026-12-12) ─────────────────────
+   Antes: painel em tela cheia com itens esparsos, metade vazia, widget da
+   rádio transbordando e pílula wifi solta. Agora: painel na altura do
+   conteúdo sobre véu, grupos (Conta / Navegar / Minha área), linhas
+   uniformes de 52px com ícone em caixinha açaí e seta discreta, rádio como
+   cartão inteiro e presença integrada. */
+@media (max-width: 860px) {
+  html body .pcx-header__scrim {
+    position: fixed; inset: 66px 0 0 0; z-index: 0;
+    border: 0; padding: 0; cursor: pointer;
+    background: rgb(24 8 38 / 46%);
+    animation: pcx-menu-fade 180ms ease both;
+  }
+  html body .pcx-header__nav {
+    --mm-surface: #ffffff; --mm-ink: #241233; --mm-muted: #6f5d85;
+    --mm-line: #ece4f5; --mm-soft: #f3ecfb; --mm-accent: #6b2e9e;
+    height: auto !important;
+    max-height: calc(100dvh - 66px);
+    overflow-y: auto; overscroll-behavior: contain;
+    padding: 8px 14px 16px !important;
+    gap: 0 !important;
+    background: var(--mm-surface) !important;
+    border-bottom: 1px solid var(--mm-line);
+    border-radius: 0 0 22px 22px;
+    box-shadow: 0 24px 48px -18px rgb(36 10 58 / 38%) !important;
+    z-index: 1;
+  }
+  html[data-theme="dark"] body .pcx-header__nav {
+    --mm-surface: #1e1429; --mm-ink: #f4eefb; --mm-muted: #b7a6cc;
+    --mm-line: #33234a; --mm-soft: #2b1c40; --mm-accent: #c79bf0;
+  }
+  html body .pcx-header__menu-group,
+  html body .pcx-header__menu-extras { display: grid; gap: 2px; }
+  html body .pcx-header__menu-label {
+    padding: 14px 6px 6px;
+    color: var(--mm-muted); font-size: 11px; font-weight: 800;
+    letter-spacing: .09em; text-transform: uppercase;
+  }
+  html body .pcx-header__nav a {
+    display: flex !important; align-items: center; gap: 12px;
+    min-height: 52px; padding: 6px 8px !important;
+    border-radius: 14px; background: transparent !important;
+    color: var(--mm-ink) !important; text-decoration: none;
+  }
+  html body .pcx-header__nav a:active { background: var(--mm-soft) !important; }
+  html body .pcx-header__nav a[aria-current="page"] { background: var(--mm-soft) !important; }
+  html body .pcx-header__menu-icon {
+    flex: none; width: 38px; height: 38px;
+    display: grid; place-items: center;
+    border-radius: 11px; background: var(--mm-soft); color: var(--mm-accent);
+  }
+  html body .pcx-header__menu-icon svg { width: 19px !important; height: 19px !important; }
+  html body .pcx-header__menu-text { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; }
+  html body .pcx-header__menu-text strong { font-size: 15px; font-weight: 700; line-height: 1.2; }
+  html body .pcx-header__menu-text small { color: var(--mm-muted); font-size: 12px; line-height: 1.25; }
+  html body .pcx-header__menu-chevron { flex: none; width: 17px; height: 17px; color: var(--mm-muted); opacity: .65; }
+
+  /* Rádio: cartão inteiro, nome numa linha truncada, presença integrada */
+  html body .pcx-header__menu-radio {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 12px; padding: 10px 12px;
+    border: 1px solid var(--mm-line); border-radius: 16px;
+    background: var(--mm-soft);
+  }
+  html body .pcx-header__menu-radio .pc-radio {
+    flex: 1 1 auto; min-width: 0 !important; height: auto;
+    padding: 0; border: 0; background: transparent; box-shadow: none;
+  }
+  html body .pcx-header__menu-radio .pc-radio__play { flex: 1 1 auto; min-width: 0; gap: 10px; }
+  html body .pcx-header__menu-radio .pc-radio__control {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--mm-accent); color: #fff;
+  }
+  html[data-theme="dark"] body .pcx-header__menu-radio .pc-radio__control { color: #241233; }
+  html body .pcx-header__menu-radio .pc-radio__copy { display: grid !important; min-width: 0; gap: 1px; text-align: left; }
+  html body .pcx-header__menu-radio .pc-radio__copy small {
+    display: inline-flex; align-items: center; gap: 5px;
+    white-space: nowrap; color: var(--mm-muted);
+    font-size: 10.5px; font-weight: 800; letter-spacing: .08em;
+  }
+  html body .pcx-header__menu-radio .pc-radio__copy strong {
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    color: var(--mm-ink); font-size: 14.5px; font-weight: 750; line-height: 1.2;
+  }
+  html body .pcx-header__menu-radio .pc-radio__signal,
+  html body .pcx-header__menu-radio .pc-radio__track { display: none !important; }
+  html body .pcx-header__menu-radio .ref-online {
+    flex: none; display: inline-flex; align-items: center; gap: 5px;
+    min-width: 0 !important; height: auto !important;
+    padding: 6px 10px !important; border: 0; border-radius: 999px;
+    background: var(--mm-surface); color: var(--mm-muted);
+    font-size: 12px !important; font-weight: 700; white-space: nowrap;
+  }
+  html body .pcx-header__menu-radio .ref-online strong { color: var(--mm-ink); }
+  html body .pcx-header__menu-radio .ref-online__label { display: inline !important; }
+
+  /* Atalhos rápidos: preenchem o painel com propósito, sem vazio */
+  html body .pcx-header__menu-shortcuts {
+    display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px;
+  }
+  html body .pcx-header__menu-shortcuts a {
+    min-height: 38px !important; padding: 0 14px !important;
+    border: 1px solid var(--mm-line); border-radius: 999px;
+    background: var(--mm-surface) !important;
+    font-size: 13px; font-weight: 700;
+  }
+}
+@keyframes pcx-menu-fade { from { opacity: 0; } to { opacity: 1; } }
