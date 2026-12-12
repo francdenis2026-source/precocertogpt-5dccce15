@@ -1,0 +1,315 @@
+/* ── Resultados de busca refeitos (web e mobile) ─────────────────────────
+   Print de Franc (2026-12-12): cards roxo escuro pesado dominando a
+   janela, loja/bairro/data se sobrepondo dentro do card, nome truncado
+   cedo demais, categoria repetida e apagada, foto pequena sem presença.
+   Causa da sobreposição: no modo Menor a grade espremia 4 colunas de
+   ~300px; a linha da loja era flex sem contenção (nome da loja quebrava
+   em 3 linhas e o bairro colidia) e a data "atualizado em…" ficava numa
+   coluna de preço estreita, invadindo o texto vizinho.
+   Decisão de cor: o roxo saturado sai do fundo e dos cards. Fundo neutro
+   do tema (claro creme, escuro profundo dessaturado), card em superfície
+   neutra com borda sutil, açaí só em ação, modo ativo e preço vencedor,
+   verde só para economia/frescor. Camada final da cascata. */
+
+html:root body .search26-page {
+  --sr-canvas: #f6f4f1;
+  --sr-surface: #ffffff;
+  --sr-surface-2: #f1ede9;
+  --sr-ink: #261c30;
+  --sr-muted: #6d6379;
+  --sr-line: #e4dde8;
+  --sr-line-strong: #cfc3da;
+  --sr-accent: #6d2f96;
+  --sr-accent-ink: #57247c;
+  --sr-accent-soft: #f0e7f6;
+  --sr-on-accent: #ffffff;
+  --sr-thumb: #fbf9fc;
+  --sr-save: #0b8a55;
+  --sr-shadow: 0 1px 2px rgb(38 28 48 / 5%), 0 12px 28px -20px rgb(38 28 48 / 25%);
+  background: var(--sr-canvas) !important;
+  color: var(--sr-ink);
+}
+html[data-theme="dark"] body .search26-page {
+  --sr-canvas: #16121d;
+  --sr-surface: #201a29;
+  --sr-surface-2: #2a2236;
+  --sr-ink: #f4f0f7;
+  --sr-muted: #b3a9bf;
+  --sr-line: #362d42;
+  --sr-line-strong: #4c3f5c;
+  --sr-accent: #b983e0;
+  --sr-accent-ink: #d9bcf5;
+  --sr-accent-soft: #2e2140;
+  --sr-on-accent: #241233;
+  --sr-thumb: #f5f1f8;
+  --sr-save: #3ecf8e;
+  --sr-shadow: 0 1px 2px rgb(0 0 0 / 35%), 0 14px 30px -20px rgb(0 0 0 / 65%);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) body .search26-page {
+    --sr-canvas: #16121d;
+    --sr-surface: #201a29;
+    --sr-surface-2: #2a2236;
+    --sr-ink: #f4f0f7;
+    --sr-muted: #b3a9bf;
+    --sr-line: #362d42;
+    --sr-line-strong: #4c3f5c;
+    --sr-accent: #b983e0;
+    --sr-accent-ink: #d9bcf5;
+    --sr-accent-soft: #2e2140;
+    --sr-on-accent: #241233;
+    --sr-thumb: #f5f1f8;
+    --sr-save: #3ecf8e;
+    --sr-shadow: 0 1px 2px rgb(0 0 0 / 35%), 0 14px 30px -20px rgb(0 0 0 / 65%);
+  }
+}
+
+/* ── Topo da área: hero, busca e filtros neutros ── */
+html:root body .search26-page :is(.search26-hero, .search26-search, .search26-filterbar > button:first-child, .search26-quick label, .search26-start__intro) {
+  background: var(--sr-surface) !important;
+  border-color: var(--sr-line) !important;
+  color: var(--sr-ink);
+  box-shadow: var(--sr-shadow);
+}
+html:root body .search26-page .search26-hero h1,
+html:root body .search26-page .search26-results > header h2 { color: var(--sr-ink) !important; }
+html:root body .search26-page :is(.search26-hero__copy > p, .search26-results > header small, .search26-start__intro p) { color: var(--sr-muted) !important; }
+html:root body .search26-page .search26-hero__copy > span { color: var(--sr-accent-ink) !important; }
+html:root body .search26-page .search26-search input { color: var(--sr-ink); }
+html:root body .search26-page .search26-search input::placeholder { color: var(--sr-muted); }
+html:root body .search26-page .search26-search button:not(.search26-clear) {
+  background: var(--sr-accent) !important; color: var(--sr-on-accent) !important;
+}
+html:root body .search26-page .search26-search:focus-within {
+  border-color: var(--sr-accent) !important;
+  box-shadow: 0 0 0 4px var(--sr-accent-soft), var(--sr-shadow);
+}
+html:root body .search26-page .search26-filterbar > button:first-child.is-active {
+  border-color: var(--sr-line-strong) !important;
+  background: var(--sr-accent-soft) !important;
+  color: var(--sr-accent-ink) !important;
+}
+html:root body .search26-page .search26-filterbar > button:first-child b {
+  background: var(--sr-accent) !important; color: var(--sr-on-accent) !important;
+}
+html:root body .search26-page .search26-quick select { color: var(--sr-ink); }
+html:root body .search26-page .search26-reset { color: var(--sr-muted); }
+
+/* Modos Grande/Menor/Lista: seletor neutro, ativo em açaí contido */
+html:root body .search26-page .pc-view-toggle {
+  background: var(--sr-surface) !important;
+  border-color: var(--sr-line) !important;
+  padding: 4px; border-radius: 14px;
+}
+html:root body .search26-page .pc-view-toggle button {
+  min-height: 40px; padding: 0 14px; border-radius: 10px;
+  color: var(--sr-muted) !important; font-size: 13.5px;
+}
+html:root body .search26-page .pc-view-toggle button[aria-pressed="true"] {
+  background: var(--sr-accent) !important; color: var(--sr-on-accent) !important;
+}
+html:root body .search26-page .pc-view-toggle button[aria-pressed="true"] * { color: var(--sr-on-accent) !important; }
+
+/* Ações rápidas: açaí sóbrio, sem competir com os resultados */
+html:root body:has(.search26-page) .pc-qa-fab {
+  background: #5e2a84 !important;
+  color: #fff !important;
+  box-shadow: 0 10px 26px -12px rgb(38 28 48 / 55%) !important;
+}
+
+/* ── Card novo: sem sobreposição, foto presente, hierarquia clara ── */
+html:root body .search26-page .search26-results > header {
+  align-items: center; gap: 8px 20px; margin-bottom: 14px;
+}
+html:root body .search26-page .search26-results > header h2 {
+  font-size: clamp(1.55rem, 2.4vw, 2rem); letter-spacing: -.02em;
+}
+html:root body .search26-page .search26-grid { align-items: stretch; gap: 12px !important; }
+html:root body .search26-page .search26-card {
+  height: 100%;
+  align-items: center;
+  background: var(--sr-surface) !important;
+  border: 1px solid var(--sr-line) !important;
+  border-radius: 18px !important;
+  color: var(--sr-ink) !important;
+  box-shadow: var(--sr-shadow);
+}
+@media (hover: hover) and (pointer: fine) {
+  html:root body .search26-page .search26-card:hover {
+    border-color: var(--sr-line-strong) !important;
+    transform: translateY(-2px);
+  }
+}
+html:root body .search26-page .search26-thumb {
+  background: var(--sr-thumb) !important;
+  border: 1px solid var(--sr-line);
+  border-radius: 14px !important;
+  align-self: center;
+}
+html:root body .search26-page .search26-thumb img { padding: 6px; }
+html:root body .search26-page .search26-copy { min-width: 0; gap: 4px; align-content: center; }
+html:root body .search26-page .search26-copy > small {
+  color: var(--sr-muted) !important;
+  font-size: 11px; font-weight: 800;
+  letter-spacing: .07em; text-transform: uppercase;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+html:root body .search26-page .search26-copy > strong {
+  color: var(--sr-ink) !important;
+  font-size: 15.5px; font-weight: 750; line-height: 1.3;
+  white-space: normal;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+/* Loja + bairro em fluxo de texto contido: nunca colidem nem invadem o preço */
+html:root body .search26-page .search26-copy > span {
+  position: relative;
+  padding-left: 19px;
+  color: var(--sr-accent-ink) !important;
+  font-size: 13px; font-weight: 700; line-height: 1.35;
+  overflow: hidden;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+html:root body .search26-page .search26-copy > span svg {
+  position: absolute; left: 0; top: 2px;
+  width: 14px; height: 14px; color: var(--sr-accent-ink) !important;
+}
+html:root body .search26-page .search26-copy > span em {
+  color: var(--sr-muted); font-weight: 550; font-style: normal;
+}
+html:root body .search26-page .search26-copy > span em::before { content: " · "; }
+html:root body .search26-page .search26-price {
+  display: grid; justify-items: end; gap: 2px;
+  min-width: 108px; text-align: right; white-space: nowrap;
+}
+html:root body .search26-page .search26-price small {
+  color: var(--sr-muted) !important;
+  font-size: 10.5px; font-weight: 800;
+  letter-spacing: .07em; text-transform: uppercase;
+}
+html:root body .search26-page .search26-price strong {
+  color: var(--sr-accent-ink) !important;
+  font-size: 21px; font-weight: 850; line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+html:root body .search26-page .search26-price em {
+  color: var(--sr-muted) !important; font-size: 12px; font-style: normal;
+}
+html:root body .search26-page .search26-price .pc-upd {
+  justify-content: flex-end; margin-top: 3px; font-size: 11px;
+}
+html:root body .search26-page .search26-card > svg { color: var(--sr-muted); }
+html:root body .search26-page .search26-card .pca-row--overlay .pca-btn {
+  width: 34px; height: 34px;
+  background: var(--sr-surface) !important;
+  border: 1px solid var(--sr-line) !important;
+  color: var(--sr-accent-ink) !important;
+  box-shadow: 0 4px 12px -6px rgb(38 28 48 / 40%);
+}
+
+/* ── Modos de exibição ajustados à janela ── */
+/* Grande: foto presente, 3 colunas no desktop largo */
+html:root body .search26-page .search26-grid[data-view="grid"] {
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)) !important;
+}
+html:root body .search26-page .search26-grid[data-view="grid"] .search26-card {
+  grid-template-columns: 104px minmax(0, 1fr) auto 16px !important;
+  column-gap: 16px !important; padding: 16px !important;
+}
+html:root body .search26-page .search26-grid[data-view="grid"] .search26-thumb {
+  width: 104px !important; height: 104px !important;
+}
+/* Menor: nunca 4 colunas espremidas — mínimo que mantém o texto íntegro */
+html:root body .search26-page .search26-grid[data-view="compact"] {
+  grid-template-columns: repeat(auto-fill, minmax(372px, 1fr)) !important;
+}
+html:root body .search26-page .search26-grid[data-view="compact"] .search26-card {
+  grid-template-columns: 76px minmax(0, 1fr) auto !important;
+  column-gap: 14px !important; padding: 14px !important;
+}
+html:root body .search26-page .search26-grid[data-view="compact"] .search26-thumb {
+  width: 76px !important; height: 76px !important;
+}
+html:root body .search26-page .search26-grid[data-view="compact"] .search26-thumb .pca-row { display: flex !important; }
+html:root body .search26-page .search26-grid[data-view="compact"] .search26-price strong { font-size: 19px !important; }
+html:root body .search26-page .search26-grid[data-view="compact"] .search26-price em { display: block !important; }
+/* Lista: linhas largas e legíveis */
+html:root body .search26-page .search26-grid[data-view="list"] {
+  grid-template-columns: 1fr !important; gap: 8px !important;
+}
+html:root body .search26-page .search26-grid[data-view="list"] .search26-card {
+  grid-template-columns: 76px minmax(0, 1fr) auto 16px !important;
+  column-gap: 16px !important; padding: 12px 16px !important;
+}
+html:root body .search26-page .search26-grid[data-view="list"] .search26-thumb {
+  width: 76px !important; height: 76px !important;
+}
+html:root body .search26-page .search26-grid[data-view="list"] .search26-copy > strong { font-size: 16px; }
+html:root body .search26-page .search26-grid[data-view="list"] .search26-card > svg:last-child { display: block; }
+
+/* Comparações rápidas e estados no mesmo padrão */
+html:root body .search26-page .search26-featured-card,
+html:root body .search26-page .search26-empty {
+  background: var(--sr-surface) !important;
+  border-color: var(--sr-line) !important;
+  color: var(--sr-ink) !important;
+  box-shadow: var(--sr-shadow);
+}
+html:root body .search26-page .search26-featured-card > span strong { color: var(--sr-ink) !important; }
+html:root body .search26-page .search26-featured-card > b { color: var(--sr-accent-ink) !important; }
+html:root body .search26-page .search26-empty button {
+  background: var(--sr-accent) !important; color: var(--sr-on-accent) !important;
+  min-height: 46px; padding: 0 18px; border-radius: 12px;
+}
+html:root body .search26-page .search26-gate {
+  background: linear-gradient(120deg, #2a1738, #3d1f52 60%, #57247c) !important;
+  border-radius: 18px;
+}
+html:root body .search26-page .store-pro-pagination button {
+  background: var(--sr-surface); border: 1px solid var(--sr-line); color: var(--sr-ink);
+  min-width: 42px; min-height: 42px; border-radius: 11px;
+}
+html:root body .search26-page .store-pro-pagination button.is-active {
+  background: var(--sr-accent); border-color: var(--sr-accent); color: var(--sr-on-accent);
+}
+
+/* ── Mobile: escala profissional, 2 colunas no Grande ── */
+@media (max-width: 767px) {
+  html:root body .search26-page .search26-results > header { align-items: center; }
+  html:root body .search26-page .search26-results > header h2 { font-size: 1.5rem; }
+  html:root body .search26-page .pc-view-toggle button { min-height: 44px; padding: 0 11px; }
+  html:root body .search26-page .search26-grid[data-view="grid"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important;
+  }
+  html:root body .search26-page .search26-grid[data-view="grid"] .search26-card {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto;
+    row-gap: 8px !important; padding: 12px !important;
+    align-items: start;
+  }
+  html:root body .search26-page .search26-grid[data-view="grid"] .search26-thumb {
+    width: 100% !important; height: 112px !important;
+  }
+  html:root body .search26-page .search26-grid[data-view="grid"] .search26-price {
+    justify-items: start; text-align: left; min-width: 0;
+  }
+  html:root body .search26-page .search26-grid[data-view="grid"] .search26-price .pc-upd { justify-content: flex-start; }
+  html:root body .search26-page .search26-grid[data-view="grid"] .search26-card > svg { display: none; }
+  html:root body .search26-page .search26-grid:is([data-view="compact"], [data-view="list"]) {
+    grid-template-columns: 1fr !important;
+  }
+  html:root body .search26-page .search26-grid:is([data-view="compact"], [data-view="list"]) .search26-card {
+    grid-template-columns: 68px minmax(0, 1fr) auto !important;
+    column-gap: 12px !important; padding: 12px !important;
+  }
+  html:root body .search26-page .search26-grid:is([data-view="compact"], [data-view="list"]) .search26-thumb {
+    width: 68px !important; height: 68px !important;
+  }
+  html:root body .search26-page .search26-price { min-width: 92px; }
+  html:root body .search26-page .search26-price strong { font-size: 19px; }
+  html:root body .search26-page .search26-copy > strong { font-size: 15.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root body .search26-page .search26-card { transition: none; }
+}

@@ -120,4 +120,6 @@ import "./styles/global/catalog-view-modes-2026.css";
 // Camada mobile profissional: última da cascata, só até 767px.
 import "./styles/global/mobile-pro-2026.css";
 import "./styles/global/web-pro-2026.css";
+// Resultados de busca refeitos: última da cascata, web e mobile.
+import "./styles/global/search-results-pro-2026.css";
 
