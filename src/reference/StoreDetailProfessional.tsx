@@ -78,6 +78,7 @@ const SECTOR_BACKDROPS: Record<string, string> = {
   services: servicesHeroPhoto,
   butchers: butchersHeroPhoto,
   food: foodHeroPhoto,
+  other: servicesHeroPhoto,
 };
 
 const SECTOR_TAGLINES: Record<string, string> = {

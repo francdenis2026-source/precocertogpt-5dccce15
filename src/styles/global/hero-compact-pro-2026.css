@@ -73,3 +73,70 @@ html:root body :is(.pc-account-hero, .pc-lists-hero, .pc-service-hero, .pc-colla
   html:root body .msearch26-hero { padding: 16px !important; }
   html:root body .msearch26-hero h1 { font-size: 1.5rem !important; }
 }
+
+/* ── Página do estabelecimento profissional (2026-12-12, print Vanderley) ──
+   Hero compacto com imagem profissional por tipo de loja (assets
+   sectors-2026 já no repo: mercados, farmácias, padaria, açougue,
+   lanchonete/food, livros, serviços) visível sob véu açaí suave — antes o
+   véu verde-escuro com blur apagava a foto e a faixa ficava alta e vazia.
+   Logo da loja intacta e em destaque. Endereço/informativo/estatísticas
+   numa linha de informações compacta; produtos na primeira tela. */
+html:root body .store-pro-shell {
+  width: min(1240px, calc(100% - 32px)) !important;
+  padding-block: 76px 26px !important;
+}
+html:root body .store-pro-hero {
+  min-height: 0 !important; max-height: 196px;
+  background-position: center 38% !important; background-size: cover !important;
+  border-radius: 18px !important;
+}
+html:root body .store-pro-hero__overlay {
+  background: linear-gradient(100deg, rgb(30 16 46 / 86%) 0%, rgb(30 16 46 / 62%) 42%, rgb(30 16 46 / 22%) 72%, rgb(30 16 46 / 4%) 100%) !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+html:root body .store-pro-hero__content {
+  min-height: 0 !important; max-height: 196px;
+  grid-template-columns: 84px minmax(0, 1fr) auto !important;
+  gap: 16px !important; padding: 20px 24px !important; align-items: center !important;
+}
+html:root body .store-pro-logo { width: 84px !important; height: 84px !important; border-radius: 18px !important; }
+html:root body .store-pro-copy h1 { font-size: clamp(1.6rem, 2.8vw, 2.15rem) !important; margin-top: 4px !important; }
+html:root body .store-pro-page .store-pro-copy > span { color: #d9bcf5 !important; letter-spacing: .12em !important; }
+html:root body .store-pro-specialties { margin-top: 9px !important; }
+html:root body .store-pro-specialties li { background: rgb(255 255 255 / 12%) !important; border-color: rgb(255 255 255 / 24%) !important; color: #fff !important; }
+html:root body .store-pro-specialties li b { background: rgb(185 131 224 / 32%) !important; color: #fff !important; }
+html:root body .store-pro-status {
+  background: rgb(30 16 46 / 58%) !important; border-color: rgb(255 255 255 / 22%) !important;
+  padding: 9px 13px 9px 9px !important; border-radius: 13px !important;
+}
+html:root body .store-pro-status > svg { background: rgb(18 128 92 / 32%) !important; color: #7ee2b8 !important; }
+html:root body .store-pro-status small { color: #e6dcf2 !important; white-space: normal !important; }
+html:root body .store-pro-favorite { background: rgb(30 16 46 / 55%) !important; border-color: rgb(255 255 255 / 24%) !important; }
+html:root body .store-pro-pharmacy-photo { max-height: 196px !important; }
+html:root body .store-pro-pharmacy-photo img { max-height: 196px !important; object-fit: cover !important; width: 100%; }
+
+/* Linha de informações: endereço, informativo e estatísticas compactos */
+html:root body .store-pro-contact { margin-top: 10px !important; border-radius: 14px !important; }
+html:root body .store-pro-contact__item { padding: 9px 14px !important; }
+html:root body .store-pro-contact__item > svg { width: 30px !important; height: 30px !important; }
+html:root body .store-pro-notice { margin-block: 8px !important; padding: 9px 14px !important; align-items: center !important; }
+html:root body .store-pro-notice small { font-size: 12.5px !important; line-height: 1.4 !important; }
+html:root body .store-pro-summary { margin-block: 8px !important; gap: 8px !important; }
+html:root body .store-pro-summary article { padding: 10px 14px !important; min-height: 0 !important; }
+html:root body .store-pro-summary article > strong { font-size: 1.35rem !important; }
+html:root body .store-pro-catalog { margin-top: 14px !important; }
+html:root body .store-pro-catalog-head h2 { font-size: clamp(1.35rem, 2.4vw, 1.7rem) !important; }
+html:root body .store-pro-toolbar { margin-bottom: 12px !important; }
+
+@media (max-width: 767px) {
+  html:root body .store-pro-shell { width: calc(100% - 24px) !important; padding-block: 72px 22px !important; }
+  html:root body .store-pro-hero, html:root body .store-pro-hero__content { max-height: none; }
+  html:root body .store-pro-hero__content {
+    grid-template-columns: 60px minmax(0, 1fr) !important; gap: 12px !important; padding: 16px !important;
+  }
+  html:root body .store-pro-logo { width: 60px !important; height: 60px !important; }
+  html:root body .store-pro-copy h1 { font-size: 1.45rem !important; }
+  html:root body .store-pro-status { grid-column: 1 / -1; }
+  html:root body .store-pro-summary { grid-template-columns: 1fr 1fr !important; }
+  html:root body .store-pro-summary article:last-child { grid-column: 1 / -1; }
+}
