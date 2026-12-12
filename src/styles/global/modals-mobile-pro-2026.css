@@ -1,0 +1,124 @@
+/* ── Janelas/modais no mobile sem corte (2026-12-12) ───────────────────
+   Auditoria das janelas: modal de produto (busca e home), filtros, menu,
+   ações rápidas, login, compartilhar/ampliar imagem e diálogos gerais.
+   Regras de segurança na camada final, só até 767px:
+   - nenhuma janela passa da tela: largura e altura contidas com margem e
+     safe-area, conteúdo rolável dentro da janela sem travar a página;
+   - botão de fechar sempre visível e tocável (44px), no topo da janela,
+     acima do conteúdo;
+   - fechar tocando fora já existe nos componentes (véu clicável) e o
+     gesto/botão voltar fecha pelo histórico nas rotas; aqui garantimos
+     que o véu nunca fique sem área tocável ao redor da janela. */
+
+@media (max-width: 767px) {
+  /* Véus: respiro mínimo ao redor para tocar fora e fechar */
+  html:root body :is(
+    .search26-modal, .sfm-overlay, .pqm-overlay, .pqv-overlay,
+    .pcx-modal, .scpm-modal, .pc-qa, .pc-about-modal,
+    .admin-modal-overlay, .acm-modal, .acw-modal
+  ) {
+    padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)) !important;
+    box-sizing: border-box !important;
+  }
+  /* Janelas contidas e roláveis por dentro */
+  html:root body :is(
+    .search26-modal__dialog, .sfm-dialog, .pqm, .pqv-dialog,
+    .pcx-modal__dialog, .scpm-modal__card, .pc-qa__panel,
+    .pc-about-modal__dialog, .ape-dialog, .pc-contact-dialog, .pc-dev-dialog
+  ) {
+    width: min(100%, calc(100vw - 20px)) !important;
+    max-width: calc(100vw - 20px) !important;
+    max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box !important;
+    margin-inline: auto;
+  }
+  /* Corpo rolável quando a janela tem grade interna (modal de produto) */
+  html:root body .search26-modal__body,
+  html:root body .sfm-body,
+  html:root body .pc-qa__list {
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+  /* Fechar: sempre visível, tocável e acima do conteúdo */
+  html:root body :is(
+    .search26-modal__close, .sfm-close, .pqm__close, .pcx-modal__close,
+    .scpm-modal__close, .pc-qa__close, .pc-about-modal__close,
+    .ref-mobile-menu__close
+  ) {
+    position: relative;
+    z-index: 20 !important;
+    flex: none !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    display: grid !important;
+    place-items: center !important;
+    border-radius: 12px !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html:root body :is(
+    .search26-modal__close, .sfm-close, .pqm__close, .pcx-modal__close,
+    .scpm-modal__close, .pc-qa__close, .pc-about-modal__close
+  ) svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  /* Fechar absoluto não sai da janela nem fica sob o conteúdo */
+  html:root body :is(.pc-qa__close, .scpm-modal__close, .pc-about-modal__close) {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+  }
+  /* Cabeçalhos de janela fixos no topo enquanto o conteúdo rola */
+  html:root body :is(.sfm-head, .pqm__head, .pcx-modal__topbar, .ref-mobile-menu__head) {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 15 !important;
+  }
+  /* Menu mobile: contido abaixo do cabeçalho, rolável, fechar visível */
+  html:root body .ref-mobile-menu {
+    max-height: calc(100dvh - 56px - env(safe-area-inset-top)) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+    box-sizing: border-box !important;
+  }
+  /* Ampliar imagem: foto contida, fechar fixo com safe-area */
+  html:root body .pdl-lightbox {
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) !important;
+    box-sizing: border-box !important;
+  }
+  html:root body .pdl-lightbox img {
+    max-width: calc(100vw - 24px) !important;
+    max-height: 72dvh !important;
+    object-fit: contain !important;
+  }
+  html:root body .pdl-lightbox__close {
+    position: fixed !important;
+    top: max(12px, env(safe-area-inset-top)) !important;
+    right: 12px !important;
+    z-index: 30 !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+  /* Login/cadastro: formulário contido, sem corte lateral */
+  html:root body :is(.ref-auth__card, .ref-auth__form, .auth-card, .pc-auth__card) {
+    width: min(100%, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+    box-sizing: border-box !important;
+    margin-inline: auto;
+  }
+  /* Nenhum conteúdo de janela estoura a largura */
+  html:root body :is(
+    .search26-modal__dialog, .sfm-dialog, .pqm, .pqv-dialog,
+    .pcx-modal__dialog, .scpm-modal__card, .pc-qa__panel
+  ) :is(img, table, pre) {
+    max-width: 100% !important;
+  }
+}

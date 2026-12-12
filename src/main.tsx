@@ -64,6 +64,8 @@ import "./styles/global/search-results-pro-2026.css";
 import "./styles/global/header-pro-2026.css";
 // Barra inferior mobile refeita: última da cascata, só até 767px.
 import "./styles/global/dock-pro-2026.css";
+// Janelas mobile sem corte: última da cascata, só até 767px.
+import "./styles/global/modals-mobile-pro-2026.css";
 
 initializeSiteTheme();
 initializeImageLoadFade();
