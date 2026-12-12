@@ -1,4 +1,4 @@
-const CACHE_VERSION = "20260915-auto-update-1";
+const CACHE_VERSION = "20261212-mobile-pro-1";
 const SHELL_CACHE = `precocerto-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `precocerto-runtime-${CACHE_VERSION}`;
 const DADOS_CACHE = `precocerto-dados-${CACHE_VERSION}`;

@@ -1,0 +1,368 @@
+/* Preço Certo — camada mobile profissional (2026)
+   Última folha da cascata. Só atua até 767px: desktop intacto.
+   Objetivo: aplicativo compacto e moderno no celular pequeno —
+   hero curto com busca alcançável, cartões enxutos em 2 colunas,
+   alvos de toque de 44px, números que não quebram, dock sóbrio
+   na identidade açaí (verde só para economia) e temas coerentes. */
+
+@media (max-width: 767px) {
+  :root {
+    --mp-gutter: 14px;
+    --mp-radius: 16px;
+    --mp-acai: #6b2e9e;
+    --mp-acai-strong: #5b2185;
+    --mp-save: #0b8a55;
+    --mp-dock-h: calc(62px + env(safe-area-inset-bottom));
+  }
+  html[data-theme="dark"] {
+    --mp-acai: #b07fe0;
+    --mp-acai-strong: #c79bf0;
+  }
+
+  /* Base: sem inflação de fonte, sem rolagem lateral, números tabulares */
+  html { font-size: 100%; }
+  html, body { overflow-x: clip; }
+  body { -webkit-tap-highlight-color: transparent; }
+  img, video, svg { max-width: 100%; }
+  :where(button, a, input, select, textarea) { touch-action: manipulation; }
+  /* iOS não dá zoom ao focar campo com fonte >= 16px */
+  :where(input, select, textarea) { font-size: 16px !important; }
+  :where(button, [role="button"]) { min-height: 44px; }
+
+  /* Performance: sem textura fixa em tela cheia nem vidro borrado no mobile */
+  .ph::before { display: none; }
+  body.pc-app-shell :is(.pcx-header, .ref-header, .ref-dock, .pc26-header--studio) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* ---------- Cabeçalho compacto ---------- */
+  html body .pcx-header__bar,
+  html body .ref-header__inner {
+    min-height: 56px !important;
+    padding-inline: var(--mp-gutter) !important;
+    gap: 8px !important;
+  }
+  html body .pcx-header__brand img,
+  html body .ref-header__app-brand img,
+  html body .pc-mini-top__brand img { width: 36px !important; height: 36px !important; }
+  html body .pcx-header__brand strong,
+  html body .ref-header__app-brand strong { font-size: 1rem !important; line-height: 1.1; white-space: nowrap; }
+  html body .pcx-header__brand small,
+  html body .ref-header__app-brand small { display: none !important; }
+  html body :is(.pcx-header__icon, .pcx-header__menu, .pcx-header__theme,
+                .ref-theme, .ref-menu, .ref-favorites-link) {
+    width: 44px !important; height: 44px !important; min-height: 44px !important;
+    display: grid !important; place-items: center; flex: none;
+  }
+  html body .pcx-header__signup { min-height: 44px; padding-inline: 12px; white-space: nowrap; }
+
+  /* ---------- Home: hero curto, busca na primeira tela ---------- */
+  .ph { --ph-gap: 26px; padding-bottom: var(--mp-dock-h); }
+  .ph-wrap, .ph-hero__inner { width: calc(100% - (var(--mp-gutter) * 2)); }
+  html body .ph .ph-hero {
+    padding: calc(132px + env(safe-area-inset-top)) 0 52px;
+    min-height: 0;
+  }
+  html body .ph .ph-hero__bg { height: 132px; object-position: 78% 42%; }
+  .ph-hero__place { margin-bottom: 10px; padding: 5px 10px; font-size: 12.5px; }
+  html body .ph .ph-hero h1 { font-size: clamp(1.85rem, 8.6vw, 2.3rem); line-height: 1.04; }
+  html body .ph .ph-hero__lede { margin: 10px 0 16px; font-size: .98rem; line-height: 1.45; }
+  .ph-hero__search :is(input) { min-height: 52px; }
+  .ph-hero__search .pc26-live-search__submit { min-width: 52px; min-height: 52px; }
+  .ph-hero__quick {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    margin-inline: calc(var(--mp-gutter) * -1); padding-inline: var(--mp-gutter);
+    padding-bottom: 2px;
+  }
+  .ph-hero__quick::-webkit-scrollbar { display: none; }
+  .ph-hero__quick a { flex: none; min-height: 44px; padding-inline: 14px; }
+  .ph-hero__facts {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px; margin-top: 16px;
+  }
+  .ph-hero__facts div {
+    padding: 10px 10px 9px; border: 1px solid var(--ph-line);
+    border-radius: 12px; background: var(--ph-surface);
+  }
+  .ph-hero__facts dt { font-size: 11.5px; line-height: 1.25; }
+  .ph-hero__facts dd { font-size: 1.12rem; white-space: nowrap; }
+
+  /* Faixa "Menor preço agora" */
+  .ph-board-strip { margin-top: -34px; }
+  .ph-board { padding: 12px; border-radius: var(--mp-radius); }
+  .ph-board__head { margin-bottom: 4px; }
+  .ph-board__head h2 { font-size: 1rem; }
+  .ph-board__head a, .ph-section__head > a {
+    display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px;
+    white-space: nowrap;
+  }
+  html body .ph .ph-board-strip .ph-board__row {
+    grid-template-columns: 42px minmax(0, 1fr) auto; gap: 10px;
+    min-height: 58px; padding: 8px 2px;
+  }
+  .ph-board__info strong { font-size: 13.5px; }
+  .ph-board__price strong { font-size: .98rem; white-space: nowrap; }
+  .ph-board__price small { font-size: 11px; padding: 2px 7px; }
+
+  /* Seções: ritmo curto, título e link na mesma linha */
+  .ph main > * + *:not(.ph-board-strip) { margin-top: var(--ph-gap); }
+  .ph main > .ph-band, .ph main > .ph-band + * { margin-top: 32px; }
+  .ph-section__head {
+    flex-direction: row !important; align-items: center !important;
+    gap: 10px; margin-bottom: 12px;
+  }
+  .ph-section__head h2 { font-size: 1.22rem; }
+  .ph-section__head p { font-size: .88rem; margin-top: 3px; }
+
+  /* Categorias: chips roláveis com alvo de toque real */
+  .ph-cats { margin-inline: calc(var(--mp-gutter) * -1); padding-inline: var(--mp-gutter); gap: 8px; }
+  .ph-cats a { min-height: 44px; padding-inline: 14px; font-size: .92rem; border-radius: 12px; }
+
+  /* Cartões de oferta: 2 colunas enxutas, foto 4:3, preço sem quebrar */
+  .ph-offers { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; }
+  .ph-offer { border-radius: var(--mp-radius); }
+  .ph-offer.ph-skeleton { min-height: 248px; }
+  .ph-offer__link { padding: 8px 10px 11px; gap: 4px; }
+  .ph-offer__media { margin-bottom: 4px; }
+  .ph-offer__media .ph-thumb { aspect-ratio: 4 / 3; border-radius: 12px; }
+  .ph-offer__media .ph-thumb img { padding: 8px; }
+  .ph-offer__media .ph-thumb--empty { min-height: 0; }
+  .ph-offer__store { font-size: 11.5px; }
+  .ph-offer__name { min-height: 2.5em; font-size: 13.5px; line-height: 1.25; }
+  .ph-offer__size { font-size: 12px; }
+  .ph-offer__price { padding-top: 6px; }
+  .ph-offer__price strong { font-size: 1.18rem; white-space: nowrap; }
+  .ph-offer__price del { font-size: 12px; white-space: nowrap; }
+  .ph-offer__save { font-size: 11.5px; padding: 3px 8px; max-width: 100%; }
+  .ph-offer__foot { min-height: 30px; margin-top: 7px; padding-top: 8px; font-size: 12px; }
+  .ph-offer__actions { top: 12px; right: 12px; }
+  html body .ph .ph-offer__actions :is(button, .pca-btn) {
+    width: 40px !important; height: 40px !important; min-height: 40px !important;
+  }
+  .ph-lock { min-height: 260px; margin-top: 12px; }
+  .ph-lock__card { padding: 20px 16px; border-radius: 18px; }
+
+  /* Últimas atualizações */
+  html body .ph .ph-update { padding: 14px 14px 10px; border-radius: var(--mp-radius); }
+  .ph-update__items li { padding: 10px 0; gap: 12px; }
+  .ph-update__name { font-size: .9rem; }
+  .ph-update__price b { font-size: 1rem; white-space: nowrap; }
+
+  /* Banners em pares viram pilha compacta; QR não faz sentido no próprio celular */
+  .ph-duo { gap: 12px; }
+  html body .ph .ph-duo :is(.ph-notes-banner, .ph-list-promo, .ph-qr, .ph-merchant) {
+    padding: 16px; gap: 12px; border-radius: var(--mp-radius);
+  }
+  .ph-duo .ph-qr__code { display: none; }
+  html body .ph .ph-duo .ph-qr { flex-direction: column; align-items: flex-start; }
+  .ph-duo .ph-btn { min-height: 48px; }
+
+  /* Faixa Cesta Inteligente */
+  .ph-band { padding: 30px 0; }
+  .ph-band h2 { font-size: 1.55rem; }
+  .ph-band p { font-size: .98rem; margin-top: 10px; }
+  .ph-band__actions { margin-top: 18px; gap: 10px; }
+  .ph-band__actions .ph-btn { flex: 1 1 100%; min-height: 52px; }
+  .ph-steps li { padding: 12px 0; column-gap: 12px; }
+  .ph-steps li::before { width: 34px; height: 34px; }
+
+  /* Lojas: linhas compactas de largura total */
+  .ph-stores { grid-template-columns: 1fr; gap: 8px; }
+  .ph-store { min-height: 62px; padding: 10px 12px; border-radius: 14px; }
+  .ph-store__mark { width: 42px; height: 42px; border-radius: 10px; }
+  .ph-store strong { font-size: .95rem; }
+
+  /* ---------- Busca e catálogos ---------- */
+  .search26-hero { height: auto !important; min-height: 0 !important; padding: 16px !important; }
+  .search26-hero__visual { display: none !important; }
+  .search26-hero h1 { font-size: 1.45rem !important; }
+  .search26-grid, .ref-product-grid, .store-pro-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important;
+  }
+  html body .ref-product-grid > :is(a, article) { min-height: 0 !important; padding: 9px !important; border-radius: 14px; }
+  html body .ref-product-grid a > div { height: 104px !important; margin-bottom: 8px !important; border-radius: 10px; }
+  html body .ref-product-grid a > div img { width: 92px !important; height: 92px !important; }
+  html body .ref-product-grid :is(a, article) > button {
+    width: 40px !important; height: 40px !important; min-height: 40px !important;
+  }
+  .ref-result-row { min-height: 84px !important; }
+  .search26-filterbar { overflow-x: auto; scrollbar-width: none; }
+  .search26-filterbar::-webkit-scrollbar { display: none; }
+  .search26-filterbar :is(button, a, select) { min-height: 44px; flex: none; }
+
+  /* Modal de produto como folha inferior */
+  .search26-modal__dialog, .pqm, .ref-product-dialog {
+    max-height: calc(100dvh - 24px) !important;
+    border-radius: 20px 20px 0 0 !important;
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  .search26-modal__close, .pqm__close {
+    width: 44px !important; height: 44px !important; min-height: 44px !important;
+  }
+
+  /* Página da loja e do produto */
+  .store-pro-hero, .ref-store-hero { padding: 14px !important; border-radius: var(--mp-radius) !important; }
+  .pdl-hero__visual { padding: 12px !important; }
+  html body .pdl-hero__visual .pthumb { width: min(100%, 220px) !important; }
+  .pdl-hero__copy h1 { font-size: 1.35rem !important; line-height: 1.2; }
+
+  /* Minha lista / cesta / favoritos: linhas tocáveis, total sempre visível */
+  .ref-basket-list article { padding: 12px !important; }
+  .ref-basket-price { padding-left: 0 !important; }
+  :is(.fav-card, .ref-basket-list article) :is(button, a) { min-height: 44px; }
+
+  /* Login/cadastro */
+  :is(.ref-auth, .auth-page, .pc-auth) :is(input, button) { min-height: 52px; }
+
+  /* Rodapé compacto, sem ficar atrás do dock */
+  .ref-footer, .pcx-footer, footer { padding-bottom: calc(var(--mp-dock-h) + 20px) !important; }
+  .ref-footer__inner { gap: 20px !important; }
+
+  /* ---------- Dock: sóbrio, açaí no ativo, verde só economia ---------- */
+  html body .ref-dock {
+    display: grid !important;
+    height: var(--mp-dock-h) !important;
+    padding: 4px 6px env(safe-area-inset-bottom) !important;
+    background: var(--pc-surface, #fff) !important;
+    border-top: 1px solid var(--pc-border, #e2dbec) !important;
+    box-shadow: 0 -6px 24px rgba(31, 20, 48, .08);
+  }
+  html[data-theme="dark"] body .ref-dock { background: #1e1429 !important; border-top-color: #38294a !important; }
+  html body .ref-dock a {
+    min-height: 54px; gap: 2px; border-radius: 12px;
+    color: var(--pc-muted, #5d5470) !important; font-size: 11px; font-weight: 650;
+  }
+  html body .ref-dock a svg { width: 22px; height: 22px; color: inherit !important; }
+  html body .ref-dock a.is-active { color: var(--mp-acai-strong) !important; font-weight: 800; }
+  html body .ref-dock a.is-active::before {
+    content: ""; position: absolute; top: 3px; width: 34px; height: 30px;
+    border-radius: 999px; background: var(--mp-acai); opacity: .14; z-index: -1;
+  }
+  html body .ref-dock a:active { transform: scale(.96); }
+  .ref-dock__badge { background: var(--mp-save) !important; }
+
+  /* Tema escuro das páginas internas na identidade açaí, não azul-acinzentado */
+  html[data-theme="dark"] body .ref-page {
+    --ref-bg: #140d1c; --ref-paper: #1e1429; --ref-line: #38294a;
+    --ref-ink: #f5f0fa; --ref-muted: #b5a8c6;
+    background: #140d1c !important;
+  }
+  html[data-theme="dark"] body { background: #140d1c !important; }
+
+  /* Aviso de sincronização não cobre o dock */
+  .pcx-sync-notice { bottom: calc(var(--mp-dock-h) + 10px) !important; }
+  .pcx-sync-notice button { min-height: 44px; }
+}
+
+@media (max-width: 380px) {
+  :root { --mp-gutter: 12px; }
+  html body .ph .ph-hero { padding-top: calc(116px + env(safe-area-inset-top)); }
+  html body .ph .ph-hero__bg { height: 116px; }
+  .ph-hero__facts dd { font-size: 1.02rem; }
+  .ph-hero__facts dt { font-size: 10.5px; }
+  .ph-offer__name { font-size: 13px; }
+  .ph-offer__price strong { font-size: 1.08rem; }
+  .ph-board__price small { display: none; }
+  html body .pcx-header__signup { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @media (max-width: 767px) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ===== Buscadores de preços + área interna (mobile) ===== */
+@media (max-width: 767px) {
+  /* Sugestões/autocomplete: painel largo, linhas tocáveis, preço sem quebrar */
+  .pcx-search-panel {
+    left: 0 !important; right: 0 !important; width: 100% !important;
+    max-height: min(62dvh, 520px) !important; overflow-y: auto;
+    border-radius: 16px !important; overscroll-behavior: contain;
+  }
+  .pcx-search-panel__list > * { min-height: 56px; }
+  .pcx-search-panel__thumb { width: 44px !important; height: 44px !important; flex: none; }
+  .pcx-search-panel__copy { min-width: 0; }
+  .pcx-search-panel__copy :is(strong, span, small) {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block;
+  }
+  .pcx-search-panel__price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pcx-search-panel__all { min-height: 48px; display: flex; align-items: center; justify-content: center; }
+  .pcx-search-panel__state { padding: 20px 16px; text-align: center; }
+  .pc26-live-search__clear { width: 44px !important; height: 44px !important; min-height: 44px !important; }
+  .pc26-search__shortcut { display: none !important; }
+
+  /* Resultados: filtros roláveis, ordenação alcançável, comparação legível */
+  .search26-filterbar {
+    display: flex; gap: 8px; align-items: center;
+    margin-inline: calc(var(--mp-gutter) * -1); padding-inline: var(--mp-gutter);
+  }
+  .search26-filterbar :is(button, select, a) { border-radius: 999px; white-space: nowrap; }
+  .search26-card { border-radius: var(--mp-radius) !important; min-width: 0; }
+  .search26-empty { padding: 28px 18px; text-align: center; border-radius: var(--mp-radius); }
+  .search26-empty :is(a, button) { min-height: 48px; }
+  /* Selos subiu/baixou: nunca quebram nem somem */
+  :is(.ph-update__delta, [class*="price-change"], [class*="PriceChange"]) {
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  /* Comparação entre lojas no modal: linhas compactas, preço à direita */
+  .search26-modal__offer-list > *, .search26-modal__stores > * { min-height: 52px; }
+  .search26-modal__hero-price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  /* Minha lista */
+  .msl-layout { display: grid !important; grid-template-columns: 1fr !important; gap: 12px !important; }
+  .msl-hero { padding: 18px 16px !important; border-radius: var(--mp-radius) !important; }
+  .msl-card { border-radius: var(--mp-radius) !important; padding: 14px !important; }
+  .msl-item__top, .msl-item__body { min-width: 0; }
+  .msl-item__price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .msl-items > * { min-height: 56px; }
+  .msl-filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .msl-filters::-webkit-scrollbar { display: none; }
+  .msl-filters :is(button, select) { min-height: 44px; flex: none; white-space: nowrap; }
+  .msl-add :is(input, button) { min-height: 52px; }
+  .msl-empty { padding: 28px 18px; text-align: center; }
+
+  /* Favoritos: 2 colunas enxutas */
+  .fav-page { padding: 16px var(--mp-gutter) calc(var(--mp-dock-h) + 16px) !important; }
+  .fav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .fav-card { border-radius: var(--mp-radius) !important; }
+  .fav-card__media { height: 104px !important; }
+  .fav-card__body { padding: 10px !important; }
+  .fav-card__price strong { white-space: nowrap; }
+  .fav-card__actions :is(a, button) { min-height: 44px; }
+  .fav-toolbar { flex-wrap: wrap; }
+  .fav-toolbar input { min-height: 48px; }
+
+  /* Conta do usuário */
+  .pc-account-page, .pc-account-shell { padding-inline: var(--mp-gutter) !important; }
+  .pc-account-hero { padding: 18px 16px !important; border-radius: var(--mp-radius) !important; }
+  .pc-account-tools { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pc-account-tools > * { min-height: 64px; border-radius: 14px; }
+  .pc-user-menu { max-width: calc(100vw - 24px) !important; border-radius: 16px !important; }
+  .pc-user-menu :is(a, button) { min-height: 48px; }
+
+  /* Lojista e administração pelo código: tabelas rolam na horizontal
+     dentro do cartão (nunca empurram a página), formulários tocáveis */
+  :is([class*="admin"], [class*="merchant"], [class*="Admin"], [class*="Merchant"]) table {
+    display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  }
+  :is([class*="admin"], [class*="merchant"]) :is(input, select, textarea, button) { min-height: 44px; }
+  :is([class*="admin"], [class*="merchant"]) :is(h1) { font-size: 1.4rem !important; line-height: 1.2; }
+  .ref-merchant-hero { min-height: 0 !important; padding: 28px 0 !important; }
+  .ref-merchant-hero h1 { font-size: 2rem !important; line-height: 1.12; }
+  .ref-merchant-benefits article { min-height: 0 !important; padding: 16px !important; }
+  .ref-merchant-cta { padding: 28px var(--mp-gutter) !important; gap: 18px !important; }
+  .ref-info { padding-bottom: calc(var(--mp-dock-h) + 24px) !important; }
+  .ref-info h1, .ref-page-title h1 { font-size: 1.9rem !important; line-height: 1.15; }
+  .ref-directory__main { padding: 18px var(--mp-gutter) calc(var(--mp-dock-h) + 18px) !important; }
+  .ref-directory-search { min-height: 52px !important; }
+  .ref-filter-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px !important; }
+  .ref-filter-row::-webkit-scrollbar { display: none; }
+  .ref-filter-row button { min-height: 44px; flex: none; white-space: nowrap; }
+  .ref-store-row { min-height: 64px; }
+}

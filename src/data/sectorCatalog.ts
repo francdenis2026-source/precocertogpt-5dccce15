@@ -271,7 +271,9 @@ async function mergeRealEstablishments(catalog: CatalogPayload): Promise<Catalog
 }
 
 const CACHE_KEY = "precocerto:public-catalog:v1";
-const FRESH_MS = 5 * 60_000;
+// Janela curta: contador/preço de hoje precisa aparecer ao reabrir o app,
+// não cinco minutos depois. O snapshot continua servindo de pintura inicial.
+const FRESH_MS = 60_000;
 const MAX_AGE_MS = 24 * 60 * 60_000;
 let enhancedCache: { value: CatalogPayload; savedAt: number } | null = null;
 let pending: Promise<CatalogPayload> | null = null;

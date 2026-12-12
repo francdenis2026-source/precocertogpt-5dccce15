@@ -248,6 +248,19 @@ export function HomeNew2026() {
     return () => { active = false; };
   }, [loadAttempt]);
 
+  // Voltar para a aba/app depois de um tempo revalida o catálogo: sem isso o
+  // celular mostrava contador e preços da visita anterior até fechar o app.
+  useEffect(() => {
+    let hiddenAt = 0;
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") { hiddenAt = Date.now(); return; }
+      if (hiddenAt && Date.now() - hiddenAt > 60_000) setLoadAttempt(value => value + 1);
+      hiddenAt = 0;
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
   useEffect(() => {
     const timer = window.setTimeout(() => setCycle(currentCycle()), msUntilNextCycle() + 250);
     return () => window.clearTimeout(timer);
