@@ -536,3 +536,89 @@
   html body .ph .ph-hero h1 { font-size: 1.48rem !important; }
   .ph-offer__price strong { font-size: 1.14rem !important; }
 }
+
+/* ── Print da parte inferior (2026-12-12): dock compacta, carrossel com
+   snap, fechar menu visível e nomes de loja discretos ── */
+@media (max-width: 767px) {
+  :root {
+    /* A camada app-shell impunha min-height de 78px na dock por cima dos
+       62px daqui — era a faixa alta do print. Uma só medida, compacta. */
+    --pc-shell-dock: 58px;
+    --mp-dock-h: calc(58px + env(safe-area-inset-bottom));
+  }
+  html body .ref-dock {
+    min-height: 0 !important;
+    height: var(--mp-dock-h) !important;
+    padding: 3px 6px env(safe-area-inset-bottom) !important;
+    border-radius: 18px 18px 0 0;
+  }
+  html body .ref-dock a { min-height: 50px; font-size: 10.5px; gap: 1px; border-radius: 12px; }
+  html body .ref-dock a svg { width: 21px; height: 21px; }
+  html body .ref-dock a.is-active::before { top: 2px; width: 40px; height: 28px; }
+
+  /* Fechar menu: cabeçalho do painel com botão visível (home e internas) */
+  html body .pcx-header__menu-head,
+  html body .ref-mobile-menu__head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 2px 2px;
+  }
+  html body .pcx-header__menu-head strong,
+  html body .ref-mobile-menu__head strong { font-size: 15px; font-weight: 800; }
+  html body .pcx-header__menu-close,
+  html body .ref-mobile-menu__close {
+    width: 40px; height: 40px; min-height: 40px;
+    display: grid; place-items: center;
+    border: 0; border-radius: 12px;
+    background: var(--mp-acai-soft, #f0e7f8); color: var(--mp-acai-strong);
+    cursor: pointer;
+  }
+  html[data-theme="dark"] body .pcx-header__menu-close,
+  html[data-theme="dark"] body .ref-mobile-menu__close { background: #2e1d42; color: #c79bf0; }
+  html body .pcx-header__menu-close svg,
+  html body .ref-mobile-menu__close svg { width: 19px; height: 19px; }
+  html body .ref-mobile-menu__scrim {
+    position: fixed; inset: 0; z-index: 139;
+    border: 0; padding: 0; cursor: pointer;
+    background: rgb(24 8 38 / 46%);
+  }
+  html body .ref-mobile-menu { z-index: 141; }
+
+  /* Carrossel deslizante de ofertas: snap, próximo card espiando,
+     feedback ao tocar; grade continua onde faz sentido (desktop) */
+  html body .ph .ph-offers {
+    display: flex !important;
+    gap: 10px !important;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--mp-gutter);
+    margin-inline: calc(var(--mp-gutter) * -1);
+    padding: 2px var(--mp-gutter) 10px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  html body .ph .ph-offers::-webkit-scrollbar { display: none; }
+  html body .ph .ph-offer {
+    flex: 0 0 min(72vw, 264px);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  html body .ph .ph-offer:active { transform: scale(.985); }
+  html body .ph .ph-offer.ph-skeleton { flex-basis: min(72vw, 264px); }
+
+  /* Nomes dos estabelecimentos: discretos, truncados com elegância */
+  html body .ph .ph-store { min-height: 54px !important; padding: 8px 11px !important; gap: 10px; }
+  html body .ph .ph-store__mark { width: 38px !important; height: 38px !important; border-radius: 10px !important; }
+  html body .ph .ph-store strong {
+    font-size: 13.5px !important; font-weight: 650 !important; line-height: 1.25;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  html body .ph .ph-store small {
+    font-size: 11.5px !important;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .ph .ph-offer { transition: none; }
+}

@@ -137,6 +137,12 @@ export function Header({ products = [] }: { products?: Product[] }) {
           className={`pcx-header__nav${menuOpen ? " is-open" : ""}`}
           aria-label="Navegação principal"
         >
+          <div className="pcx-header__menu-head">
+            <strong>Menu</strong>
+            <button type="button" className="pcx-header__menu-close" aria-label="Fechar menu" onClick={() => setMenuOpen(false)}>
+              <X aria-hidden="true" />
+            </button>
+          </div>
           {/* Menu mobile refeito (print de Franc, 2026-12-12): painel na
               altura do conteúdo, grupos com propósito e linhas uniformes.
               No desktop os grupos viram display:contents e só os itens de

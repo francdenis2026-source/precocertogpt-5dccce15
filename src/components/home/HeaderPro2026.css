@@ -99,7 +99,8 @@
   html .pcx-header__menu-label,
   html .pcx-header__menu-chevron,
   html .pcx-header__nav-mobile-only,
-  html .pcx-header__scrim { display: none !important; }
+  html .pcx-header__scrim,
+  html .pcx-header__menu-head { display: none !important; }
   html .pcx-header__menu-icon { display: inline-flex; }
   html .pcx-header__menu-text strong { font: inherit; }
   html .pcx-header__menu-text small { display: none; }
@@ -214,3 +215,15 @@
   }
 }
 @keyframes pcx-menu-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (min-width: 768px) and (max-width: 860px) {
+  html body .pcx-header__menu-head {
+    display: flex; align-items: center; justify-content: space-between; padding: 4px 2px 2px;
+  }
+  html body .pcx-header__menu-head strong { font-size: 15px; font-weight: 800; }
+  html body .pcx-header__menu-close {
+    width: 40px; height: 40px; min-height: 40px; display: grid; place-items: center;
+    border: 0; border-radius: 12px; background: #f0e7f8; color: #5b2185; cursor: pointer;
+  }
+  html[data-theme="dark"] body .pcx-header__menu-close { background: #2e1d42; color: #c79bf0; }
+}

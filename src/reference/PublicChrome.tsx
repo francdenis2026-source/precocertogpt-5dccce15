@@ -236,6 +236,10 @@ export function PublicHeader({ current, backOnly = false, title }: { current?: P
   }, [menu]);
   useBodyScrollLock(menu);
   useEffect(() => {
+    document.body.classList.toggle("pc-menu-open", menu);
+    return () => document.body.classList.remove("pc-menu-open");
+  }, [menu]);
+  useEffect(() => {
     // Um único limiar (scrollY > 10) trocava a classe is-scrolled a cada
     // pixel de vaivém em torno de 10px — comum ao rolar devagar ou no
     // "elástico" do bounce/overscroll do mobile — e cada troca muda fundo,
@@ -309,7 +313,12 @@ export function PublicHeader({ current, backOnly = false, title }: { current?: P
         <button type="button" className="ref-menu" aria-label={menu ? "Fechar menu" : "Abrir menu"} aria-expanded={menu} aria-controls="public-mobile-menu" onClick={() => setMenu(value => !value)}>{menu ? <X /> : <Menu />}</button>
       </div>
     </div>
+    {menu && <button type="button" className="ref-mobile-menu__scrim" aria-label="Fechar menu" onClick={() => setMenu(false)} />}
     {menu && <nav id="public-mobile-menu" className="ref-mobile-menu" aria-label="Menu">
+      <div className="ref-mobile-menu__head">
+        <strong>Menu</strong>
+        <button type="button" className="ref-mobile-menu__close" aria-label="Fechar menu" onClick={() => setMenu(false)}><X aria-hidden="true" /></button>
+      </div>
       {/* .ref-signin some em telas estreitas (vira só o ícone do hamburguer) —
           sem esta entrada, quem não estava logado ficava sem nenhum jeito de
           chegar em /login no mobile. */}
