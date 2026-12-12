@@ -23,6 +23,7 @@ import { ProductCardActions } from "../components/catalog/ProductCardActions";
 import { CategoryPlaceholder } from "../components/catalog/CategoryPlaceholder";
 import { CatalogViewToggle, useCatalogView } from "../components/catalog/CatalogViewToggle";
 import { formatProductSpec, humanizeCategory, properCaseIfShouting, whatsappHref } from "./storeDisplayFormat";
+import { categoryKey, dedupeCategories, formatCategoryLabel } from "../lib/categoryLabels";
 import "./StoreDetailProfessional.css";
 import "./StoreExperienceAcai2026.css";
 import "./StoreSectorHero.css";
@@ -210,14 +211,14 @@ export function StoreDetailProfessional() {
   const specialties = useMemo(() => {
     const counts = new Map<string, number>();
     for (const product of allProducts) {
-      const label = (product.category || "").trim();
-      if (label) counts.set(label, (counts.get(label) || 0) + 1);
+      const key = categoryKey(product.category);
+      if (key) counts.set(formatCategoryLabel(product.category), (counts.get(formatCategoryLabel(product.category)) || 0) + 1);
     }
     return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 3);
   }, [allProducts]);
 
   const [catalogView, setCatalogView] = useCatalogView();
-  const categories = useMemo(() => ["Todos", ...Array.from(new Set(allProducts.map(product => product.category).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt-BR"))], [allProducts]);
+  const categories = useMemo(() => ["Todos", ...dedupeCategories(allProducts.map(product => product.category))], [allProducts]);
 
   // Um mercado que também tem açougue interno aparece no diretório de
   // Açougues (ver sectorCatalog.ts), mas o link de lá levava ao catálogo
@@ -227,14 +228,14 @@ export function StoreDetailProfessional() {
   useEffect(() => {
     const wanted = new URLSearchParams(location.search).get("categoria");
     if (!wanted) return;
-    const match = categories.find(item => item.toLowerCase() === wanted.toLowerCase());
+    const match = categories.find(item => categoryKey(item) === categoryKey(wanted));
     if (match) setCategory(match);
   }, [location.search, categories]);
 
   const filteredProducts = useMemo(() => {
     const term = normalize(query);
     const filtered = allProducts.filter(product => {
-      const matchesCategory = category === "Todos" || product.category === category;
+      const matchesCategory = category === "Todos" || categoryKey(product.category) === categoryKey(category);
       const matchesQuery = !term || normalize(`${product.name} ${product.brand || ""} ${product.category || ""} ${product.size || ""}`).includes(term);
       return matchesCategory && matchesQuery;
     });

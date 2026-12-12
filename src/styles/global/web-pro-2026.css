@@ -1,0 +1,310 @@
+/* ── Rodada web (≥768px) — Preço Certo profissional e compacto ─────────────
+   Pedido de Franc (2026-12-12): "E na versão web mude também completamente".
+   Camada final só para desktop/tablet largo; o mobile (≤767px) continua na
+   camada mobile-pro-2026.css, sem ser tocado por este arquivo.
+   Falhas corrigidas: hero enorme com foto em tela cheia e título gigante,
+   respiro de seção exagerado, cards altos/desiguais, textura fixa em tela
+   cheia repintando na rolagem, cabeçalho azul-acinzentado fora da identidade
+   açaí, banners/carrossel/instalação ocupando janela sem propósito,
+   placeholder colorido dominando o cartão e foto piscando branco ao carregar. */
+
+@media (min-width: 768px) {
+  :root {
+    --wp-canvas: #f7f5fa;
+    --wp-surface: #ffffff;
+    --wp-surface-2: #f2ecf8;
+    --wp-ink: #1f1430;
+    --wp-muted: #5d5470;
+    --wp-line: #e2dbec;
+    --wp-accent: #6b2e9e;
+    --wp-accent-soft: #f0e7f8;
+    --wp-save: #0b8a55;
+    --wp-save-ink: #06603b;
+    --wp-thumb: #f4f0f8;
+    --wp-radius: 18px;
+    --wp-shadow: 0 1px 2px rgb(31 20 48 / 5%), 0 10px 28px -18px rgb(31 20 48 / 22%);
+  }
+  html[data-theme="dark"] {
+    --wp-canvas: #140d1c;
+    --wp-surface: #1e1429;
+    --wp-surface-2: #281a36;
+    --wp-ink: #f5f0fa;
+    --wp-muted: #b5a8c6;
+    --wp-line: #38294a;
+    --wp-accent: #c79bf0;
+    --wp-accent-soft: #2e1d42;
+    --wp-save: #34c98a;
+    --wp-save-ink: #6fe0ad;
+    --wp-thumb: #f2ecf8;
+    --wp-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 12px 30px -18px rgb(0 0 0 / 60%);
+  }
+
+  /* ── Cabeçalho: identidade açaí, limpo e proporcional ── */
+  html body .pcx-header {
+    --hp-bg: rgb(255 255 255 / 94%);
+    --hp-line: var(--wp-line);
+    --hp-ink: var(--wp-ink);
+    --hp-muted: var(--wp-muted);
+    --hp-hover: var(--wp-surface-2);
+    --hp-accent: var(--wp-accent);
+    --hp-accent-ink: var(--wp-accent);
+    --hp-accent-soft: var(--wp-accent-soft);
+  }
+  html[data-theme="dark"] body .pcx-header {
+    --hp-bg: rgb(24 15 36 / 94%);
+    --hp-line: var(--wp-line);
+    --hp-ink: var(--wp-ink);
+    --hp-muted: var(--wp-muted);
+    --hp-hover: var(--wp-surface-2);
+    --hp-accent: var(--wp-accent);
+    --hp-accent-ink: var(--wp-accent);
+    --hp-accent-soft: var(--wp-accent-soft);
+  }
+  html body .pcx-header__bar {
+    width: min(1240px, calc(100% - 48px));
+    margin-inline: auto;
+  }
+  html body .pcx-header__signup { background: var(--wp-accent); color: #fff; box-shadow: none; }
+  html[data-theme="dark"] body .pcx-header__signup { color: #241233; }
+  html body .pcx-header .pc-radio__control { background: var(--wp-accent); }
+  html[data-theme="dark"] body .pcx-header .pc-radio__control { color: #241233; }
+  html body .pcx-header .ref-online__signal { color: var(--wp-save); }
+
+  /* ── Home: largura organizada, respiro curto ── */
+  html body .ph { --ph-gap: 40px; background: var(--wp-canvas); }
+  /* Textura fixa em tela cheia sai: repintava a página inteira na rolagem */
+  html body .ph::before { display: none !important; }
+  html body .ph-wrap,
+  html body .ph-hero__inner { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+  html body .ph main > .ph-band,
+  html body .ph main > .ph-band + * { margin-top: 52px; }
+
+  /* Hero compacto: busca em destaque, foto como faixa lateral discreta */
+  html body .ph .ph-hero {
+    min-height: 0 !important;
+    padding: 44px 0 72px !important;
+    background: linear-gradient(100deg, var(--wp-surface-2) 0%, var(--wp-canvas) 58%, var(--wp-accent-soft) 100%) !important;
+    color: var(--wp-ink) !important;
+  }
+  html body .ph .ph-hero__bg {
+    width: min(46%, 720px) !important;
+    opacity: .9;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34%) !important;
+    mask-image: linear-gradient(90deg, transparent 0, #000 34%) !important;
+  }
+  html body .ph .ph-hero__copy { max-width: 620px; }
+  html body .ph .ph-hero h1 {
+    font-size: clamp(2.3rem, 3.6vw, 3.3rem) !important;
+    line-height: 1.04 !important;
+    color: var(--wp-ink) !important;
+    -webkit-text-fill-color: var(--wp-ink) !important;
+  }
+  html body .ph .ph-hero h1 span { color: var(--wp-accent) !important; }
+  html body .ph .ph-hero__lede {
+    margin: 14px 0 20px !important;
+    font-size: 1.02rem !important; line-height: 1.5 !important;
+    color: var(--wp-muted) !important;
+  }
+  html body .ph .ph-hero__place {
+    margin-bottom: 14px; padding: 5px 11px;
+    background: var(--wp-surface); color: var(--wp-save-ink);
+    border: 1px solid var(--wp-line); box-shadow: none; font-size: 12.5px;
+  }
+  html body .ph .ph-hero__search { max-width: 620px; filter: none; }
+  html body .ph .ph-hero__quick { margin-top: 12px; }
+  html body .ph .ph-hero__quick a {
+    min-height: 34px; padding: 0 13px;
+    border-color: var(--wp-line); background: var(--wp-surface);
+    color: var(--wp-ink); font-size: 13.5px;
+  }
+  /* Contadores discretos, numa linha só */
+  html body .ph .ph-hero__facts {
+    gap: 8px 36px; margin-top: 22px; padding-top: 16px;
+    border-top: 1px solid var(--wp-line); max-width: 620px;
+  }
+  html body .ph .ph-hero__facts dt { color: var(--wp-muted) !important; font-size: 12px; }
+  html body .ph .ph-hero__facts dd {
+    color: var(--wp-ink) !important; -webkit-text-fill-color: var(--wp-ink) !important;
+    font-size: 1.15rem;
+  }
+
+  /* Faixa "Menor preço agora" */
+  html body .ph .ph-board-strip { margin-top: -44px; }
+  html body .ph .ph-board { padding: 16px 18px; border-radius: var(--wp-radius); box-shadow: var(--wp-shadow); }
+  html body .ph .ph-board__head { margin-bottom: 6px; }
+  html body .ph .ph-board__head h2 { font-size: 1.02rem; }
+  html body .ph .ph-board__row { min-height: 60px; padding: 8px 8px; }
+
+  /* Seções */
+  html body .ph .ph-section__head { margin-bottom: 16px; align-items: center; }
+  html body .ph .ph-section__head h2 { font-size: clamp(1.35rem, 2vw, 1.65rem); }
+  html body .ph .ph-section__head p { margin-top: 4px; font-size: 14px; }
+
+  /* Categorias em pílulas enxutas, sem rolagem escondida no desktop */
+  html body .ph .ph-cats { flex-wrap: wrap; overflow: visible; gap: 8px; }
+  html body .ph .ph-cats a { min-height: 42px; padding: 0 15px; border-radius: 999px; font-size: 14px; }
+
+  /* Cards de oferta uniformes e modernos */
+  html body .ph .ph-offers { gap: 14px; }
+  html body .ph .ph-offer { border-radius: var(--wp-radius); box-shadow: var(--wp-shadow); }
+  html body .ph .ph-offer.ph-skeleton { min-height: 272px; }
+  html body .ph .ph-offer__link { gap: 5px; padding: 12px 14px 14px; }
+  html body .ph .ph-offer__media .ph-thumb {
+    aspect-ratio: 4 / 3; padding: 10px; border-radius: 14px;
+    background: var(--wp-thumb);
+  }
+  html body .ph .ph-offer__name { font-size: 14.5px; min-height: 2.6em; }
+  html body .ph .ph-offer__meta { font-size: 12.5px; }
+  html body .ph .ph-offer__price strong { font-size: 1.28rem; }
+  html body .ph .ph-offer__foot { padding-top: 8px; font-size: 12px; }
+
+  /* Últimas atualizações enxutas */
+  html body .ph .ph-updates { gap: 14px; }
+  html body .ph .ph-update { padding: 16px 18px 12px; border-radius: var(--wp-radius); }
+  html body .ph .ph-update__items li { padding: 9px 0; }
+
+  /* Faixa da cesta sem ocupar a janela */
+  html body .ph .ph-band { padding: 44px 0; }
+  html body .ph .ph-band h2 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
+  html body .ph .ph-band p { margin-top: 12px; font-size: 1rem; }
+  html body .ph .ph-band__actions { margin-top: 20px; }
+  html body .ph .ph-steps li { padding: 12px 0; }
+
+  /* Lojas em cartões enxutos */
+  html body .ph .ph-stores { gap: 10px; }
+  html body .ph .ph-store { min-height: 64px; padding: 10px 12px; border-radius: 14px; }
+  html body .ph .ph-store__mark { width: 42px; height: 42px; border-radius: 11px; }
+  html body .ph .ph-store strong { font-size: 14.5px; }
+
+  /* Banners em pares compactos; redundâncias fora da tela do desktop:
+     carrossel de destaques (repete as ofertas), banner de instalação de app
+     (o QR já cobre), outros projetos e contato do desenvolvedor (rodapé já
+     traz os canais). Funções preservadas nas rotas/rodapé. */
+  html body .ph .phc,
+  html body .ph .pia,
+  html body .ph .pop,
+  html body .ph .ph-dev { display: none !important; }
+  html body .ph .ph-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  html body .ph .ph-notes-banner,
+  html body .ph .ph-list-promo,
+  html body .ph .ph-qr,
+  html body .ph .ph-merchant {
+    height: 100%; margin-bottom: 0; padding: 18px 20px;
+    border-radius: var(--wp-radius);
+  }
+  html body .ph .ph-qr__code { width: 96px; height: 96px; }
+  html body .ph .ph-qr h2,
+  html body .ph .ph-merchant h2,
+  html body .ph .ph-notes-banner h2 { font-size: 1.12rem; }
+  html body .ph .ph-merchant__icon { width: 46px; height: 46px; border-radius: 13px; }
+  html body .ph main { padding-bottom: 56px; }
+
+  /* ── Placeholder discreto: sem arco-íris, sem dominar o cartão ── */
+  html body .pc-cat-ph {
+    background: var(--wp-surface-2) !important;
+    color: var(--wp-muted) !important;
+    gap: 4px;
+  }
+  html body .pc-cat-ph__icon {
+    width: clamp(30px, 30%, 46px);
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--wp-accent);
+    opacity: .75;
+  }
+  html body .pc-cat-ph small {
+    color: var(--wp-muted) !important;
+    font-size: 10px; font-weight: 700; letter-spacing: .05em;
+  }
+  /* Foto carregando: fundo neutro, sem piscar branco */
+  html body .ph-thumb,
+  html body .pthumb,
+  html body .search26-thumb,
+  html body .store-pro-product-image,
+  html body .ref-product-grid a > div {
+    background-color: var(--wp-thumb) !important;
+  }
+  html body .ph-thumb img,
+  html body .pthumb img,
+  html body .search26-thumb img { transition: opacity .25s ease; }
+
+  /* ── Busca web: sugestões, filtros e resultados no mesmo padrão ── */
+  html body .search26-main { padding-block: 26px 52px; }
+  html body .search26-shell { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+  html body .search26-hero {
+    height: auto; min-height: 0;
+    padding: 24px 26px; border-radius: var(--wp-radius);
+  }
+  html body .search26-hero h1 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); }
+  html body .search26-hero__visual { max-height: 230px; border-radius: 14px; overflow: hidden; }
+  html body .search26-results { margin-top: 22px; }
+  html body .search26-results > header h2 { font-size: clamp(1.4rem, 2vw, 1.8rem); }
+  html body .search26-grid { gap: 10px; }
+  html body .search26-card { padding: 12px; border-radius: 16px; }
+  html body .search26-thumb { border-radius: 12px; }
+  html body .search26-gate { padding: 18px 22px; border-radius: var(--wp-radius); }
+
+  /* Painel de sugestões da busca ao vivo */
+  html body .pc26-live-search__panel,
+  html body .pcx-search-panel {
+    border: 1px solid var(--wp-line); border-radius: 16px;
+    background: var(--wp-surface); box-shadow: 0 24px 56px -20px rgb(31 20 48 / 35%);
+    overflow: hidden;
+  }
+
+  /* ── Página da loja e grades de produto ── */
+  html body .store-pro-shell,
+  html body .ref-shell { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+  html body .store-pro-hero { min-height: 0; border-radius: var(--wp-radius); }
+  html body .store-pro-catalog { margin-top: 24px; }
+  html body .store-pro-grid,
+  html body .ref-product-grid { gap: 14px !important; }
+  html body .ref-product-grid > a,
+  html body .ref-product-grid > article {
+    min-height: 0; padding: 12px; border-radius: 16px;
+    border-color: var(--wp-line); background: var(--wp-surface);
+  }
+  html body .ref-product-grid a > div { height: 150px; border-radius: 12px; }
+  html body .ref-page-title h1 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); }
+  html body .ref-directory__main { padding-block: 28px 56px; }
+
+  /* ── Área interna web compacta e coerente ── */
+  html body .fav-grid { gap: 14px; }
+  html body .pc-account-tools { gap: 10px; }
+  html body .msl-layout { gap: 18px; }
+
+  /* ── Rodapé organizado, sem excesso ── */
+  html body .pcx-footer { padding: 36px 0 20px; }
+  html body .pcx-footer__grid { gap: 32px; padding-bottom: 26px; }
+  html body .ref-footer { padding-block: 32px 20px; }
+
+  /* Foco visível na identidade */
+  html body :is(.ph, .search26-page, .store-pro-page) :focus-visible {
+    outline: 3px solid var(--wp-accent); outline-offset: 2px;
+  }
+}
+
+/* Tablet largo / desktop estreito: grades em 3 colunas, hero sem foto gigante */
+@media (min-width: 768px) and (max-width: 1080px) {
+  html body .ph .ph-offers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html body .ph .ph-stores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body .ph .ph-duo { grid-template-columns: 1fr; }
+  html body .ph .ph-hero__bg { width: 38% !important; opacity: .55; }
+  html body .search26-grid { grid-template-columns: 1fr; }
+}
+
+/* Telas muito largas: conteúdo não estica além do confortável */
+@media (min-width: 1600px) {
+  html body .ph-wrap,
+  html body .ph-hero__inner,
+  html body .pcx-header__bar,
+  html body .search26-shell,
+  html body .store-pro-shell,
+  html body .ref-shell { width: min(1280px, calc(100% - 64px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .ph-thumb img,
+  html body .pthumb img,
+  html body .search26-thumb img { transition: none; }
+}

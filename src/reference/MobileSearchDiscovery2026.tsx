@@ -7,6 +7,7 @@ import { getMarketplaceSector, marketplaceSectors, type MarketplaceSectorId } fr
 import { resolveProductImage } from "../data/productImageResolver";
 import { AppDock, PublicHeader } from "./PublicChrome";
 import { productSearchScore } from "../lib/productSearch";
+import { categoryKey, dedupeCategories } from "../lib/categoryLabels";
 import "./MobileSearchDiscovery2026.css";
 
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -47,7 +48,7 @@ export function MobileSearchDiscovery2026() {
   const categories = useMemo(() => {
     if (!catalog) return [];
     const source = activeSector ? catalog.products.filter(p => productHasSectorOffer(p, catalog, activeSector)) : catalog.products;
-    return Array.from(new Set(source.map(p => p.category).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt-BR"));
+    return dedupeCategories(source.map(p => p.category));
   }, [catalog, activeSector]);
 
   const activeFilters = [sector !== "all", store !== "all", category !== "all"].filter(Boolean).length;
@@ -58,7 +59,7 @@ export function MobileSearchDiscovery2026() {
       if (appliedQuery.trim() && rank <= 0) return false;
       if (activeSector && !productHasSectorOffer(product, catalog, activeSector)) return false;
       if (store !== "all" && String(product.establishmentId) !== store && !product.offers?.some(o => String(o.establishmentId) === store)) return false;
-      if (category !== "all" && product.category !== category) return false;
+      if (category !== "all" && categoryKey(product.category) !== categoryKey(category)) return false;
       return product.minPrice > 0;
     });
     rows.sort((a, b) => sort === "lowest" ? a.product.minPrice - b.product.minPrice : sort === "highest" ? b.product.minPrice - a.product.minPrice : sort === "name" ? a.product.name.localeCompare(b.product.name, "pt-BR") : sort === "stores" ? (b.product.storeCount || 0) - (a.product.storeCount || 0) : b.rank - a.rank || a.product.minPrice - b.product.minPrice);

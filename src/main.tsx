@@ -119,4 +119,5 @@ import "./styles/global/native-select-contrast-2026.css";
 import "./styles/global/catalog-view-modes-2026.css";
 // Camada mobile profissional: última da cascata, só até 767px.
 import "./styles/global/mobile-pro-2026.css";
+import "./styles/global/web-pro-2026.css";
 

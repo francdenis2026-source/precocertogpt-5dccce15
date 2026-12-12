@@ -26,7 +26,7 @@ import { buildFeatured, currentCycle, msUntilNextCycle } from "../data/featuredR
 import { hasProfessionalProductPhoto, resolveProductImage } from "../data/productImageResolver";
 import { getStoreLogoUrl } from "../data/storeLogos";
 import { freshnessText, priceFreshness } from "../lib/pricing";
-import { formatCategoryLabel } from "../lib/categoryLabels";
+import { categoryKey, formatCategoryLabel } from "../lib/categoryLabels";
 import { useAuth } from "../auth/AuthProvider";
 import { usePriceVisibility } from "../hooks/usePriceVisibility";
 import { AppDock } from "../reference/PublicChrome";
@@ -278,7 +278,7 @@ export function HomeNew2026() {
   );
   const categories = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const product of products) if (product.category) counts.set(product.category, (counts.get(product.category) ?? 0) + 1);
+    for (const product of products) if (categoryKey(product.category)) { const label = formatCategoryLabel(product.category); counts.set(label, (counts.get(label) ?? 0) + 1); }
     return [...counts].sort((a, b) => b[1] - a[1]).slice(0, 10);
   }, [products]);
   const stores = useMemo(() => [...catalog.stores].sort((a, b) => b.products - a.products).slice(0, 8), [catalog.stores]);
