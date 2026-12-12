@@ -2,15 +2,17 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { formatCategoryLabel } from "../lib/categoryLabels";
 import {
-  ArrowLeft, ArrowRight, BadgeCheck, CalendarDays, ChevronRight, Factory, Heart, Home,
-  Info, Layers3, MapPin, Package, PackageSearch, PiggyBank, RadioTower, RefreshCw,
-  ShieldCheck, ShoppingBasket, Store, Tag, TrendingDown, TrendingUp,
+  ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, CalendarDays, ChevronRight, Factory, Heart, History, Home,
+  Info, Layers3, MapPin, Minus, Package, PackageSearch, PiggyBank, Plus, RadioTower, RefreshCw,
+  Share2, ShieldCheck, ShoppingBasket, Sparkles, Store, Tag, TrendingDown, TrendingUp, X, ZoomIn,
 } from "lucide-react";
 import { fetchCatalog } from "../data/remoteCatalog";
 import type { CatalogPayload, Product } from "../data/catalog";
 import { useFavorites } from "../features/favorites/FavoritesProvider";
 import { supabase } from "../lib/supabase";
-import { addToBasketWithAuthGuard, type BasketEntry, readBasket } from "../lib/basket";
+import { addToBasketWithAuthGuard, type BasketEntry, readBasket, writeBasket } from "../lib/basket";
+import { resolveProductImage } from "../data/productImageResolver";
+import { CategoryPlaceholder } from "../components/catalog/CategoryPlaceholder";
 import { getCachedAvailability, useProductOnlineSales } from "../lib/onlineSalesAvailability";
 import { trackProductView } from "../lib/analytics";
 import { buildComparableOffers, findComparableProducts, type ComparableOffer } from "../lib/productSearch";
@@ -59,6 +61,10 @@ export function ProductDetailLive2026() {
   const refreshTimer = useRef<number | null>(null);
   const primaryActionRef = useRef<HTMLButtonElement | null>(null);
   const [showMobileBar, setShowMobileBar] = useState(false);
+  const [quantity, setQuantity] = useState(1);
+  const [zoomOpen, setZoomOpen] = useState(false);
+  const [zoomOrigin, setZoomOrigin] = useState("50% 50%");
+  const [imageFailed, setImageFailed] = useState(false);
 
   const loadCatalog = useCallback(async (force = false) => {
     if (force) setSyncing(true);
@@ -131,6 +137,13 @@ export function ProductDetailLive2026() {
   }, [loading, product?.id]);
 
   useEffect(() => {
+    if (!zoomOpen) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setZoomOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [zoomOpen]);
+
+  useEffect(() => {
     if (!product?.slug || !identifier || identifier === product.slug) return;
     navigate(`/produto/${product.slug}`, { replace: true });
   }, [identifier, navigate, product?.slug]);
@@ -191,14 +204,45 @@ export function ProductDetailLive2026() {
   }, [comparison]);
 
   const similar = useMemo(
-    () => (!product || !catalog ? [] : findComparableProducts(catalog.products, product, 4)),
+    () => (!product || !catalog ? [] : findComparableProducts(catalog.products, product, 8)),
     [catalog, product],
   );
 
-  const addToBasket = async (target: Product) => {
+  /** Sem similar equivalente, a vitrine mostra os menores preços da categoria
+   *  em vez de uma caixa vazia dizendo que não há nada. */
+  const categoryPicks = useMemo(() => {
+    if (!product || !catalog || similar.length) return [];
+    const seen = new Set<string>();
+    return catalog.products
+      .filter(item => item.category === product.category && String(item.id) !== String(product.id) && item.minPrice > 0)
+      .sort((a, b) => a.minPrice - b.minPrice)
+      .filter(item => { const key = item.name.toLocaleLowerCase("pt-BR"); if (seen.has(key)) return false; seen.add(key); return true; })
+      .slice(0, 8);
+  }, [catalog, product, similar.length]);
+
+  const addToBasket = async (target: Product, qty = 1) => {
     const result = await addToBasketWithAuthGuard(target.id);
     if (result === "auth-required") return;
-    setMessage(result === "exists" ? "Produto já está na sua lista." : "Produto adicionado à sua lista.");
+    if (qty > 1 || result === "exists") {
+      const current = readBasket();
+      writeBasket(current.map(item => item.productId === String(target.id) ? { ...item, quantity: qty } : item));
+    }
+    setBasket(readBasket());
+    setMessage(result === "exists" ? "Lista atualizada com a quantidade escolhida." : "Produto adicionado à sua lista.");
+    window.setTimeout(() => setMessage(""), 2200);
+  };
+
+  const shareProduct = async () => {
+    if (!product) return;
+    const url = window.location.href;
+    const text = `${product.name} por ${brl.format(product.minPrice)} em Feijó — compare no Preço Certo`;
+    try {
+      if (navigator.share) { await navigator.share({ title: product.name, text, url }); return; }
+      await navigator.clipboard.writeText(`${text}\n${url}`);
+      setMessage("Link do produto copiado para compartilhar.");
+    } catch {
+      setMessage("Não foi possível compartilhar agora.");
+    }
     window.setTimeout(() => setMessage(""), 2200);
   };
 
@@ -231,11 +275,14 @@ export function ProductDetailLive2026() {
   const displayed = selected || storeOffers[0];
   const displayedProduct = displayed && catalog?.products.find(item => String(item.id) === String(displayed.productId));
   const price = displayed?.value ?? product.minPrice;
+  const bestPrice = storeOffers[0]?.value ?? product.minPrice;
   const maxPrice = storeOffers.length ? storeOffers[storeOffers.length - 1].value : price;
   const average = storeOffers.length
     ? storeOffers.reduce((total, offer) => total + offer.value, 0) / storeOffers.length
     : price;
-  const spread = storeOffers.length > 1 ? Math.max(0, maxPrice - storeOffers[0].value) : 0;
+  const spread = storeOffers.length > 1 ? Math.max(0, maxPrice - bestPrice) : 0;
+  const saveVsMax = spread;
+  const saveVsAverage = Math.max(0, average - bestPrice);
   const single = storeOffers.length <= 1;
   const previous = Number(displayed?.previousPrice || displayedProduct?.previousPrice || 0);
   const dropped = previous > price ? previous - price : 0;
@@ -248,6 +295,35 @@ export function ProductDetailLive2026() {
   const displayedEstablishmentId = displayed?.establishmentId ?? product.establishmentId;
   const onlineStore = getCachedAvailability(displayedEstablishmentId);
   const canBuyDisplayedOnline = Boolean(onlineStore?.serviceLive && onlineStore.activeProductIds.has(String(basketTarget.id)));
+  const lastCheck = storeOffers.reduce<string | undefined>(
+    (latest, offer) => (!latest || (offer.capturedAt && offer.capturedAt > latest) ? offer.capturedAt : latest),
+    product.capturedAt,
+  );
+  const imageSource = imageFailed ? undefined : resolveProductImage(basketTarget);
+  const historyPoints = [...(product.price_history || [])]
+    .filter(point => Number.isFinite(point.value) && point.value > 0 && point.date)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .filter((point, index, all) => index === 0 || point.date !== all[index - 1].date || point.value !== all[index - 1].value);
+  const winnerProducts = (() => {
+    if (!catalog || !storeOffers[0]) return [];
+    const winnerId = String(storeOffers[0].establishmentId);
+    const seen = new Set<string>([product.name.toLocaleLowerCase("pt-BR")]);
+    return catalog.products
+      .filter(item => String(item.establishmentId) === winnerId && String(item.id) !== String(product.id) && item.minPrice > 0)
+      .sort((a, b) => (b.capturedAt || "").localeCompare(a.capturedAt || "") || a.minPrice - b.minPrice)
+      .filter(item => { const key = item.name.toLocaleLowerCase("pt-BR"); if (seen.has(key)) return false; seen.add(key); return true; })
+      .slice(0, 8);
+  })();
+
+  const fichaFields: Array<{ icon: typeof Tag; label: string; value: string }> = [
+    { icon: Tag, label: "Marca", value: cleanValue(product.brand, "") },
+    { icon: Factory, label: "Fabricante", value: cleanValue(extra.manufacturer, "") },
+    { icon: Layers3, label: "Categoria", value: formatCategoryLabel(product.category) },
+    { icon: Package, label: "Embalagem", value: cleanValue(product.size, "") || cleanValue(product.unit, "") },
+    { icon: BadgeCheck, label: "Código de barras", value: cleanValue(extra.barcode || product.barcode, "") },
+    { icon: Store, label: "Lojas com preço", value: storeOffers.length ? String(storeOffers.length) : "" },
+    { icon: CalendarDays, label: "Última conferência", value: lastCheck ? formatDate(lastCheck) : "" },
+  ].filter(field => field.value);
 
   return (
     <div className="pdl-page">
@@ -304,12 +380,37 @@ export function ProductDetailLive2026() {
                 </Link>
               )}
 
+              <div className="pdl-calc" aria-label="Calculadora de economia">
+                <div className="pdl-qty" role="group" aria-label="Quantidade">
+                  <button type="button" onClick={() => setQuantity(q => Math.max(1, q - 1))} aria-label="Diminuir quantidade" disabled={quantity <= 1}><Minus aria-hidden="true" /></button>
+                  <output aria-live="polite">{quantity}</output>
+                  <button type="button" onClick={() => setQuantity(q => Math.min(99, q + 1))} aria-label="Aumentar quantidade"><Plus aria-hidden="true" /></button>
+                </div>
+                <div className="pdl-calc__total">
+                  <small>Total no menor preço</small>
+                  <strong>{brl.format(bestPrice * quantity)}</strong>
+                </div>
+                {saveVsMax > 0 ? (
+                  <p className="pdl-calc__save"><PiggyBank aria-hidden="true" />
+                    Economize <b>{brl.format(saveVsMax * quantity)}</b> vs. maior preço
+                    {saveVsAverage > 0.004 && <> · <b>{brl.format(saveVsAverage * quantity)}</b> vs. média</>}
+                  </p>
+                ) : (
+                  <p className="pdl-calc__save is-neutral"><BadgeCheck aria-hidden="true" />
+                    {single ? "Único preço publicado até agora" : "Mesmo preço em todas as lojas comparadas"}
+                  </p>
+                )}
+              </div>
+
               <div className="pdl-actions">
-                <button ref={primaryActionRef} type="button" className="pdl-actions__primary" onClick={() => void addToBasket(basketTarget)}>
-                  <ShoppingBasket aria-hidden="true" />{inBasket ? "Na sua lista, abrir cesta" : "Adicionar à lista"}
+                <button ref={primaryActionRef} type="button" className="pdl-actions__primary" onClick={() => void addToBasket(basketTarget, quantity)}>
+                  <ShoppingBasket aria-hidden="true" />{inBasket ? `Atualizar lista · ${quantity}×` : `Adicionar ${quantity}× à lista`}
                 </button>
                 <button type="button" className={favorite ? "is-active" : ""} onClick={() => void toggleFavorite(product.id)} aria-pressed={favorite}>
                   <Heart aria-hidden="true" fill={favorite ? "currentColor" : "none"} />{favorite ? "Salvo" : "Salvar"}
+                </button>
+                <button type="button" onClick={() => void shareProduct()}>
+                  <Share2 aria-hidden="true" />Compartilhar
                 </button>
                 <button type="button" className="pdl-actions__ghost" onClick={() => void loadCatalog(true)} disabled={syncing}>
                   <RefreshCw aria-hidden="true" />Atualizar preços
@@ -318,94 +419,209 @@ export function ProductDetailLive2026() {
             </div>
 
             <figure className="pdl-hero__visual">
-              <ProductThumb product={product} size="lg" eager />
+              {imageSource ? (
+                <button
+                  type="button"
+                  className="pdl-zoom"
+                  onClick={() => setZoomOpen(true)}
+                  onMouseMove={event => {
+                    const rect = event.currentTarget.getBoundingClientRect();
+                    setZoomOrigin(`${((event.clientX - rect.left) / rect.width) * 100}% ${((event.clientY - rect.top) / rect.height) * 100}%`);
+                  }}
+                  aria-label={`Ampliar imagem de ${product.name}`}
+                >
+                  <img src={imageSource} alt={product.name} loading="eager" decoding="async"
+                    style={{ transformOrigin: zoomOrigin }} onError={() => setImageFailed(true)} />
+                  <span className="pdl-zoom__hint"><ZoomIn aria-hidden="true" />Toque para ampliar</span>
+                </button>
+              ) : (
+                <div className="pdl-noimage">
+                  <CategoryPlaceholder category={product.category} name={product.name} />
+                  <p>Foto ainda não cadastrada para este item. Os preços ao lado já estão conferidos.</p>
+                </div>
+              )}
+              {saveVsMax > 0 && (
+                <span className="pdl-visual__badge"><PiggyBank aria-hidden="true" />Economize {brl.format(saveVsMax)}</span>
+              )}
+              {!single && <span className="pdl-visual__stores">{storeOffers.length} lojas comparadas</span>}
               <figcaption><ShieldCheck aria-hidden="true" />Imagem informativa, embalagem pode variar</figcaption>
             </figure>
           </div>
         </section>
 
         <section className="pdl-facts" aria-label="Resumo de preços">
-          <span><small>Menor preço</small><b>{brl.format(storeOffers[0]?.value ?? price)}</b></span>
-          <span><small>Preço médio</small><b>{brl.format(average)}</b></span>
-          <span><small>Maior preço</small><b>{brl.format(maxPrice)}</b></span>
-          <span><small>Última verificação</small><b>{formatDate(storeOffers.reduce<string | undefined>((max, o) => o.capturedAt && (!max || o.capturedAt > max) ? o.capturedAt : max, undefined) || displayed?.capturedAt || product.updated_at || product.capturedAt)}</b></span>
+          <span><small>{single ? "Preço publicado" : "Menor preço"}</small><b>{brl.format(bestPrice)}</b><em>{storeOffers[0]?.establishment || product.establishment}</em></span>
+          <span><small>Economia vs. maior</small><b className={saveVsMax > 0 ? "is-save" : ""}>{saveVsMax > 0 ? brl.format(saveVsMax) : "—"}</b><em>{saveVsMax > 0 ? `maior preço ${brl.format(maxPrice)}` : single ? "só uma loja por enquanto" : "preço igual nas lojas"}</em></span>
+          <span><small>Preço médio</small><b>{brl.format(average)}</b><em>{storeOffers.length} {storeOffers.length === 1 ? "loja comparada" : "lojas comparadas"}</em></span>
+          <span><small>Última conferência</small><b>{formatDate(lastCheck)}</b><em>confirme na loja antes de sair</em></span>
         </section>
 
         <div className="pdl-columns">
-          <section className="pdl-card pdl-compare" aria-labelledby="pdl-compare-title">
-            <header>
-              <div>
-                <small>COMPARAÇÃO EM TEMPO REAL</small>
-                <h2 id="pdl-compare-title">{single ? "Onde encontrar" : "Preço por estabelecimento"}</h2>
-              </div>
-              <Link to="/cidades"><MapPin aria-hidden="true" />Lojas por cidade</Link>
-            </header>
-            <ol className="pdl-compare__list">
-              {storeOffers.map((offer, index) => {
-                const active = String(displayed?.establishmentId) === String(offer.establishmentId);
-                return (
-                  <li key={`${offer.establishmentId}-${offer.productId}`} className={`${index === 0 ? "is-best" : ""}${active ? " is-active" : ""}`}>
-                    <Link to={`/produto/${offer.productSlug || offer.productId}?oferta=${encodeURIComponent(String(offer.establishmentId))}`} aria-current={active ? "true" : undefined}>
+          <div className="pdl-maincol">
+            <section className="pdl-card pdl-compare" aria-labelledby="pdl-compare-title">
+              <header>
+                <div>
+                  <small>COMPARAÇÃO DE PREÇOS</small>
+                  <h2 id="pdl-compare-title">{single ? "Onde encontrar" : "Preço por estabelecimento"}</h2>
+                </div>
+                <Link to="/cidades"><MapPin aria-hidden="true" />Lojas por cidade</Link>
+              </header>
+              <ol className="pdl-compare__list">
+                {storeOffers.map((offer, index) => {
+                  const active = String(displayed?.establishmentId) === String(offer.establishmentId);
+                  const diff = offer.value - bestPrice;
+                  const offerProduct = catalog?.products.find(item => String(item.id) === String(offer.productId));
+                  return (
+                    <li key={`${offer.establishmentId}-${offer.productId}`} className={`${index === 0 ? "is-best" : ""}${active ? " is-active" : ""}`}>
                       <span className="pdl-compare__rank">{index === 0 ? <BadgeCheck aria-hidden="true" /> : index + 1}</span>
                       <span className="pdl-compare__store">
                         <strong>{offer.establishment}</strong>
-                        <small>{offer.neighborhood || "Feijó"} · {offer.productBrand || "marca não informada"}</small>
-                      </span>
-                      <span className="pdl-compare__bar" aria-hidden="true">
-                        <i style={{ width: `${Math.max(10, (offer.value / (maxPrice || offer.value)) * 100)}%` }} />
+                        <small>{offer.neighborhood || "Feijó"}{offer.productBrand ? ` · ${offer.productBrand}` : ""} · conferido em {formatDate(offer.capturedAt)}</small>
+                        <span className="pdl-compare__bar" aria-hidden="true">
+                          <i style={{ width: `${Math.max(12, (offer.value / (maxPrice || offer.value)) * 100)}%` }} />
+                        </span>
                       </span>
                       <span className="pdl-compare__price">
                         <b>{brl.format(offer.value)}</b>
-                        <small>{formatDate(offer.capturedAt)}</small>
+                        <small className={diff > 0 ? "is-diff" : "is-best-price"}>
+                          {diff > 0 ? `+${brl.format(diff)} vs. menor` : single ? "preço publicado" : "menor preço"}
+                        </small>
                         <PriceStatus value={offer.value} previous={offer.previousPrice} />
                       </span>
-                      <ChevronRight aria-hidden="true" />
-                    </Link>
-                  </li>
-                );
-              })}
-              {!storeOffers.length && <li className="pdl-compare__empty">Nenhum preço publicado para este item ainda.</li>}
-            </ol>
-          </section>
-
-          <aside className="pdl-side">
-            <details className="pdl-card pdl-sheet" open>
-              <summary><span><Info aria-hidden="true" />Ficha do produto</span><ChevronRight aria-hidden="true" /></summary>
-              <dl>
-                <div><dt><Tag aria-hidden="true" />Marca</dt><dd>{cleanValue(product.brand)}</dd></div>
-                <div><dt><Factory aria-hidden="true" />Fabricante</dt><dd>{cleanValue(extra.manufacturer)}</dd></div>
-                <div><dt><Layers3 aria-hidden="true" />Categoria</dt><dd>{formatCategoryLabel(product.category)}</dd></div>
-                <div><dt><Package aria-hidden="true" />Embalagem</dt><dd>{cleanValue(product.size, "") || cleanValue(product.unit, "") || "Não informada"}</dd></div>
-                <div><dt><BadgeCheck aria-hidden="true" />Código de barras</dt><dd>{cleanValue(extra.barcode || product.barcode)}</dd></div>
-                <div><dt><CalendarDays aria-hidden="true" />Atualizado</dt><dd>{formatDate(product.updated_at || product.capturedAt)}</dd></div>
-              </dl>
-            </details>
-
-            <section className="pdl-card pdl-similar" aria-labelledby="pdl-similar-title">
-              <header><div><small>ALTERNATIVAS</small><h2 id="pdl-similar-title">Produtos similares</h2></div></header>
-              {similar.length ? (
-                <ul>
-                  {similar.map(item => (
-                    <li key={item.id}>
-                      <Link to={`/produto/${item.slug || item.id}`}>
-                        <ProductThumb product={item} size="sm" className="pdl-similar__thumb" />
-                        <span><strong>{item.name}</strong><small>{cleanValue(item.brand)} · {item.size || item.unit}</small></span>
-                        <b>{brl.format(item.minPrice)}</b>
-                      </Link>
+                      <span className="pdl-compare__actions">
+                        {!active && (
+                          <Link to={`/produto/${offer.productSlug || offer.productId}?oferta=${encodeURIComponent(String(offer.establishmentId))}`}>Ver oferta</Link>
+                        )}
+                        <Link to={`/estabelecimento/${offer.establishmentSlug || offer.establishmentId}`}>Ir à loja<ArrowUpRight aria-hidden="true" /></Link>
+                        {offerProduct && (
+                          <button type="button" onClick={() => void addToBasket(offerProduct)}>
+                            <ShoppingBasket aria-hidden="true" />Adicionar
+                          </button>
+                        )}
+                      </span>
                     </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="pdl-empty">Nenhum similar disponível nesta categoria.</p>
-              )}
+                  );
+                })}
+                {!storeOffers.length && <li className="pdl-compare__empty">Nenhum preço publicado para este item ainda. Volte em breve ou busque um similar abaixo.</li>}
+              </ol>
             </section>
 
-            <p className="pdl-note">
-              <ShieldCheck aria-hidden="true" />
-              Preços organizados pelo PreçoCerto a partir do banco de dados dos estabelecimentos. Confirme disponibilidade na loja.
-            </p>
+            <section className="pdl-card pdl-history" aria-labelledby="pdl-history-title">
+              <header>
+                <div><small>HISTÓRICO</small><h2 id="pdl-history-title"><History aria-hidden="true" /> Como o preço se moveu</h2></div>
+              </header>
+              {historyPoints.length >= 2 ? (
+                <>
+                  {(() => {
+                    const values = historyPoints.map(point => point.value);
+                    const min = Math.min(...values);
+                    const max = Math.max(...values);
+                    const range = max - min || 1;
+                    const coords = historyPoints.map((point, i) => ({
+                      x: historyPoints.length === 1 ? 50 : (i / (historyPoints.length - 1)) * 100,
+                      y: 88 - ((point.value - min) / range) * 68,
+                      ...point,
+                    }));
+                    return (
+                      <>
+                        <svg className="pdl-history__chart" viewBox="0 0 100 100" preserveAspectRatio="none" role="img"
+                          aria-label={`Preço entre ${brl.format(min)} e ${brl.format(max)} em ${historyPoints.length} registros`}>
+                          <polyline points={coords.map(c => `${c.x},${c.y}`).join(" ")} fill="none" strokeWidth="2.4" vectorEffect="non-scaling-stroke" />
+                          {coords.map(c => <circle key={`${c.date}-${c.value}`} cx={c.x} cy={c.y} r="2.2" vectorEffect="non-scaling-stroke" />)}
+                        </svg>
+                        <ul className="pdl-history__points">
+                          {historyPoints.slice(-5).map(point => (
+                            <li key={`${point.date}-${point.value}`}><span>{formatDate(point.date)}</span><b>{brl.format(point.value)}</b></li>
+                          ))}
+                        </ul>
+                      </>
+                    );
+                  })()}
+                </>
+              ) : (
+                <p className="pdl-history__honest">
+                  <Info aria-hidden="true" />
+                  {historyPoints.length === 1
+                    ? `Primeiro registro em ${formatDate(historyPoints[0].date)} a ${brl.format(historyPoints[0].value)}. Quando o preço mudar, a evolução aparece aqui.`
+                    : "Ainda sem registros anteriores para desenhar a evolução deste preço."}
+                </p>
+              )}
+            </section>
+          </div>
+
+          <aside className="pdl-side">
+            {fichaFields.length > 0 && (
+              <section className="pdl-card pdl-sheet" aria-labelledby="pdl-sheet-title">
+                <h2 id="pdl-sheet-title"><Info aria-hidden="true" />Ficha do produto</h2>
+                <dl>
+                  {fichaFields.map(field => (
+                    <div key={field.label}>
+                      <dt><field.icon aria-hidden="true" />{field.label}</dt>
+                      <dd>{field.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
+
+            <section className="pdl-card pdl-trust" aria-label="Como funciona">
+              <h2><ShieldCheck aria-hidden="true" />Preço conferido, sem surpresa</h2>
+              <ul>
+                <li><BadgeCheck aria-hidden="true" />Preços coletados nos estabelecimentos de Feijó e datados em cada oferta.</li>
+                <li><RefreshCw aria-hidden="true" />Use “Atualizar preços” para reler o banco agora{liveAt ? ` — última leitura às ${formatClock(liveAt)}` : ""}.</li>
+                <li><Store aria-hidden="true" />Disponibilidade e preço final são confirmados na loja.</li>
+              </ul>
+            </section>
           </aside>
         </div>
+
+        {(similar.length > 0 || categoryPicks.length > 0) && (
+          <section className="pdl-rail" aria-labelledby="pdl-similar-title">
+            <header>
+              <div>
+                <small>{similar.length ? "ALTERNATIVAS" : `MAIS DE ${formatCategoryLabel(product.category).toUpperCase()}`}</small>
+                <h2 id="pdl-similar-title"><Sparkles aria-hidden="true" />{similar.length ? "Produtos similares" : "Menores preços da categoria"}</h2>
+              </div>
+              <Link to={`/buscar?q=${encodeURIComponent(product.category)}`}>Ver categoria<ArrowRight aria-hidden="true" /></Link>
+            </header>
+            <ul className="pdl-rail__track">
+              {(similar.length ? similar : categoryPicks).map(item => (
+                <li key={item.id}>
+                  <Link to={`/produto/${item.slug || item.id}`} className="pdl-rail__card">
+                    <ProductThumb product={item} size="md" className="pdl-rail__thumb" />
+                    <span className="pdl-rail__name">{item.name}</span>
+                    <small>{cleanValue(item.brand, "")}{item.size || item.unit ? ` · ${item.size || item.unit}` : ""}</small>
+                    <span className="pdl-rail__price"><b>{brl.format(item.minPrice)}</b><em>{item.establishment}</em></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {winnerProducts.length > 0 && storeOffers[0] && (
+          <section className="pdl-rail" aria-labelledby="pdl-winner-title">
+            <header>
+              <div>
+                <small>APROVEITE A VIAGEM</small>
+                <h2 id="pdl-winner-title"><Store aria-hidden="true" />Outros produtos em {storeOffers[0].establishment}</h2>
+              </div>
+              <Link to={`/estabelecimento/${storeOffers[0].establishmentSlug || storeOffers[0].establishmentId}`}>Ver loja<ArrowRight aria-hidden="true" /></Link>
+            </header>
+            <ul className="pdl-rail__track">
+              {winnerProducts.map(item => (
+                <li key={item.id}>
+                  <Link to={`/produto/${item.slug || item.id}`} className="pdl-rail__card">
+                    <ProductThumb product={item} size="md" className="pdl-rail__thumb" />
+                    <span className="pdl-rail__name">{item.name}</span>
+                    <small>{cleanValue(item.brand, "")}{item.size || item.unit ? ` · ${item.size || item.unit}` : ""}</small>
+                    <span className="pdl-rail__price"><b>{brl.format(item.minPrice)}</b><em>conferido em {formatDate(item.capturedAt)}</em></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <nav className="pdl-back" aria-label="Voltar">
           <Link to="/"><ArrowLeft aria-hidden="true" />Voltar para a homepage</Link>
@@ -421,6 +637,18 @@ export function ProductDetailLive2026() {
           <ShoppingBasket aria-hidden="true" />{inBasket ? "Na lista" : "Adicionar"}
         </button>
       </div>
+      {zoomOpen && imageSource && (
+        <div className="pdl-lightbox" role="dialog" aria-modal="true" aria-label={`Imagem ampliada de ${product.name}`}
+          onClick={() => setZoomOpen(false)}>
+          <button type="button" className="pdl-lightbox__close" onClick={() => setZoomOpen(false)} aria-label="Fechar imagem ampliada" autoFocus>
+            <X aria-hidden="true" />
+          </button>
+          <figure onClick={event => event.stopPropagation()}>
+            <img src={imageSource} alt={product.name} />
+            <figcaption>{product.name} · {brl.format(bestPrice)} em {storeOffers[0]?.establishment || product.establishment}</figcaption>
+          </figure>
+        </div>
+      )}
       {message && <div className="pdl-toast" role="status" aria-live="polite">{message}</div>}
     </div>
   );
