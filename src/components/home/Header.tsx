@@ -146,6 +146,24 @@ export function Header({ products = [] }: { products?: Product[] }) {
               </Link>
             );
           })}
+          {/* Mobile: rádio, presença, favoritos e cesta saem do topo
+              (cabeçalho lotado cortava o botão de favoritos) e vivem aqui
+              dentro do menu, sempre inteiros e tocáveis. No desktop este
+              bloco fica oculto e os controles seguem na barra. */}
+          <div className="pcx-header__menu-extras">
+            <div className="pcx-header__menu-radio">
+              <HeaderRadioPlayer />
+              <OnlinePresence />
+            </div>
+            <Link to="/favoritos" onClick={() => setMenuOpen(false)}>
+              <Heart aria-hidden="true" />
+              <span>Meus favoritos</span>
+            </Link>
+            <Link to="/cesta-inteligente" onClick={() => setMenuOpen(false)}>
+              <ShoppingBasket aria-hidden="true" />
+              <span>Minha cesta</span>
+            </Link>
+          </div>
         </nav>
 
         {/* Fora de .pcx-header__tools de propósito: no mobile essa faixa vira

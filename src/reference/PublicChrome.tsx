@@ -321,6 +321,7 @@ export function PublicHeader({ current, backOnly = false, title }: { current?: P
       <Link to="/minha-lista" onClick={() => setMenu(false)}><ListChecks aria-hidden="true" /> Minha lista (comparar preços)</Link>
       <Link {...activeProps("profile")} to="/favoritos" onClick={() => setMenu(false)}><Heart aria-hidden="true" /> Meus favoritos</Link>
       <Link to="/lojista" onClick={() => setMenu(false)}><Building2 aria-hidden="true" /> Para negócios</Link>
+      <div className="ref-mobile-menu__radio"><HeaderRadioPlayer /></div>
       <div className="ref-mobile-menu__footer"><ThemeButton /><span>Alterar tema</span></div>
     </nav>}
   </header>;

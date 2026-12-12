@@ -366,3 +366,152 @@
   .ref-filter-row button { min-height: 44px; flex: none; white-space: nowrap; }
   .ref-store-row { min-height: 64px; }
 }
+
+/* ===== Rodada 2: cabeçalho limpo + homepage enxuta + cards novos =====
+   Print de Franc: topo lotado (logo, play, pílula wifi, arco cortado,
+   lua, menu). O arco era o botão de favoritos dentro de
+   .pcx-header__tools-scroll, faixa rolável espremida entre rádio,
+   presença, tema e menu — o que não cabia ficava cortado. */
+@media (max-width: 767px) {
+  /* --- Cabeçalho: marca + tema + menu. Nada mais no topo. --- */
+  html body .pcx-header__bar,
+  html body .ref-header__inner {
+    min-height: 54px !important; padding: 5px var(--mp-gutter) !important;
+    gap: 8px !important; flex-wrap: nowrap !important;
+  }
+  html body .pcx-header__brand,
+  html body .ref-header__app-brand { flex: 1 1 auto; min-width: 0; }
+  html body .pcx-header__brand strong,
+  html body .ref-header__app-brand strong { font-size: 1.06rem !important; letter-spacing: -.01em; }
+  /* Excedente sai do topo: rádio, presença online, favoritos, cesta,
+     entrar/criar conta — tudo acessível dentro do menu. */
+  html body .pcx-header__radio-slot,
+  html body .pcx-header__tools-scroll,
+  html body .pcx-header__login,
+  html body .pcx-header__signup,
+  html body .ref-header__actions .pc-radio,
+  html body .ref-header__utility,
+  html body .ref-favorites-link,
+  html body .ref-signin { display: none !important; }
+  html body .pcx-header__tools,
+  html body .ref-header__actions { margin-left: auto; gap: 8px !important; flex: none; }
+  html body :is(.pcx-header__theme, .pcx-header__menu, .ref-theme, .ref-menu) {
+    width: 44px !important; height: 44px !important; min-height: 44px !important;
+    border-radius: 13px !important; flex: none;
+  }
+  /* Busca compacta do cabeçalho ao rolar: linha própria sob a marca,
+     sem espremer os controles. */
+  html body .pcx-header__bar:has(.pcx-header__search) { flex-wrap: wrap !important; }
+  html body .pcx-header__search { order: 3; flex: 1 1 100%; min-width: 0; }
+
+  /* Menu mobile: extras inteiros e tocáveis */
+  .pcx-header__menu-extras { display: grid; gap: 4px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--ph-line, #e2dbec); }
+  .pcx-header__menu-radio { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 2px 4px 8px; }
+  .pcx-header__menu-radio .pc-radio__copy { display: block !important; }
+  .ref-mobile-menu__radio { padding: 10px 4px 2px; }
+  .ref-mobile-menu__radio .pc-radio__copy { display: block !important; }
+
+  /* --- Homepage enxuta: primeira tela de aplicativo --- */
+  .ph { --ph-gap: 20px; }
+  html body .ph .ph-hero {
+    padding: 16px 0 18px !important; min-height: 0 !important;
+  }
+  /* Foto do hero sai no mobile: ocupava a janela sem informar preço */
+  html body .ph .ph-hero__bg { display: none !important; }
+  .ph-hero__place { margin-bottom: 8px; padding: 4px 9px; font-size: 12px; }
+  html body .ph .ph-hero h1 { font-size: 1.6rem !important; line-height: 1.12 !important; }
+  html body .ph .ph-hero__lede {
+    margin: 7px 0 14px !important; font-size: .92rem !important; line-height: 1.4 !important;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .ph-hero__search :is(input) { min-height: 54px; border-radius: 16px; }
+  /* Termos rápidos e caixas de contadores: informação secundária fora */
+  .ph-hero__quick { display: none !important; }
+  .ph-hero__facts {
+    display: flex !important; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px !important;
+  }
+  .ph-hero__facts div {
+    display: inline-flex; align-items: baseline; gap: 6px;
+    padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+    background: transparent !important;
+  }
+  .ph-hero__facts dt { font-size: 12px !important; order: 2; }
+  .ph-hero__facts dd { font-size: .95rem !important; order: 1; font-weight: 800; }
+
+  /* Menor preço agora: 3 linhas, sem nota explicativa */
+  .ph-board-strip { margin-top: 14px !important; }
+  .ph-board { padding: 10px 12px 6px !important; }
+  .ph-board__list li:nth-child(n + 4) { display: none !important; }
+  .ph-board__note { display: none !important; }
+  html body .ph .ph-board-strip .ph-board__row { min-height: 54px; padding: 7px 2px; }
+
+  /* Fora do mobile: carrossel de destaques, banner de instalação,
+     banners em pares, QR, outros projetos e contato do desenvolvedor.
+     São blocos de divulgação ocupando janela; as funções seguem no
+     menu, no dock e nas páginas próprias. */
+  html body .ph .phc,
+  html body .ph .pia,
+  html body .ph .ph-duo,
+  html body .ph .pop,
+  html body .ph .ph-dev { display: none !important; }
+
+  /* Categorias: uma fileira rolável compacta */
+  .ph-section__head { margin-bottom: 10px !important; }
+  .ph-section__head h2 { font-size: 1.12rem !important; }
+  .ph-section__head p { display: none !important; }
+  .ph-cats a { min-height: 42px; padding-inline: 13px; font-size: .9rem; border-radius: 999px; }
+
+  /* --- Cards de oferta redesenhados: uniformes e compactos --- */
+  .ph-offers { gap: 10px !important; }
+  .ph-offer {
+    border-radius: 18px !important; border: 1px solid var(--ph-line, #e2dbec);
+    box-shadow: 0 1px 2px rgba(31, 20, 48, .05); overflow: hidden;
+  }
+  .ph-offer.ph-skeleton { min-height: 224px !important; }
+  .ph-offer__link { padding: 9px 11px 11px !important; gap: 3px !important; }
+  .ph-offer__media { margin-bottom: 6px !important; }
+  .ph-offer__media .ph-thumb { aspect-ratio: 1 / 1 !important; border-radius: 13px !important; }
+  .ph-offer__media .ph-thumb img { padding: 10px !important; object-fit: contain; }
+  .ph-offer__badge { font-size: 11px; padding: 3px 7px; border-radius: 999px; }
+  .ph-offer__store { font-size: 11px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ph-offer__name {
+    min-height: 2.45em !important; font-size: 13.5px !important; line-height: 1.22 !important;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .ph-offer__size { font-size: 11.5px !important; }
+  .ph-offer__price { padding-top: 5px !important; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .ph-offer__price small { display: none !important; }
+  .ph-offer__price strong { font-size: 1.22rem !important; letter-spacing: -.01em; }
+  .ph-offer__price del { font-size: 12px !important; }
+  .ph-offer__save { font-size: 11px !important; padding: 3px 8px !important; border-radius: 999px; }
+  .ph-offer__foot { min-height: 0 !important; margin-top: 7px !important; padding-top: 8px !important; font-size: 11.5px !important; }
+  .ph-offer__actions { top: 14px !important; right: 14px !important; }
+  html body .ph .ph-offer__actions :is(button, .pca-btn) {
+    width: 44px !important; height: 44px !important; min-height: 44px !important; border-radius: 999px;
+  }
+  .ph-lock { min-height: 0 !important; }
+  .ph-lock__card { padding: 16px 14px !important; border-radius: 16px !important; }
+
+  /* Últimas atualizações: só o essencial */
+  .ph-updates__note { display: none !important; }
+  html body .ph .ph-update { padding: 12px 12px 6px !important; }
+  .ph-update__items li { padding: 8px 0 !important; }
+
+  /* Cesta Inteligente: faixa curta, sem os 3 passos */
+  .ph-band { padding: 22px 0 !important; }
+  .ph-band h2 { font-size: 1.35rem !important; line-height: 1.18; }
+  .ph-band p { font-size: .93rem !important; margin-top: 8px !important; }
+  .ph-steps { display: none !important; }
+  .ph-band__actions { margin-top: 14px !important; }
+  .ph-band__actions .ph-btn { min-height: 50px !important; }
+
+  /* Lojas: linhas de 58px */
+  .ph-store { min-height: 58px !important; padding: 9px 11px !important; border-radius: 15px !important; }
+  .ph-store__mark { width: 40px !important; height: 40px !important; }
+}
+
+@media (max-width: 380px) {
+  html body .ph .ph-hero { padding-top: 14px !important; }
+  html body .ph .ph-hero h1 { font-size: 1.48rem !important; }
+  .ph-offer__price strong { font-size: 1.14rem !important; }
+}

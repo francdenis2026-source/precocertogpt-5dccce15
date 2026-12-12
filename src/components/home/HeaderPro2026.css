@@ -90,3 +90,9 @@
 @media (prefers-reduced-motion: reduce) {
   html .pcx-header * { transition: none !important; animation: none !important; }
 }
+
+/* Extras do menu (rádio/presença/favoritos/cesta) só existem no mobile;
+   no desktop esses controles já estão na barra do cabeçalho. */
+@media (min-width: 768px) {
+  .pcx-header__menu-extras { display: none !important; }
+}
