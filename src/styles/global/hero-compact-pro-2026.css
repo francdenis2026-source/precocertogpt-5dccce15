@@ -140,3 +140,35 @@ html:root body .store-pro-toolbar { margin-bottom: 12px !important; }
   html:root body .store-pro-summary { grid-template-columns: 1fr 1fr !important; }
   html:root body .store-pro-summary article:last-child { grid-column: 1 / -1; }
 }
+
+/* ── Enquadramento das imagens nos cards (2026-12-12, print Rexona) ────
+   Foto inteira contida na placa com respiro em todos os cards — home,
+   busca Grande/Menor/Lista, loja, setores, similares, outros produtos,
+   favoritos/lista. Nunca cortada nem estourando: contain forçado vence
+   qualquer cover/zoom antigo, sem scale no hover que recorte a embalagem.
+   Placa clara para foto com fundo branco; ações sem cobrir o produto. */
+html:root body :is(.ph-thumb, .pthumb, .search26-thumb, .store-pro-product-image,
+  .sector-product-card__media, .pdl-rail__thumb, .msearch26-thumb,
+  .pcx-product__image, .search26-featured-card .search26-thumb) {
+  background: #fbf9fc !important; overflow: hidden !important;
+}
+html:root body :is(.ph-thumb, .pthumb, .search26-thumb, .store-pro-product-image,
+  .sector-product-card__media, .pdl-rail__thumb, .msearch26-thumb,
+  .pcx-product__image) img {
+  box-sizing: border-box !important;
+  width: 100% !important; height: 100% !important;
+  max-width: 100% !important; max-height: 100% !important;
+  object-fit: contain !important; object-position: center !important;
+  padding: 14px !important; transform: none !important;
+}
+html:root body .ph-offer:hover .ph-thumb img,
+html:root body .pcx-product:hover .pcx-product__image img { transform: none !important; }
+/* Favoritar/cesta menores e no canto, com respiro extra no topo da placa */
+html:root body .ph-offer__media .ph-thumb img { padding: 20px 16px 14px !important; }
+html:root body .ph-offer__actions { top: 8px !important; right: 8px !important; }
+html:root body .ph-offer__actions .pca-btn { width: 34px !important; height: 34px !important; }
+@media (max-width: 767px) {
+  html:root body :is(.ph-thumb, .pthumb, .search26-thumb, .store-pro-product-image,
+    .sector-product-card__media, .pdl-rail__thumb) img { padding: 12px !important; }
+  html:root body .ph-offer__media .ph-thumb img { padding: 18px 14px 12px !important; }
+}
