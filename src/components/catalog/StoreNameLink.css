@@ -1,0 +1,23 @@
+/* Nome da loja clicável: sinal discreto, alvo tocável, sem poluir o card. */
+.pc-store-link {
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 4px;
+  /* Alvo tocável no mobile sem mudar o desenho: respiro vertical invisível
+     compensado por margem negativa, para não empurrar o layout do card. */
+  padding: 6px 2px;
+  margin: -6px -2px;
+  -webkit-tap-highlight-color: transparent;
+}
+.pc-store-link:hover {
+  text-decoration-style: solid;
+  text-decoration-color: currentColor;
+}
+.pc-store-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.pc-store-link:active { opacity: .75; }

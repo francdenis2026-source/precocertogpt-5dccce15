@@ -1,3 +1,4 @@
+import { StoreNameLink } from "../catalog/StoreNameLink";
 import { useMemo } from "react";
 import { ArrowRight, Clock, RefreshCw, ShoppingCart, Store } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -87,7 +88,7 @@ export function SmartBasketSpotlight({ products = [] }: { products?: Product[] }
                 <li key={product.id}>
                   <span className="pcx-spotlight__mock-name">{product.name}</span>
                   <span className="pcx-spotlight__mock-store">
-                    <Store aria-hidden="true" /> {product.establishment}
+                    <Store aria-hidden="true" /> <StoreNameLink name={product.establishment} slug={product.establishmentSlug} id={product.establishmentId} />
                   </span>
                   <b>{brl.format(product.minPrice)}</b>
                 </li>

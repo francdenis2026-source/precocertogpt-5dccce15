@@ -1,3 +1,4 @@
+import { StoreNameLink } from "../catalog/StoreNameLink";
 import { memo, useState } from "react";
 import { CategoryPlaceholder } from "../catalog/CategoryPlaceholder";
 import {
@@ -80,8 +81,9 @@ export const ProductCard = memo(function ProductCard({
         <div className="pcx-product__store">
           <Store aria-hidden="true" />
           <span>
-            {product.establishment ||
-              `${storeCount} ${storeCount === 1 ? "loja" : "lojas"} para comparar`}
+            {product.establishment
+              ? <StoreNameLink name={product.establishment} slug={product.establishmentSlug} id={product.establishmentId} />
+              : `${storeCount} ${storeCount === 1 ? "loja" : "lojas"} para comparar`}
           </span>
         </div>
 

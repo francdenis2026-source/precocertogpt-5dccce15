@@ -1,3 +1,4 @@
+import { StoreNameLink } from "../../components/catalog/StoreNameLink";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Heart, PackageSearch, Search, ShoppingBasket, Store, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -49,7 +50,7 @@ export function SavedFavoritesPage() {
       const image = resolveProductImage(product);
       return <article className="fav-card" key={String(product.id)}>
         <Link className="fav-card__media" to={`/produto/${product.slug || product.id}`}>{image ? <img src={image} alt={product.name}/> : <PackageSearch/>}</Link>
-        <div className="fav-card__body"><span>{[product.brand, product.size].filter(Boolean).join(" · ")}</span><Link to={`/produto/${product.slug || product.id}`}><h2>{product.name}</h2></Link><div className="fav-card__store"><Store/><span><strong>{product.establishment}</strong><small>{product.neighborhood || "Feijó, AC"}</small></span></div><div className="fav-card__price"><small>Menor preço encontrado</small><strong>{money(product.minPrice)}</strong></div><div className="fav-card__actions"><Link to={`/produto/${product.slug || product.id}`}>Comparar preços</Link><button type="button" onClick={() => void toggleFavorite(product.id, "/favoritos")}><Trash2/> Remover</button></div></div>
+        <div className="fav-card__body"><span>{[product.brand, product.size].filter(Boolean).join(" · ")}</span><Link to={`/produto/${product.slug || product.id}`}><h2>{product.name}</h2></Link><div className="fav-card__store"><Store/><span><strong><StoreNameLink name={product.establishment} slug={product.establishmentSlug} id={product.establishmentId} /></strong><small>{product.neighborhood || "Feijó, AC"}</small></span></div><div className="fav-card__price"><small>Menor preço encontrado</small><strong>{money(product.minPrice)}</strong></div><div className="fav-card__actions"><Link to={`/produto/${product.slug || product.id}`}>Comparar preços</Link><button type="button" onClick={() => void toggleFavorite(product.id, "/favoritos")}><Trash2/> Remover</button></div></div>
       </article>;
     })}</section> : <section className="fav-empty"><div><ShoppingBasket/></div><h2>{query ? "Nenhum favorito corresponde à busca" : "Sua lista de favoritos está vazia"}</h2><p>{query ? "Tente outro nome, marca ou estabelecimento." : "Use o coração nos produtos que deseja acompanhar. A cesta inteligente e o carrinho de compra continuam separados."}</p><Link to="/buscar">Explorar produtos</Link></section>}
   </main>;

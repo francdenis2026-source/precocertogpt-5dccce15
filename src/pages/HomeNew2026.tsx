@@ -1,3 +1,4 @@
+import { StoreNameLink } from "../components/catalog/StoreNameLink";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -132,7 +133,7 @@ function BestPriceBoard({ products, loading, guest }: { products: Product[]; loa
                 <ProductThumb product={product} size={48} />
                 <span className="ph-board__info">
                   <strong>{readableName(product.name)}</strong>
-                  <small><StoreIcon aria-hidden="true" /> {readableName(product.establishment) || `${product.storeCount} lojas`}</small>
+                  <small><StoreIcon aria-hidden="true" /> {product.establishment ? <StoreNameLink name={readableName(product.establishment)} slug={product.establishmentSlug} id={product.establishmentId} /> : `${product.storeCount} lojas`}</small>
                 </span>
                 {locked ? (
                   <span className="ph-board__price ph-board__price--locked">
@@ -176,7 +177,7 @@ function LockedOfferCard({ product }: { product: Product }) {
 }
 
 /** Linha da loja: logo pequeno + nome (ou ícone, nunca uma letra). */
-function StoreLine({ name }: { name: string }) {
+function StoreLine({ name, slug, id }: { name: string; slug?: string; id?: string | number }) {
   const logo = getStoreLogoUrl(name);
   const [failed, setFailed] = useState(false);
   return (
@@ -184,7 +185,7 @@ function StoreLine({ name }: { name: string }) {
       {logo && !failed
         ? <img src={logo} alt="" width="18" height="18" loading="lazy" decoding="async" onError={() => setFailed(true)} />
         : <StoreIcon aria-hidden="true" />}
-      <span>{name || "Vários estabelecimentos"}</span>
+      <span>{name ? <StoreNameLink name={name} slug={slug} id={id} /> : "Vários estabelecimentos"}</span>
     </span>
   );
 }
@@ -203,7 +204,7 @@ function OfferCard({ product }: { product: Product }) {
           <ProductThumb product={product} size={200} />
           {percent >= 5 && <span className="ph-offer__badge">-{percent}%</span>}
         </span>
-        <StoreLine name={readableName(product.establishment)} />
+        <StoreLine name={readableName(product.establishment)} slug={product.establishmentSlug} id={product.establishmentId} />
         <span className="ph-offer__name">{readableName(product.name)}</span>
         {product.size && product.size.trim() !== "-" && <span className="ph-offer__size">{product.size}</span>}
         <span className="ph-offer__price">

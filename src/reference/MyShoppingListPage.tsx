@@ -1,3 +1,4 @@
+import { StoreNameLink } from "../components/catalog/StoreNameLink";
 import { FormEvent, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { BadgePercent, ChevronDown, ListPlus, LoaderCircle, MapPinned, Minus, PackageSearch, Plus, Sparkles, Store, Trash2, TrendingDown, Trophy, X } from "lucide-react";
@@ -373,7 +374,7 @@ export function MyShoppingListPage() {
                 <small>{item.text}</small>
                 {pick ? <>
                   <Link to={`/produto/${pick.product.slug || pick.product.id}`}><strong>{pick.product.name}</strong></Link>
-                  <span className="msl-store">{pick.offer.establishment}{pick.offer.promo && <PromoBadge promo={pick.offer.promo} />}{!pick.offer.promo && pick.saving > 0 && <em className="msl-drop">baixou {brl.format(pick.saving)}</em>}</span>
+                  <span className="msl-store"><StoreNameLink name={pick.offer.establishment} slug={pick.offer.establishmentSlug} id={pick.offer.establishmentId} />{pick.offer.promo && <PromoBadge promo={pick.offer.promo} />}{!pick.offer.promo && pick.saving > 0 && <em className="msl-drop">baixou {brl.format(pick.saving)}</em>}</span>
                 </> : <>
                   <strong className="msl-none">{products === null ? "Procurando…" : store === "all" ? "Não encontrado no catálogo" : "Esta loja não tem esse produto"}</strong>
                   {products && store === "all" && (() => {

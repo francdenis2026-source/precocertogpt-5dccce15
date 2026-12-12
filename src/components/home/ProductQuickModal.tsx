@@ -1,3 +1,4 @@
+import { StoreNameLink } from "../catalog/StoreNameLink";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
@@ -89,7 +90,7 @@ export function ProductQuickModal({ product, onClose }: ProductQuickModalProps) 
           {offers.map(offer => (
             <li key={String(offer.establishmentId)}>
               <div className="pqm__store">
-                <strong>{readableName(offer.establishment)}</strong>
+                <strong><StoreNameLink name={readableName(offer.establishment)} slug={offer.establishmentSlug} id={offer.establishmentId} /></strong>
                 <small>{formatDate(offer.capturedAt)}</small>
               </div>
               <div className="pqm__price">

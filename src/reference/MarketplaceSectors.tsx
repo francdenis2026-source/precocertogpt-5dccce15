@@ -1,3 +1,4 @@
+import { StoreNameLink } from "../components/catalog/StoreNameLink";
 import { useEffect, useState, type CSSProperties } from "react";
 import { CatalogViewToggle, useCatalogView } from "../components/catalog/CatalogViewToggle";
 import { ArrowRight, BadgeCheck, BookOpen, BriefcaseBusiness, Croissant, Grid2X2, HeartPulse, LockKeyhole, MapPin, Pill, Plus, Sandwich, Scale, ShieldCheck, ShoppingBasket, Sparkles, Store, UserPlus, type LucideIcon } from "lucide-react";
@@ -212,7 +213,7 @@ function SectorProductList({ catalog, sector }: { catalog: CatalogPayload | null
           <span className="sector-product-card__media"><CatalogProductThumb product={product} size="md" /></span>
           <small>{[product.brand, product.size].filter(Boolean).join(" · ") || sector.shortLabel}</small>
           <strong>{product.name}</strong>
-          <span className="sector-product-card__store"><Store aria-hidden="true" /> {product.establishment}</span>
+          <span className="sector-product-card__store"><Store aria-hidden="true" /> <StoreNameLink name={product.establishment} slug={product.establishmentSlug} id={product.establishmentId} /></span>
           <span className="sector-product-card__price"><em>Menor preço</em><b>{money(product.minPrice)}</b><UpdatedTag iso={priceDateOf(product)} category={product.category} /></span>
         </Link>
       ))}
@@ -221,7 +222,7 @@ function SectorProductList({ catalog, sector }: { catalog: CatalogPayload | null
           <span className="sector-product-card__media"><CatalogProductThumb product={product} size="md" /></span>
           <small>{[product.brand, product.size].filter(Boolean).join(" · ") || sector.shortLabel}</small>
           <strong>{product.name}</strong>
-          <span className="sector-product-card__store"><Store aria-hidden="true" /> {product.establishment}</span>
+          <span className="sector-product-card__store"><Store aria-hidden="true" /> <StoreNameLink name={product.establishment} slug={product.establishmentSlug} id={product.establishmentId} /></span>
           <span className="sector-product-card__price sector-product-card__price--blurred"><em>Menor preço</em><b>{money(product.minPrice)}</b></span>
           <i className="sector-product-card__lock"><LockKeyhole aria-hidden="true" /></i>
         </Link>

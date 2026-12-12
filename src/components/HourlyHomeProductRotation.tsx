@@ -1,3 +1,4 @@
+import { StoreNameLink } from "./catalog/StoreNameLink";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, PackageSearch, Store } from "lucide-react";
@@ -172,7 +173,7 @@ export function HourlyHomeProductRotation() {
               <span className="pc-product-info"><small>{[product.brand, product.size].filter(Boolean).join(" · ")}</small><strong>{product.name}</strong></span>
             </a>
             <div className="pc-price-line"><span><small>Menor preço</small><strong>{money(product.minPrice)}</strong></span>{saving > 0 && <em>diferença de {money(saving)}</em>}</div>
-            <div className="pc-store-line"><Store aria-hidden="true" /><span><strong>{offer.establishment}</strong><small>{offer.neighborhood || "Feijó, AC"}</small></span></div>
+            <div className="pc-store-line"><Store aria-hidden="true" /><span><strong><StoreNameLink name={offer.establishment} slug={offer.establishmentSlug} id={offer.establishmentId} /></strong><small>{offer.neighborhood || "Feijó, AC"}</small></span></div>
             <a className="pc-compare-button" href={href}>Comparar <ArrowRight aria-hidden="true" /></a>
           </article>
         );

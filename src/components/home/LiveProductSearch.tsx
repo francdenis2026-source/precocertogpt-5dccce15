@@ -1,3 +1,4 @@
+import { StoreNameLink } from "../catalog/StoreNameLink";
 import {
   ArrowRight,
   LoaderCircle,
@@ -285,7 +286,7 @@ export function LiveProductSearch({
                         }
                       >
                         <i aria-hidden="true" />
-                        {product.establishment || "Comércio local"}
+                        {product.establishment ? <StoreNameLink name={product.establishment} slug={product.establishmentSlug} id={product.establishmentId} /> : "Comércio local"}
                       </em>
                     </span>
                     {locked ? (

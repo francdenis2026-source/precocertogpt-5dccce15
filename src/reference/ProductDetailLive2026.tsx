@@ -18,6 +18,7 @@ import { trackProductView } from "../lib/analytics";
 import { buildComparableOffers, findComparableProducts, type ComparableOffer } from "../lib/productSearch";
 import { ProductThumb } from "../components/catalog/ProductThumb";
 import { PriceChangeBadge } from "../components/catalog/PriceChangeBadge";
+import { StoreNameLink } from "../components/catalog/StoreNameLink";
 import { PriceStatus } from "../components/home/ProductQuickModal";
 import { PublicFooter, PublicHeader } from "./PublicChrome";
 import "./ProductDetailLive2026.css";
@@ -450,7 +451,7 @@ export function ProductDetailLive2026() {
         </section>
 
         <section className="pdl-facts" aria-label="Resumo de preços">
-          <span><small>{single ? "Preço publicado" : "Menor preço"}</small><b>{brl.format(bestPrice)}</b><em>{storeOffers[0]?.establishment || product.establishment}</em></span>
+          <span><small>{single ? "Preço publicado" : "Menor preço"}</small><b>{brl.format(bestPrice)}</b><em><StoreNameLink name={storeOffers[0]?.establishment || product.establishment} slug={storeOffers[0]?.establishmentSlug || product.establishmentSlug} id={storeOffers[0]?.establishmentId || product.establishmentId} /></em></span>
           <span><small>Economia vs. maior</small><b className={saveVsMax > 0 ? "is-save" : ""}>{saveVsMax > 0 ? brl.format(saveVsMax) : "—"}</b><em>{saveVsMax > 0 ? `maior preço ${brl.format(maxPrice)}` : single ? "só uma loja por enquanto" : "preço igual nas lojas"}</em></span>
           <span><small>Preço médio</small><b>{brl.format(average)}</b><em>{storeOffers.length} {storeOffers.length === 1 ? "loja comparada" : "lojas comparadas"}</em></span>
           <span><small>Última conferência</small><b>{formatDate(lastCheck)}</b><em>confirme na loja antes de sair</em></span>
@@ -475,7 +476,7 @@ export function ProductDetailLive2026() {
                     <li key={`${offer.establishmentId}-${offer.productId}`} className={`${index === 0 ? "is-best" : ""}${active ? " is-active" : ""}`}>
                       <span className="pdl-compare__rank">{index === 0 ? <BadgeCheck aria-hidden="true" /> : index + 1}</span>
                       <span className="pdl-compare__store">
-                        <strong>{offer.establishment}</strong>
+                        <strong><StoreNameLink name={offer.establishment} slug={offer.establishmentSlug} id={offer.establishmentId} /></strong>
                         <small>{offer.neighborhood || "Feijó"}{offer.productBrand ? ` · ${offer.productBrand}` : ""} · conferido em {formatDate(offer.capturedAt)}</small>
                         <span className="pdl-compare__bar" aria-hidden="true">
                           <i style={{ width: `${Math.max(12, (offer.value / (maxPrice || offer.value)) * 100)}%` }} />
@@ -591,7 +592,7 @@ export function ProductDetailLive2026() {
                     <ProductThumb product={item} size="md" className="pdl-rail__thumb" />
                     <span className="pdl-rail__name">{item.name}</span>
                     <small>{cleanValue(item.brand, "")}{item.size || item.unit ? ` · ${item.size || item.unit}` : ""}</small>
-                    <span className="pdl-rail__price"><b>{brl.format(item.minPrice)}</b><em>{item.establishment}</em></span>
+                    <span className="pdl-rail__price"><b>{brl.format(item.minPrice)}</b><em><StoreNameLink name={item.establishment} slug={item.establishmentSlug} id={item.establishmentId} /></em></span>
                   </Link>
                 </li>
               ))}
@@ -604,7 +605,7 @@ export function ProductDetailLive2026() {
             <header>
               <div>
                 <small>APROVEITE A VIAGEM</small>
-                <h2 id="pdl-winner-title"><Store aria-hidden="true" />Outros produtos em {storeOffers[0].establishment}</h2>
+                <h2 id="pdl-winner-title"><Store aria-hidden="true" />Outros produtos em <StoreNameLink name={storeOffers[0].establishment} slug={storeOffers[0].establishmentSlug} id={storeOffers[0].establishmentId} /></h2>
               </div>
               <Link to={`/estabelecimento/${storeOffers[0].establishmentSlug || storeOffers[0].establishmentId}`}>Ver loja<ArrowRight aria-hidden="true" /></Link>
             </header>

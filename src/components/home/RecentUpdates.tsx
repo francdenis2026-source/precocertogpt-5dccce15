@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Receipt, Store } from "lucide-react";
 import type { Product, StoreRow } from "../../data/catalog";
 import { readableName } from "../../lib/displayName";
+import { StoreNameLink } from "../catalog/StoreNameLink";
 
 const TIME_ZONE = "America/Rio_Branco";
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -13,6 +14,8 @@ type Change = { productId: string; name: string; value: number; previous?: numbe
 type UpdateGroup = {
   key: string;
   store: string;
+  storeId: string | number;
+  storeSlug?: string;
   day: string;
   capturedAt: string;
   total: number;
@@ -47,6 +50,8 @@ export function buildRecentUpdates(products: Product[], stores: StoreRow[], limi
         group = {
           key,
           store: offer.establishment,
+          storeId: offer.establishmentId,
+          storeSlug: (offer as { establishmentSlug?: string }).establishmentSlug,
           day,
           capturedAt: offer.capturedAt,
           total: totals.get(String(offer.establishmentId)) ?? 0,
@@ -125,7 +130,7 @@ export function RecentUpdates({ products, stores }: { products: Product[]; store
               <header className="ph-update__head">
                 <span className="ph-update__icon"><Store aria-hidden="true" /></span>
                 <div className="ph-update__who">
-                  <strong>{readableName(group.store)}</strong>
+                  <strong><StoreNameLink name={readableName(group.store)} slug={group.storeSlug} id={group.storeId} /></strong>
                   <small>
                     {plural(changed.length, "preço novo", "preços novos")}
                     {group.total ? ` de ${plural(group.total, "produto", "produtos")}` : ""}
