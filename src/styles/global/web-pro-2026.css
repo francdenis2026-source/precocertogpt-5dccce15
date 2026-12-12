@@ -79,57 +79,93 @@
   html body .ph main > .ph-band,
   html body .ph main > .ph-band + * { margin-top: 52px; }
 
-  /* Hero compacto: busca em destaque, foto como faixa lateral discreta */
-  html body .ph .ph-hero {
+  /* Hero compacto em cartão contido (correção a partir do print de Franc):
+     a rodada anterior trocou o fundo para escuro, mas HomePreco2026.css trava
+     a tinta do hero em cor escura com seletor MAIS específico
+     (html[data-theme="dark"] .ph .ph-hero h1) do que o desta camada
+     (html body .ph .ph-hero h1) — título/contadores ficaram ilegíveis e o
+     hero seguiu com ~500px e foto em metade da tela. Correção na fonte:
+     seletores com especificidade maior, altura fechada e foto em cartão. */
+  html:root body .ph .ph-hero {
+    --ph-hero-ink: var(--wp-ink);
+    --ph-hero-muted: var(--wp-muted);
+    width: min(1240px, calc(100% - 48px));
+    margin: 18px auto 0;
     min-height: 0 !important;
-    padding: 44px 0 72px !important;
-    background: linear-gradient(100deg, var(--wp-surface-2) 0%, var(--wp-canvas) 58%, var(--wp-accent-soft) 100%) !important;
+    max-height: 440px;
+    padding: 30px 40px 62px !important;
+    border: 1px solid var(--wp-line);
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(100deg, var(--wp-surface) 0%, var(--wp-surface-2) 62%, var(--wp-accent-soft) 100%) !important;
     color: var(--wp-ink) !important;
   }
-  html body .ph .ph-hero__bg {
-    width: min(46%, 720px) !important;
-    opacity: .9;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34%) !important;
-    mask-image: linear-gradient(90deg, transparent 0, #000 34%) !important;
+  html:root body .ph .ph-hero__inner { width: 100%; margin-inline: 0; }
+  html:root body .ph .ph-hero__bg {
+    top: 22px; right: 22px; bottom: auto;
+    width: 37% !important;
+    height: calc(100% - 86px);
+    border-radius: 18px;
+    object-fit: cover; object-position: 68% 50%;
+    opacity: 1;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
   }
-  html body .ph .ph-hero__copy { max-width: 620px; }
-  html body .ph .ph-hero h1 {
-    font-size: clamp(2.3rem, 3.6vw, 3.3rem) !important;
-    line-height: 1.04 !important;
+  html:root body .ph .ph-hero__copy { max-width: 57%; }
+  html:root body .ph .ph-hero h1,
+  html[data-theme="dark"]:root body .ph .ph-hero h1 {
+    font-size: clamp(2rem, 3vw, 2.6rem) !important;
+    line-height: 1.06 !important;
+    letter-spacing: -.03em;
     color: var(--wp-ink) !important;
     -webkit-text-fill-color: var(--wp-ink) !important;
   }
-  html body .ph .ph-hero h1 span { color: var(--wp-accent) !important; }
-  html body .ph .ph-hero__lede {
-    margin: 14px 0 20px !important;
-    font-size: 1.02rem !important; line-height: 1.5 !important;
-    color: var(--wp-muted) !important;
+  html:root body .ph .ph-hero h1 span,
+  html[data-theme="dark"]:root body .ph .ph-hero h1 span {
+    color: var(--wp-accent) !important;
+    -webkit-text-fill-color: var(--wp-accent) !important;
   }
-  html body .ph .ph-hero__place {
-    margin-bottom: 14px; padding: 5px 11px;
-    background: var(--wp-surface); color: var(--wp-save-ink);
+  html:root body .ph .ph-hero__lede,
+  html[data-theme="dark"]:root body .ph .ph-hero .ph-hero__lede {
+    max-width: 52ch;
+    margin: 12px 0 18px !important;
+    font-size: .98rem !important; line-height: 1.5 !important;
+    color: var(--wp-muted) !important;
+    -webkit-text-fill-color: var(--wp-muted) !important;
+  }
+  html:root body .ph .ph-hero__place,
+  html[data-theme="dark"]:root body .ph .ph-hero .ph-hero__place {
+    margin-bottom: 12px; padding: 4px 10px;
+    background: var(--wp-surface) !important; color: var(--wp-save-ink) !important;
     border: 1px solid var(--wp-line); box-shadow: none; font-size: 12.5px;
   }
-  html body .ph .ph-hero__search { max-width: 620px; filter: none; }
-  html body .ph .ph-hero__quick { margin-top: 12px; }
-  html body .ph .ph-hero__quick a {
-    min-height: 34px; padding: 0 13px;
-    border-color: var(--wp-line); background: var(--wp-surface);
-    color: var(--wp-ink); font-size: 13.5px;
+  html:root body .ph .ph-hero__search { max-width: 600px; filter: none; }
+  html:root body .ph .ph-hero__quick { margin-top: 10px; gap: 7px; }
+  html:root body .ph .ph-hero__quick a,
+  html[data-theme="dark"]:root body .ph .ph-hero .ph-hero__quick a {
+    min-height: 32px; padding: 0 12px;
+    border-color: var(--wp-line) !important; background: var(--wp-surface) !important;
+    color: var(--wp-ink) !important; font-size: 13px;
   }
-  /* Contadores discretos, numa linha só */
-  html body .ph .ph-hero__facts {
-    gap: 8px 36px; margin-top: 22px; padding-top: 16px;
-    border-top: 1px solid var(--wp-line); max-width: 620px;
+  /* Contadores legíveis, numa linha só, nos dois temas */
+  html:root body .ph .ph-hero__facts {
+    gap: 6px 34px; margin-top: 18px; padding-top: 14px;
+    border-top: 1px solid var(--wp-line); max-width: 600px;
   }
-  html body .ph .ph-hero__facts dt { color: var(--wp-muted) !important; font-size: 12px; }
-  html body .ph .ph-hero__facts dd {
-    color: var(--wp-ink) !important; -webkit-text-fill-color: var(--wp-ink) !important;
-    font-size: 1.15rem;
+  html:root body .ph .ph-hero__facts dt,
+  html[data-theme="dark"]:root body .ph .ph-hero .ph-hero__facts dt {
+    color: var(--wp-muted) !important;
+    -webkit-text-fill-color: var(--wp-muted) !important; font-size: 12px;
+  }
+  html:root body .ph .ph-hero__facts dd,
+  html[data-theme="dark"]:root body .ph .ph-hero .ph-hero__facts dd {
+    color: var(--wp-ink) !important;
+    -webkit-text-fill-color: var(--wp-ink) !important;
+    font-size: 1.12rem;
   }
 
   /* Faixa "Menor preço agora" */
-  html body .ph .ph-board-strip { margin-top: -44px; }
+  html:root body .ph .ph-board-strip { width: min(1240px, calc(100% - 48px)); margin: -40px auto 0; }
   html body .ph .ph-board { padding: 16px 18px; border-radius: var(--wp-radius); box-shadow: var(--wp-shadow); }
   html body .ph .ph-board__head { margin-bottom: 6px; }
   html body .ph .ph-board__head h2 { font-size: 1.02rem; }
@@ -278,6 +314,53 @@
   html body .pcx-footer__grid { gap: 32px; padding-bottom: 26px; }
   html body .ref-footer { padding-block: 32px 20px; }
 
+
+  /* ── Varredura de contraste/proporção (print de Franc, claro e escuro) ── */
+  html:root body { overflow-x: clip; }
+  html:root body .pcx-header__bar { min-height: 60px; padding-block: 6px; }
+  html:root body .ph { color: var(--wp-ink); }
+  html:root body .ph .ph-section__head h2,
+  html:root body .ph .ph-board__head h2,
+  html:root body .ph .ph-offer__name,
+  html:root body .ph .ph-board__info strong,
+  html:root body .ph .ph-store strong,
+  html:root body .ph .ph-update h3 { color: var(--wp-ink) !important; -webkit-text-fill-color: var(--wp-ink) !important; }
+  html:root body .ph .ph-section__head p,
+  html:root body .ph .ph-offer__meta,
+  html:root body .ph .ph-board__info small,
+  html:root body .ph .ph-store small,
+  html:root body .ph .ph-update p { color: var(--wp-muted) !important; -webkit-text-fill-color: var(--wp-muted) !important; }
+  html:root body .ph .ph-offer,
+  html:root body .ph .ph-board,
+  html:root body .ph .ph-update,
+  html:root body .ph .ph-store {
+    background: var(--wp-surface) !important;
+    border: 1px solid var(--wp-line);
+    color: var(--wp-ink);
+  }
+  html:root body .ph .ph-offer__price strong,
+  html:root body .ph .ph-board__price strong { color: var(--wp-ink) !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  html:root body .ph .ph-cats a {
+    background: var(--wp-surface) !important; border: 1px solid var(--wp-line);
+    color: var(--wp-ink) !important;
+  }
+  html:root body .ph .ph-cats a small { color: var(--wp-muted) !important; }
+  html:root body .ph main > * + *:not(.ph-board-strip) { margin-top: 38px; }
+  html:root body .ph .ph-band { margin-top: 44px; padding: 36px 0; }
+  /* Busca, loja e rodapé: tinta legível nos dois temas */
+  html:root body .search26-page,
+  html:root body .store-pro-page,
+  html:root body .ref-page { background: var(--wp-canvas); color: var(--wp-ink); }
+  html:root body :is(.search26-hero, .search26-card, .store-pro-hero, .ref-product-grid > a) {
+    background: var(--wp-surface) !important; border-color: var(--wp-line) !important; color: var(--wp-ink);
+  }
+  html:root body :is(.search26-page, .store-pro-page, .ref-page) :is(h1, h2, h3, strong) { color: var(--wp-ink) !important; }
+  html:root body :is(.search26-page, .store-pro-page, .ref-page) :is(p, small) { color: var(--wp-muted) !important; }
+  html:root body .pcx-footer,
+  html:root body .ref-footer { background: var(--wp-surface-2); color: var(--wp-muted); border-top: 1px solid var(--wp-line); }
+  html:root body :is(.pcx-footer, .ref-footer) :is(h2, h3, strong, a) { color: var(--wp-ink) !important; }
+  html:root body :is(.pcx-footer, .ref-footer) :is(p, small, span) { color: var(--wp-muted) !important; }
+
   /* Foco visível na identidade */
   html body :is(.ph, .search26-page, .store-pro-page) :focus-visible {
     outline: 3px solid var(--wp-accent); outline-offset: 2px;
@@ -289,7 +372,9 @@
   html body .ph .ph-offers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   html body .ph .ph-stores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html body .ph .ph-duo { grid-template-columns: 1fr; }
-  html body .ph .ph-hero__bg { width: 38% !important; opacity: .55; }
+  html:root body .ph .ph-hero__bg { width: 34% !important; opacity: 1; }
+  html:root body .ph .ph-hero__copy { max-width: 62%; }
+  html:root body .ph .ph-hero { padding: 26px 28px 58px !important; }
   html body .search26-grid { grid-template-columns: 1fr; }
 }
 
