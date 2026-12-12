@@ -1,7 +1,7 @@
 import { StoreNameLink } from "../components/catalog/StoreNameLink";
 import { useEffect, useState, type CSSProperties } from "react";
 import { CatalogViewToggle, useCatalogView } from "../components/catalog/CatalogViewToggle";
-import { ArrowRight, BadgeCheck, BookOpen, BriefcaseBusiness, Croissant, Grid2X2, HeartPulse, LockKeyhole, MapPin, Pill, Plus, Sandwich, Scale, ShieldCheck, ShoppingBasket, Sparkles, Store, UserPlus, type LucideIcon } from "lucide-react";
+import { ArrowRight, Search, X, BadgeCheck, BookOpen, BriefcaseBusiness, Croissant, Grid2X2, HeartPulse, LockKeyhole, MapPin, Pill, Plus, Sandwich, Scale, ShieldCheck, ShoppingBasket, Sparkles, Store, UserPlus, type LucideIcon } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import type { CatalogPayload } from "../data/catalog";
 import { businessGroups, type BusinessGroupId } from "../data/businessTaxonomy";
@@ -16,6 +16,7 @@ import { usePriceVisibility } from "../hooks/usePriceVisibility";
 import "./PharmacyDirectory.css";
 import "./CulturalProfiles.css";
 import { CatalogDateTag, priceDateOf } from "../components/catalog/UpdatedTag";
+import { searchProducts, suggestProducts } from "../lib/productSearch";
 
 const SECTOR_FREE_PREVIEW_LIMIT = 4;
 
@@ -188,14 +189,18 @@ function DirectoryFooter({ sector }: { sector: MarketplaceSector }) {
 
 function SectorProductList({ catalog, sector }: { catalog: CatalogPayload | null; sector: MarketplaceSector }) {
   const [catalogView, setCatalogView] = useCatalogView();
+  const [query, setQuery] = useState("");
   const location = useLocation();
   const { userId } = useFavorites();
   const { allPricesVisible } = usePriceVisibility();
   const isGuest = !userId && !allPricesVisible;
   if (!catalog) return null;
   const allProducts = sectorProducts(catalog, sector);
-  const products = allProducts.slice(0, 12);
-  if (!products.length) return null;
+  const term = query.trim();
+  const filtered = term.length >= 2 ? searchProducts(allProducts, term) : allProducts;
+  const products = filtered.slice(0, term.length >= 2 ? 24 : 12);
+  const suggestions = term.length >= 2 ? suggestProducts(allProducts, term, 6) : [];
+  if (!allProducts.length) return null;
   const money = (value: number) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const shownProducts = isGuest ? products.slice(0, SECTOR_FREE_PREVIEW_LIMIT) : products;
   const teaserProducts = isGuest ? products.slice(SECTOR_FREE_PREVIEW_LIMIT) : [];
@@ -207,6 +212,27 @@ function SectorProductList({ catalog, sector }: { catalog: CatalogPayload | null
       <div><span>PRODUTOS PUBLICADOS</span><h2>Itens com preço nesta categoria</h2></div>
       <div className="sector-product-list__tools"><CatalogViewToggle value={catalogView} onChange={setCatalogView} /><Link to="/buscar">Ver todos <ArrowRight aria-hidden="true" /></Link></div>
     </div>
+    <form className="sector-search" role="search" onSubmit={event => event.preventDefault()}>
+      <Search aria-hidden="true" />
+      <input type="search" value={query} onChange={event => setQuery(event.target.value)}
+        placeholder={`Buscar produto em ${sector.shortLabel.toLowerCase()}…`} aria-label={`Buscar produto em ${sector.shortLabel}`} />
+      {query && <button type="button" aria-label="Limpar busca" onClick={() => setQuery("")}><X aria-hidden="true" /></button>}
+    </form>
+    {term.length >= 2 && suggestions.length > 0 && (
+      <div className="sector-search__suggestions" aria-label="Sugestões">
+        {suggestions.map(product => (
+          <button key={product.id} type="button" onClick={() => setQuery(product.name)}>{product.name}</button>
+        ))}
+      </div>
+    )}
+    {term.length >= 2 && (
+      <p className="sector-search__count" role="status">
+        {filtered.length} {filtered.length === 1 ? "produto encontrado" : "produtos encontrados"} em {sector.shortLabel.toLowerCase()} para “{term}”
+      </p>
+    )}
+    {term.length >= 2 && !filtered.length && (
+      <p className="sector-search__empty">Nenhum produto de {sector.shortLabel.toLowerCase()} com esse nome. <Link to={`/buscar?q=${encodeURIComponent(term)}`}>Buscar em todas as categorias</Link></p>
+    )}
     <div className="sector-product-list__grid" data-view={catalogView}>
       {shownProducts.map(product => (
         <Link key={product.id} className="sector-product-card" to={`/produto/${product.slug || product.id}`}>

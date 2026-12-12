@@ -191,3 +191,26 @@ describe('Lógica de Filtro', () => {
     expect(filtered[0].name).toBe('Arroz Tio João');
   });
 });
+
+describe('Produtos de açougue na busca geral e da home', () => {
+  const base = {
+    slug: '', size: '1 kg', unit: 'kg', avgPrice: 30, maxPrice: 35, storeCount: 1,
+    establishmentId: 1, establishmentSlug: 'recanto', establishment: 'Recanto da Carne',
+    neighborhood: 'Centro', storeColor: '#000', capturedAt: new Date().toISOString(), brand: '',
+  };
+  const products = [
+    { ...base, id: 10, name: 'Coxão duro (kg)', category: 'acougue', minPrice: 32 },
+    { ...base, id: 11, name: 'Frango Sabbor (Kg)', category: 'acougue', minPrice: 13.75 },
+    { ...base, id: 12, name: 'Calabresa Defumada (kg)', category: 'acougue', minPrice: 24 },
+    { ...base, id: 13, name: 'Arroz Branco 1kg', category: 'mercearia', minPrice: 6 },
+  ];
+  it('termo do setor encontra os cortes mesmo sem a palavra no nome', () => {
+    expect(searchProducts(products, 'carne').map(p => p.id)).toEqual(expect.arrayContaining([10, 11, 12]));
+    expect(suggestProducts(products, 'açougue').map(p => p.id)).toEqual(expect.arrayContaining([10, 11, 12]));
+  });
+  it('frango e calabresa encontram o produto certo', () => {
+    expect(searchProducts(products, 'frango')[0].id).toBe(11);
+    expect(searchProducts(products, 'calabresa')[0].id).toBe(12);
+    expect(suggestProducts(products, 'frango').map(p => p.id)).toContain(11);
+  });
+});

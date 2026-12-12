@@ -193,3 +193,14 @@ html:root body .store-pro-hero--sector { background-position: center 42% !import
     background: linear-gradient(100deg, rgb(30 16 46 / 90%) 0%, rgb(30 16 46 / 72%) 55%, rgb(30 16 46 / 28%) 100%) !important;
   }
 }
+
+/* Busca própria da página de setor (açougues, farmácias, padarias…):
+   barra limpa acima dos produtos, sugestões tocáveis, contagem honesta. */
+html:root body .sector-search{display:flex;align-items:center;gap:.55rem;margin:.7rem 0 .4rem;padding:.35rem .5rem .35rem .9rem;border:1px solid var(--border,#e5e0f0);border-radius:999px;background:var(--surface,#fff);color:var(--muted,#6b6480)}
+html:root body .sector-search svg{width:19px;height:19px;flex:none}
+html:root body .sector-search input{flex:1;min-width:0;min-height:42px;border:0;outline:0;background:transparent;color:inherit;font-size:1rem}
+html:root body .sector-search>button{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:rgba(124,58,237,.1);color:inherit;cursor:pointer}
+html:root body .sector-search__suggestions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.35rem 0}
+html:root body .sector-search__suggestions button{min-height:36px;padding:0 .75rem;border-radius:999px;border:1px solid rgba(124,58,237,.28);background:rgba(124,58,237,.07);color:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+html:root body .sector-search__count{margin:.3rem 0 .6rem;font-size:.85rem;font-weight:600;opacity:.75}
+html:root body .sector-search__empty{margin:.6rem 0;padding:1rem;border-radius:14px;background:rgba(124,58,237,.06);font-size:.92rem}

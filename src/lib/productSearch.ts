@@ -26,7 +26,7 @@ const MEAT_TERMS = new Set([
   "picanha", "alcatra", "maminha", "fraldinha", "contrafile", "costela", "patinho", "coxao",
   "acem", "lombo", "bisteca", "file", "cupim", "musculo", "paleta", "pernil", "linguica",
   "coxa", "sobrecoxa", "asa", "peito", "bife", "hamburguer", "moida", "moido", "suina", "bovino",
-  "salsicha", "bacon", "costelinha", "toucinho",
+  "salsicha", "bacon", "costelinha", "toucinho", "calabresa", "peixe", "peixaria", "camarao", "charque", "mocoto", "dobradinha", "figado", "bucho", "rabada",
 ]);
 
 const isMeatCategory = (product: Product) => /acougue|carne|aves/.test(normalizeSearchText(product.category || ""));
