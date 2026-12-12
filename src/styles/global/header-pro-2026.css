@@ -1,0 +1,247 @@
+/* ── Cabeçalho web refeito (2026-12-12) ────────────────────────────────
+   Print de Franc: marca empilhada Preço/Certo/FEIJÓ,ACRE em 4 linhas
+   esticando a altura, navegação apagada com Buscar em pílula diferente,
+   localização gritando em caixa alta e tema/favoritos/Entrar sem conjunto.
+   Só web (≥900px); o cabeçalho mobile limpo aprovado não muda.
+   Altura contida de 64px, marca numa linha, nav uniforme com ativo claro,
+   localização discreta, ações na mesma altura, açaí só no Entrar/ativo. */
+
+@media (min-width: 900px) {
+  html:root body .ref-header {
+    --hd-canvas: #ffffff;
+    --hd-ink: #261c30;
+    --hd-muted: #6d6379;
+    --hd-line: #e4dde8;
+    --hd-soft: #f3eef7;
+    --hd-accent: #6d2f96;
+    --hd-accent-ink: #57247c;
+    --hd-on-accent: #ffffff;
+    background: var(--hd-canvas) !important;
+    border-bottom: 1px solid var(--hd-line) !important;
+    box-shadow: 0 1px 0 rgb(38 28 48 / 3%) !important;
+    backdrop-filter: none !important;
+  }
+  html[data-theme="dark"] body .ref-header {
+    --hd-canvas: #1c1626;
+    --hd-ink: #f4f0f7;
+    --hd-muted: #b3a9bf;
+    --hd-line: #362d42;
+    --hd-soft: #2a2138;
+    --hd-accent: #8a4bb8;
+    --hd-accent-ink: #d9bcf5;
+    --hd-on-accent: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) body .ref-header {
+      --hd-canvas: #1c1626;
+      --hd-ink: #f4f0f7;
+      --hd-muted: #b3a9bf;
+      --hd-line: #362d42;
+      --hd-soft: #2a2138;
+      --hd-accent: #8a4bb8;
+      --hd-accent-ink: #d9bcf5;
+      --hd-on-accent: #ffffff;
+    }
+  }
+  html:root body .ref-header .ref-header__inner {
+    display: flex !important;
+    align-items: center !important;
+    gap: 22px !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  /* Marca numa linha: ícone + Preço Certo, cidade discreta ao lado */
+  html:root body .ref-header .ref-header__app-brand {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex: none;
+    width: auto !important;
+    color: var(--hd-ink) !important;
+    text-decoration: none !important;
+  }
+  html:root body .ref-header .ref-header__app-brand img {
+    width: 38px !important; height: 38px !important; flex: none;
+  }
+  html:root body .ref-header .ref-header__app-brand > span {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: baseline !important;
+    gap: 8px !important;
+    width: auto !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+  html:root body .ref-header .ref-header__app-brand strong {
+    font-size: 19px !important;
+    font-weight: 850 !important;
+    letter-spacing: -.02em;
+    color: var(--hd-ink) !important;
+    white-space: nowrap !important;
+  }
+  html:root body .ref-header .ref-header__app-brand small {
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--hd-muted) !important;
+    white-space: nowrap !important;
+  }
+  /* Navegação uniforme: mesmo desenho para todos, ativo claro sem pílula */
+  html:root body .ref-header .ref-nav {
+    display: flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+    margin-inline: auto !important;
+    flex-wrap: nowrap !important;
+  }
+  html:root body .ref-header .ref-nav a {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px;
+    height: 40px !important;
+    padding: 0 13px !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    color: var(--hd-muted) !important;
+    font-size: 15px !important;
+    font-weight: 650 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+  }
+  html:root body .ref-header .ref-nav a:hover {
+    background: var(--hd-soft) !important;
+    color: var(--hd-ink) !important;
+  }
+  html:root body .ref-header .ref-nav a.is-active {
+    background: transparent !important;
+    color: var(--hd-accent-ink) !important;
+    font-weight: 800 !important;
+  }
+  html:root body .ref-header .ref-nav a.is-active::after {
+    content: "";
+    position: absolute;
+    left: 13px; right: 13px; bottom: 3px;
+    height: 3px; border-radius: 999px;
+    background: var(--hd-accent);
+  }
+  html:root body .ref-header .ref-nav a b {
+    min-width: 19px; height: 19px; padding: 0 5px;
+    display: inline-grid; place-items: center;
+    border-radius: 999px;
+    background: var(--hd-accent) !important;
+    color: var(--hd-on-accent) !important;
+    font-size: 11.5px; font-weight: 800;
+  }
+  /* Localização discreta, sem caixa alta gritando */
+  html:root body .ref-header .ref-header__utility {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px;
+    flex: none;
+  }
+  html:root body .ref-header .ref-location {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    height: 40px;
+    padding: 0 12px !important;
+    border: 1px solid var(--hd-line) !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    color: var(--hd-muted) !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+  }
+  html:root body .ref-header .ref-location svg {
+    width: 15px !important; height: 15px !important;
+    color: var(--hd-accent-ink) !important;
+    flex: none;
+  }
+  html:root body .ref-header .ref-location > span {
+    display: inline-flex !important;
+    align-items: baseline !important;
+    gap: 5px !important;
+    line-height: 1 !important;
+  }
+  html:root body .ref-header .ref-location small {
+    display: inline !important;
+    font-size: 13px !important;
+    font-weight: 550 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--hd-muted) !important;
+  }
+  html:root body .ref-header .ref-location strong {
+    display: inline !important;
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    color: var(--hd-ink) !important;
+  }
+  /* Ações alinhadas na mesma altura: tema, favoritos e Entrar em conjunto */
+  html:root body .ref-header .ref-header__actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex: none;
+  }
+  html:root body .ref-header :is(.ref-theme, .ref-favorites-link) {
+    display: inline-grid !important;
+    place-items: center !important;
+    width: 40px !important; height: 40px !important;
+    min-width: 40px !important; min-height: 40px !important;
+    padding: 0 !important;
+    border: 1px solid var(--hd-line) !important;
+    border-radius: 12px !important;
+    background: transparent !important;
+    color: var(--hd-ink) !important;
+    box-shadow: none !important;
+  }
+  html:root body .ref-header :is(.ref-theme, .ref-favorites-link):hover {
+    background: var(--hd-soft) !important;
+  }
+  html:root body .ref-header :is(.ref-theme, .ref-favorites-link) svg {
+    width: 19px !important; height: 19px !important;
+  }
+  html:root body .ref-header .ref-favorites-link.is-active {
+    color: var(--hd-accent-ink) !important;
+    border-color: var(--hd-accent) !important;
+  }
+  html:root body .ref-header .ref-signin {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 20px !important;
+    border: 1px solid var(--hd-accent) !important;
+    border-radius: 12px !important;
+    background: var(--hd-accent) !important;
+    color: var(--hd-on-accent) !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+  }
+  html:root body .ref-header .ref-signin:hover {
+    background: var(--hd-accent-ink) !important;
+    border-color: var(--hd-accent-ink) !important;
+    color: var(--hd-on-accent) !important;
+  }
+  html:root body .ref-header .ref-menu { display: none !important; }
+  /* Janela média: cidade sai antes de espremer a navegação */
+  @media (max-width: 1180px) {
+    html:root body .ref-header .ref-location { display: none !important; }
+    html:root body .ref-header .ref-header__app-brand small { display: none !important; }
+    html:root body .ref-header .ref-nav a { padding: 0 10px !important; font-size: 14.5px !important; }
+  }
+}

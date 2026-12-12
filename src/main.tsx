@@ -46,6 +46,22 @@ import "./styles/global/network-status-2026.css";
 import "./styles/global/responsive-review-2026.css";
 import "./styles/global/home-refinement-2026.css";
 import "./styles/global/site-wide-design-system-2026.css";
+import "./styles/global/public-palette-search-2026.css";
+import "./styles/global/wide-screen-2026.css";
+import "./styles/global/mobile-scale-2026.css";
+import "./styles/global/hero-cleanup-2026.css";
+import "./styles/global/catalog-polish-2026.css";
+import "./styles/global/public-pages-layout-2026.css";
+import "./styles/global/campaign-heroes-2026.css";
+import "./styles/global/native-select-contrast-2026.css";
+import "./styles/global/catalog-view-modes-2026.css";
+// Camada mobile profissional: só até 767px.
+import "./styles/global/mobile-pro-2026.css";
+import "./styles/global/web-pro-2026.css";
+// Resultados de busca: card vertical, última da cascata, web e mobile.
+import "./styles/global/search-results-pro-2026.css";
+// Cabeçalho web refeito: última da cascata, só ≥900px.
+import "./styles/global/header-pro-2026.css";
 
 initializeSiteTheme();
 initializeImageLoadFade();
@@ -106,20 +122,4 @@ initializePwaRuntime();
   window.setTimeout(() => window.sessionStorage.removeItem(RELOAD_GUARD_KEY), 10_000);
 })();
 
-import "./styles/global/public-palette-search-2026.css";
-import "./styles/global/wide-screen-2026.css";
-import "./styles/global/mobile-scale-2026.css";
-import "./styles/global/hero-cleanup-2026.css";
-import "./styles/global/catalog-polish-2026.css";
-
-import "./styles/global/public-pages-layout-2026.css";
-
-import "./styles/global/campaign-heroes-2026.css";
-import "./styles/global/native-select-contrast-2026.css";
-import "./styles/global/catalog-view-modes-2026.css";
-// Camada mobile profissional: última da cascata, só até 767px.
-import "./styles/global/mobile-pro-2026.css";
-import "./styles/global/web-pro-2026.css";
-// Resultados de busca refeitos: última da cascata, web e mobile.
-import "./styles/global/search-results-pro-2026.css";
 

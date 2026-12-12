@@ -242,7 +242,7 @@
 .pdl-page{--pdl-green:#12805c;--pdl-green-soft:color-mix(in srgb,#12805c 12%,var(--pdl-surface))}
 .pdl-page .pdl-main{max-width:1240px}
 .pdl-page .pdl-hero{background:var(--pdl-surface)!important;border:1px solid var(--pdl-border);box-shadow:0 10px 30px rgba(30,10,50,.07)}
-.pdl-page .pdl-hero__grid{grid-template-columns:minmax(0,1fr) minmax(300px,400px);align-items:stretch}
+.pdl-page .pdl-hero__grid{grid-template-columns:minmax(0,1fr) clamp(280px,30vw,360px);align-items:center}
 .pdl-page .pdl-hero__copy{gap:.7rem;justify-content:center}
 .pdl-page .pdl-hero__copy h1{font-size:clamp(1.55rem,3vw,2.25rem)}
 .pdl-page .pdl-hero__copy>p{font-size:.95rem}
@@ -251,9 +251,9 @@
 .pdl-page .pdl-price__save{background:var(--pdl-green-soft);color:var(--pdl-green)}
 
 /* Vitrine interativa */
-.pdl-page .pdl-hero__visual{position:relative;justify-content:center;background:linear-gradient(160deg,var(--pdl-surface-2),var(--pdl-surface))!important;min-height:340px;padding:1rem}
-.pdl-zoom{position:relative;display:grid;place-items:center;width:100%;flex:1;min-height:280px;padding:0;border:0;background:transparent;cursor:zoom-in;overflow:hidden;border-radius:14px}
-.pdl-zoom img{max-width:100%;max-height:360px;object-fit:contain;transition:transform .35s ease;filter:drop-shadow(0 14px 22px rgba(30,10,50,.18))}
+.pdl-page .pdl-hero__visual{position:relative;justify-content:center;background:linear-gradient(160deg,var(--pdl-surface-2),var(--pdl-surface))!important;min-height:0;max-height:340px;padding:.85rem}
+.pdl-zoom{position:relative;display:grid;place-items:center;width:100%;flex:1;min-height:210px;max-height:270px;padding:0;border:0;background:transparent;cursor:zoom-in;overflow:hidden;border-radius:14px}
+.pdl-zoom img{max-width:min(100%,300px);max-height:250px;width:auto;height:auto;object-fit:contain;transition:transform .35s ease;filter:drop-shadow(0 14px 22px rgba(30,10,50,.18))}
 .pdl-zoom:hover img,.pdl-zoom:focus-visible img{transform:scale(1.45)}
 .pdl-zoom:focus-visible{outline:2px solid var(--pdl-accent);outline-offset:2px}
 .pdl-zoom__hint{position:absolute;right:.55rem;bottom:.55rem;display:inline-flex;align-items:center;gap:.3rem;padding:.32rem .6rem;border-radius:999px;background:rgba(20,10,35,.72);color:#fff;font-size:.72rem;font-weight:650;opacity:0;transition:opacity .2s ease}
@@ -350,11 +350,11 @@
 .pdl-rail>header a{display:inline-flex;align-items:center;gap:.3rem;font-size:.83rem;font-weight:650;color:var(--pdl-accent);text-decoration:none;flex:none}
 .pdl-rail>header a svg{width:15px;height:15px}
 .pdl-rail__track{list-style:none;margin:0;padding:.15rem .1rem .6rem;display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
-.pdl-rail__track>li{flex:0 0 196px;scroll-snap-align:start}
+.pdl-rail__track>li{flex:0 0 184px;scroll-snap-align:start}
 .pdl-rail__card{display:flex;flex-direction:column;gap:.3rem;height:100%;padding:.8rem;border-radius:16px;border:1px solid var(--pdl-border);background:var(--pdl-surface)!important;color:inherit;text-decoration:none;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .pdl-rail__card:hover{transform:translateY(-3px);border-color:var(--pdl-accent);box-shadow:0 12px 26px rgba(30,10,50,.12)}
 .pdl-rail__card:focus-visible{outline:2px solid var(--pdl-accent);outline-offset:2px}
-.pdl-rail__thumb{height:128px!important;border-radius:12px}
+.pdl-rail__thumb{height:112px!important;border-radius:12px}
 .pdl-rail__name{font-size:.92rem;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
 .pdl-rail__card small{font-size:.76rem;color:var(--pdl-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pdl-rail__price{display:flex;flex-direction:column;margin-top:auto}
@@ -372,8 +372,8 @@
 @media (max-width:767px){
   .pdl-page .pdl-hero__grid{grid-template-columns:1fr}
   .pdl-page .pdl-hero__visual{order:-1;min-height:0;max-width:none;width:100%}
-  .pdl-zoom{min-height:230px}
-  .pdl-zoom img{max-height:270px}
+  .pdl-zoom{min-height:180px;max-height:230px}
+  .pdl-zoom img{max-height:210px;max-width:min(100%,260px)}
   .pdl-page .pdl-hero__copy h1{font-size:1.5rem}
   .pdl-page .pdl-actions button{flex:1 1 auto}
   .pdl-page .pdl-compare__list>li{grid-template-columns:32px minmax(0,1fr) auto;padding:.75rem}
@@ -387,3 +387,6 @@
   .pdl-zoom img,.pdl-rail__card{transition:none}
   .pdl-zoom:hover img{transform:none}
 }
+
+/* Vitrine contida (2026-12-12): imagem em destaque sem ocupar metade da janela; zoom/ampliar mantidos. */
+@media (max-width:767px){.pdl-page .pdl-hero__visual{max-height:290px}}
