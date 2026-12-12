@@ -62,6 +62,8 @@ import "./styles/global/web-pro-2026.css";
 import "./styles/global/search-results-pro-2026.css";
 // Cabeçalho web refeito: última da cascata, só ≥900px.
 import "./styles/global/header-pro-2026.css";
+// Barra inferior mobile refeita: última da cascata, só até 767px.
+import "./styles/global/dock-pro-2026.css";
 
 initializeSiteTheme();
 initializeImageLoadFade();
