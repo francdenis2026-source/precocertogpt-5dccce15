@@ -1,0 +1,75 @@
+/* ── Faixa hero compacta em todo o site (2026-12-12) ──────────────────
+   Franc: a faixa superior estava grande e enorme em todo o site (print da
+   busca: hero com foto ocupando a janela e resultados só na dobra).
+   Camada final: hero vira faixa profissional contida, título proporcional,
+   foto contida, conteúdo sobe para a primeira tela. Vale busca, home,
+   estabelecimentos, loja, setores/categorias, cidades e páginas internas
+   com hero; claro/escuro e mobile. Não mexe em cards nem navegação. */
+
+/* Busca: hero contido, busca/filtros/resultados limpos e próximos */
+html:root body .search26-page .search26-main { padding-top: 16px !important; }
+html:root body .search26-page .search26-hero {
+  height: auto !important; min-height: 0 !important; max-height: 168px;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px) !important;
+  gap: 20px !important; padding: 20px 24px !important; align-items: center !important;
+}
+html:root body .search26-page .search26-hero h1 { font-size: clamp(1.55rem, 2.4vw, 2rem) !important; line-height: 1.12 !important; }
+html:root body .search26-page .search26-hero__copy { gap: 6px !important; }
+html:root body .search26-page .search26-hero__copy > p { font-size: 14px !important; }
+html:root body .search26-page .search26-hero__visual { height: 128px !important; max-height: 128px; }
+html:root body .search26-page .search26-hero__visual figcaption { padding: 8px 10px !important; }
+html:root body .search26-page .search26-search { margin-top: 14px !important; min-height: 56px; }
+html:root body .search26-page .search26-filterbar { margin-top: 10px !important; }
+html:root body .search26-page .search26-results { margin-top: 16px !important; }
+html:root body .search26-page .search26-results > header h2 { font-size: clamp(1.45rem, 2.2vw, 1.8rem) !important; }
+
+/* Home: hero contido (era cartão de até 440px) */
+html:root body .ph .ph-hero { max-height: 348px !important; padding: 24px 34px 44px !important; }
+html:root body .ph .ph-hero h1 { font-size: clamp(1.9rem, 3vw, 2.5rem) !important; }
+html:root body .ph .ph-hero__bg { max-height: 300px !important; }
+
+/* Estabelecimentos, setores/categorias, cidades, loja e vitrines */
+html:root body :is(.ref-stores-hero, .pc26-sector-hero, .pharmacy-directory__hero,
+  .city-hero, .storefront-pro__hero, .sector-hub__hero, .pc-campaign) {
+  min-height: 0 !important; max-height: 230px;
+}
+html:root body .pc-campaign--guide .sector-hub__hero-grid {
+  min-height: 0 !important; max-height: 230px; padding: 26px 32px !important;
+}
+html:root body :is(.ref-stores-hero, .pc26-sector-hero, .pharmacy-directory__hero,
+  .city-hero, .storefront-pro__hero, .sector-hub__hero) h1 {
+  font-size: clamp(1.6rem, 2.8vw, 2.3rem) !important; line-height: 1.12 !important;
+}
+html:root body .store-pro-hero { min-height: 0 !important; max-height: 208px; }
+html:root body .store-pro-hero__content { padding: 18px 22px !important; }
+html:root body .store-pro-copy h1 { font-size: clamp(1.5rem, 2.6vw, 2.1rem) !important; }
+
+/* Páginas internas com hero (conta, listas, serviços, sobre etc.) */
+html:root body :is(.pc-account-hero, .pc-lists-hero, .pc-service-hero, .pc-collab__hero,
+  .pc-about__hero, .msl-hero, .pro-basket-hero, .smart-basket-hero, .my-lic-hero) {
+  min-height: 0 !important; max-height: 220px; padding: 22px 26px !important;
+}
+html:root body :is(.pc-account-hero, .pc-lists-hero, .pc-service-hero, .pc-collab__hero,
+  .pc-about__hero, .msl-hero, .pro-basket-hero, .smart-basket-hero, .my-lic-hero) h1 {
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem) !important; line-height: 1.14 !important;
+}
+
+/* Mobile: foto do hero da busca sai (só ocupava janela), faixa enxuta */
+@media (max-width: 767px) {
+  html:root body .search26-page .search26-hero {
+    grid-template-columns: 1fr !important; max-height: none; padding: 16px 18px !important;
+  }
+  html:root body .search26-page .search26-hero__visual { display: none !important; }
+  html:root body .search26-page .search26-hero h1 { font-size: 1.45rem !important; }
+  html:root body .search26-page .search26-main { padding-top: 12px !important; }
+  html:root body .ph .ph-hero { max-height: none !important; padding: 18px 18px 30px !important; }
+  html:root body :is(.ref-stores-hero, .pc26-sector-hero, .pharmacy-directory__hero,
+    .city-hero, .storefront-pro__hero, .sector-hub__hero, .pc-campaign) { max-height: 196px; }
+  html:root body .pc-campaign--guide .sector-hub__hero-grid { max-height: 220px; padding: 20px !important; }
+  html:root body :is(.pc-account-hero, .pc-lists-hero, .pc-service-hero, .pc-collab__hero,
+    .pc-about__hero, .msl-hero, .pro-basket-hero, .smart-basket-hero, .my-lic-hero) {
+    max-height: 190px; padding: 18px !important;
+  }
+  html:root body .msearch26-hero { padding: 16px !important; }
+  html:root body .msearch26-hero h1 { font-size: 1.5rem !important; }
+}

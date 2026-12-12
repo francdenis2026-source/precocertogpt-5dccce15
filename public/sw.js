@@ -1,4 +1,4 @@
-const CACHE_VERSION = "20261212-cards-verticais-2";
+const CACHE_VERSION = "20261212-hero-compacto-datas-1";
 const SHELL_CACHE = `precocerto-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `precocerto-runtime-${CACHE_VERSION}`;
 const DADOS_CACHE = `precocerto-dados-${CACHE_VERSION}`;

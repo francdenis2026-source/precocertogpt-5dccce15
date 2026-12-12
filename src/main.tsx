@@ -66,6 +66,8 @@ import "./styles/global/header-pro-2026.css";
 import "./styles/global/dock-pro-2026.css";
 // Janelas mobile sem corte: última da cascata, só até 767px.
 import "./styles/global/modals-mobile-pro-2026.css";
+// Faixa hero compacta em todo o site: última da cascata.
+import "./styles/global/hero-compact-pro-2026.css";
 
 initializeSiteTheme();
 initializeImageLoadFade();
