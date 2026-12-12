@@ -13,3 +13,5 @@ html:root body .pdl-price .pdl-upd{display:flex;margin-top:6px;font-size:12px}
 html:root body .store-pro-grid[data-view="list"] > a > footer .store-pro-upd{justify-content:flex-end}
 html:root body .sector-product-card__price:has(.pc-upd){display:flex !important;flex-wrap:wrap !important;align-items:baseline;column-gap:6px;row-gap:2px}
 html:root body .sector-product-card__price .pc-upd{flex-basis:100%;order:3}
+.pc-catdate{white-space:normal}
+html:root body .pdl-price .pc-catdate{display:flex;margin-top:6px;font-size:12px}

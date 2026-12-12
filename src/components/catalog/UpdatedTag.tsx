@@ -32,3 +32,50 @@ export function UpdatedTag({ iso, category, prefix = "atualizado", className = "
     <i aria-hidden="true" />{prefix} {relative(iso, f.days)}
   </span>;
 }
+
+const dateBr = (iso: string) =>
+  new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "America/Rio_Branco" });
+
+/**
+ * Cadastro x atualização, com dados reais:
+ * - `createdAt` = products.created_at (primeiro cadastro no catálogo);
+ * - `updatedAt` = prices.captured_at mais recente na loja do melhor preço.
+ * Atualização só é chamada de atualização quando veio depois do cadastro
+ * (janela de 48h: preço coletado no ato do cadastro não é "atualização").
+ */
+export function catalogDateInfo(createdAt?: string | null, updatedAt?: string | null) {
+  const created = createdAt && Number.isFinite(Date.parse(createdAt)) ? createdAt : undefined;
+  const updated = updatedAt && Number.isFinite(Date.parse(updatedAt)) ? updatedAt : undefined;
+  if (!created && !updated) return null;
+  const wasUpdated = Boolean(created && updated && Date.parse(updated) - Date.parse(created) > 48 * 60 * 60 * 1000);
+  if (wasUpdated) {
+    return {
+      kind: "updated" as const,
+      short: `Atualizado em ${dateBr(updated!)}`,
+      full: `Atualizado em ${dateBr(updated!)} · no catálogo desde ${dateBr(created!)}`,
+    };
+  }
+  if (created) {
+    return { kind: "created" as const, short: `Cadastrado em ${dateBr(created)}`, full: `Cadastrado em ${dateBr(created)}` };
+  }
+  return { kind: "updated" as const, short: `Atualizado em ${dateBr(updated!)}`, full: `Atualizado em ${dateBr(updated!)}` };
+}
+
+/** Selo discreto de cadastro/atualização junto ao melhor preço. */
+export function CatalogDateTag({ createdAt, updatedAt, category, variant = "compact", className = "" }: {
+  createdAt?: string | null;
+  updatedAt?: string | null;
+  category?: string | null;
+  variant?: "compact" | "full";
+  className?: string;
+}) {
+  const info = catalogDateInfo(createdAt, updatedAt);
+  if (!info) return null;
+  const freshness = updatedAt ? priceFreshness(updatedAt, category) : null;
+  const state = freshness && freshness.days >= 0 ? freshness.state : "expired";
+  return (
+    <span className={`pc-upd pc-upd--${state} pc-catdate ${className}`.trim()} title={info.full}>
+      <i aria-hidden="true" />{variant === "full" ? info.full : info.short}
+    </span>
+  );
+}

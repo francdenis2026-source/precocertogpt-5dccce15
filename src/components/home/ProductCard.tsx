@@ -14,7 +14,7 @@ import { freshnessText, priceFreshness } from "../../lib/pricing";
 import { ProductCardActions } from "../catalog/ProductCardActions";
 import { PriceBadge } from "../catalog/PriceBadge";
 import { PriceChangeBadge } from "../catalog/PriceChangeBadge";
-import { priceDateOf } from "../catalog/UpdatedTag";
+import { CatalogDateTag, priceDateOf } from "../catalog/UpdatedTag";
 
 const brl = new Intl.NumberFormat("pt-BR", {
   style: "currency",
@@ -97,8 +97,8 @@ export const ProductCard = memo(function ProductCard({
         <PriceChangeBadge current={product.minPrice} previous={product.previousPrice} capturedAt={product.capturedAt} promo={product.promo} />
 
         <div className="pcx-product__footer">
-          <time dateTime={priceDate}>
-            <Clock3 aria-hidden="true" /> {freshnessLabel}
+          <time dateTime={priceDate} title={freshnessLabel}>
+            <Clock3 aria-hidden="true" /> <CatalogDateTag createdAt={product.createdAt} updatedAt={priceDate} category={product.category} />
           </time>
           <strong>
             Ver comparação <ArrowUpRight aria-hidden="true" />

@@ -44,6 +44,8 @@ export type Product = {
   previousPrice?: number;
   promo?: PricePromo;
   image_url?: string;
+  /** Primeiro cadastro do produto no catálogo (products.created_at). */
+  createdAt?: string;
   source?: string;
   updated_at?: string;
   price_history?: { date: string; value: number }[];

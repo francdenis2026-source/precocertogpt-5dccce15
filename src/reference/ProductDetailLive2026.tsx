@@ -22,7 +22,7 @@ import { StoreNameLink } from "../components/catalog/StoreNameLink";
 import { PriceStatus } from "../components/home/ProductQuickModal";
 import { PublicFooter, PublicHeader } from "./PublicChrome";
 import "./ProductDetailLive2026.css";
-import { UpdatedTag } from "../components/catalog/UpdatedTag";
+import { CatalogDateTag } from "../components/catalog/UpdatedTag";
 
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
@@ -357,7 +357,8 @@ export function ProductDetailLive2026() {
     { icon: Package, label: "Embalagem", value: cleanValue(product.size, "") || cleanValue(product.unit, "") },
     { icon: BadgeCheck, label: "Código de barras", value: cleanValue(extra.barcode || product.barcode, "") },
     { icon: Store, label: "Lojas com preço", value: storeOffers.length ? String(storeOffers.length) : "" },
-    { icon: CalendarDays, label: "Última conferência", value: lastCheck ? formatDate(lastCheck) : "" },
+    { icon: CalendarDays, label: "Cadastrado no catálogo", value: product.createdAt ? formatDate(product.createdAt) : "" },
+    { icon: CalendarDays, label: "Última atualização", value: lastCheck ? formatDate(lastCheck) : "" },
   ].filter(field => field.value);
 
   return (
@@ -392,7 +393,7 @@ export function ProductDetailLive2026() {
                   <small>{single ? "PREÇO REGISTRADO" : selected ? "OFERTA SELECIONADA" : "MENOR PREÇO ENCONTRADO"}</small>
                   <strong>{brl.format(price)}</strong>
                   <Link to={storeHref}><Store aria-hidden="true" />{displayed?.establishment || product.establishment}</Link>
-                  <UpdatedTag iso={displayed?.capturedAt || product.capturedAt} category={product.category} prefix="preço conferido" className="pdl-upd" />
+                  <CatalogDateTag createdAt={product.createdAt} updatedAt={displayed?.capturedAt || product.capturedAt} category={product.category} variant="full" className="pdl-upd" />
                 </div>
                 {!single && spread > 0 && (price > storeOffers[0].value ? (
                   <span className="pdl-price__save"><TrendingUp aria-hidden="true" />{brl.format(price - storeOffers[0].value)} acima do menor preço</span>

@@ -15,7 +15,7 @@ import { useFavorites } from "../features/favorites/FavoritesProvider";
 import { usePriceVisibility } from "../hooks/usePriceVisibility";
 import "./PharmacyDirectory.css";
 import "./CulturalProfiles.css";
-import { UpdatedTag, priceDateOf } from "../components/catalog/UpdatedTag";
+import { CatalogDateTag, priceDateOf } from "../components/catalog/UpdatedTag";
 
 const SECTOR_FREE_PREVIEW_LIMIT = 4;
 
@@ -214,7 +214,7 @@ function SectorProductList({ catalog, sector }: { catalog: CatalogPayload | null
           <small>{[product.brand, product.size].filter(Boolean).join(" · ") || sector.shortLabel}</small>
           <strong>{product.name}</strong>
           <span className="sector-product-card__store"><Store aria-hidden="true" /> <StoreNameLink name={product.establishment} slug={product.establishmentSlug} id={product.establishmentId} /></span>
-          <span className="sector-product-card__price"><em>Menor preço</em><b>{money(product.minPrice)}</b><UpdatedTag iso={priceDateOf(product)} category={product.category} /></span>
+          <span className="sector-product-card__price"><em>Menor preço</em><b>{money(product.minPrice)}</b><CatalogDateTag createdAt={product.createdAt} updatedAt={priceDateOf(product)} category={product.category} /></span>
         </Link>
       ))}
       {teaserProducts.map(product => (

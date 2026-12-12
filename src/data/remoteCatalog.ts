@@ -75,6 +75,7 @@ type ProductRow = {
   unit: string | null;
   barcode: string | null;
   image_url: string | null;
+  created_at?: string | null;
 };
 
 type PriceRow = {
@@ -341,7 +342,7 @@ async function loadCatalog(query = ""): Promise<CatalogResult> {
   try {
     const [establishments, products, prices] = await Promise.all([
       fetchAllRows("establishments", "id, name, slug, neighborhood, brand_color, kind, address, logo_url", "id"),
-      fetchAllRows("products", "id, name, brand, category, size, unit, barcode, image_url", "id"),
+      fetchAllRows("products", "id, name, brand, category, size, unit, barcode, image_url, created_at", "id"),
       fetchAllRows("prices", "*", "id"),
     ]);
 
@@ -428,6 +429,16 @@ async function loadCatalog(query = ""): Promise<CatalogResult> {
       else productPriceMap.set(key, [...rows]);
     });
 
+    // Primeiro cadastro = created_at mais antigo entre cadastros duplicados
+    // do mesmo produto (a deduplicação pode ficar com a linha mais nova).
+    const earliestCreatedByKey = new Map<string, string>();
+    productRows.forEach(row => {
+      if (!row.created_at) return;
+      const key = productIdentity(row);
+      const current = earliestCreatedByKey.get(key);
+      if (!current || row.created_at < current) earliestCreatedByKey.set(key, row.created_at);
+    });
+
     const uniqueProductRows = Array.from(
       productRows.reduce((map, product) => {
         const key = productIdentity(product);
@@ -492,6 +503,7 @@ async function loadCatalog(query = ""): Promise<CatalogResult> {
           previousPrice: Number.isFinite(previous) ? round(previous) : undefined,
           promo: bestEffective.promo,
           image_url: product.image_url || undefined,
+          createdAt: earliestCreatedByKey.get(key) || product.created_at || undefined,
           source: "Coleta Manual",
           updated_at: best.captured_at || undefined,
           offers: latestByStore.map(row => {

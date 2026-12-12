@@ -1,4 +1,5 @@
 import { StoreNameLink } from "../catalog/StoreNameLink";
+import { catalogDateInfo } from "../catalog/UpdatedTag";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
@@ -83,7 +84,7 @@ export function ProductQuickModal({ product, onClose }: ProductQuickModalProps) 
         <dl className="pqm__summary">
           <div><dt>Menor preço</dt><dd>{brl.format(product.minPrice)}</dd></div>
           <div><dt>Lojas</dt><dd>{offers.length || product.storeCount || 0}</dd></div>
-          <div><dt>Último registro</dt><dd>{formatDate(product.capturedAt)}</dd></div>
+          <div><dt>Cadastro / atualização</dt><dd>{catalogDateInfo(product.createdAt, offers[0]?.capturedAt || product.capturedAt)?.full || formatDate(product.capturedAt)}</dd></div>
         </dl>
 
         <ul className="pqm__offers">
