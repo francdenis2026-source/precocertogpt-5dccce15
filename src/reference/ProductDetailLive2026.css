@@ -430,3 +430,37 @@
   .pdl-page .pdl-hero__visual{max-height:260px}
   .pdl-page .pdl-hero__copy h1{font-size:1.4rem}
 }
+
+/* Gráfico de histórico sofisticado (2026-12-12): área sob a curva, grade,
+   eixos legíveis, pontos tocáveis com tooltip, tendência e período.
+   Altura proporcional — com 2 pontos continua compacto e honesto. */
+.pdl-history__periods{display:flex;gap:.3rem;flex-wrap:wrap}
+.pdl-history__periods button{min-height:34px;padding:0 .7rem;border-radius:999px;border:1px solid var(--pdl-border);background:var(--pdl-surface-2);color:var(--pdl-muted);font-size:.78rem;font-weight:650;cursor:pointer}
+.pdl-history__periods button[aria-pressed="true"]{background:var(--pdl-accent-strong);border-color:transparent;color:#fff}
+.pdl-history__trend{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;margin:0 0 .5rem;font-size:.9rem;font-weight:650;color:var(--pdl-text)}
+.pdl-history__trend svg{width:17px;height:17px}
+.pdl-history__trend.is-up{color:#b45309}
+.pdl-history__trend.is-down{color:var(--pdl-green)}
+.pdl-history__trend span{font-size:.78rem;font-weight:600;color:var(--pdl-muted)}
+.pdl-history__wrap{position:relative;color:var(--pdl-accent)}
+.pdl-page .pdl-history__chart{width:100%;height:auto;max-height:220px;display:block}
+.pdl-history__grid{stroke:var(--pdl-border);stroke-width:1;stroke-dasharray:3 4}
+.pdl-history__axis{fill:var(--pdl-muted);font-size:11px;font-variant-numeric:tabular-nums}
+.pdl-history__line{stroke:var(--pdl-accent);stroke-width:2.6}
+.pdl-history__dot{fill:var(--pdl-surface);stroke:var(--pdl-accent);stroke-width:2.4;pointer-events:none}
+.pdl-history__dot.is-min{stroke:var(--pdl-green)}
+.pdl-history__dot.is-max{stroke:#b45309}
+.pdl-history__dot.is-active{fill:var(--pdl-accent)}
+.pdl-history__hit{cursor:pointer}
+.pdl-history__tooltip{position:absolute;top:.2rem;right:.2rem;display:flex;flex-direction:column;gap:.05rem;padding:.5rem .7rem;border-radius:12px;border:1px solid var(--pdl-border);background:var(--pdl-surface);box-shadow:0 10px 24px rgba(30,10,50,.14);font-size:.78rem;color:var(--pdl-muted);max-width:min(260px,72%)}
+.pdl-history__tooltip b{font-size:1rem;color:var(--pdl-text);font-variant-numeric:tabular-nums}
+.pdl-history__tooltip em{font-style:normal;font-weight:650}
+.pdl-history__tooltip em.is-up{color:#b45309}
+.pdl-history__tooltip em.is-down{color:var(--pdl-green)}
+:root[data-theme="dark"] .pdl-history__trend.is-up,.dark .pdl-history__trend.is-up,
+:root[data-theme="dark"] .pdl-history__tooltip em.is-up,.dark .pdl-history__tooltip em.is-up{color:#fbbf24}
+@media (max-width:767px){
+  .pdl-page .pdl-history__chart{max-height:190px}
+  .pdl-history__axis{font-size:12px}
+  .pdl-history__periods button{min-height:38px}
+}

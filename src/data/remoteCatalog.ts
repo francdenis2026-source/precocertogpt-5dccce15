@@ -523,7 +523,7 @@ async function loadCatalog(query = ""): Promise<CatalogResult> {
             };
           }).sort((a, b) => a.value - b.value),
           price_history: rows
-            .map(row => ({ date: row.captured_at || new Date().toISOString(), value: toNumber(row.value) }))
+            .map(row => ({ date: row.captured_at || new Date().toISOString(), value: toNumber(row.value), establishment: storesById.get(String(row.establishment_id))?.name || undefined }))
             .filter(item => Number.isFinite(item.value))
             .sort((a, b) => Date.parse(a.date) - Date.parse(b.date)),
         };

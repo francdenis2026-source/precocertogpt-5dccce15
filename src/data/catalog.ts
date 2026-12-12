@@ -48,7 +48,7 @@ export type Product = {
   createdAt?: string;
   source?: string;
   updated_at?: string;
-  price_history?: { date: string; value: number }[];
+  price_history?: { date: string; value: number; establishment?: string }[];
   offers?: ProductOffer[];
 };
 

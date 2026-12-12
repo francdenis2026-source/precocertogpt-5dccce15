@@ -66,6 +66,8 @@ export function ProductDetailLive2026() {
   const [zoomOpen, setZoomOpen] = useState(false);
   const [zoomOrigin, setZoomOrigin] = useState("50% 50%");
   const [imageFailed, setImageFailed] = useState(false);
+  const [historyPeriod, setHistoryPeriod] = useState<"all" | "30" | "90" | "180">("all");
+  const [activeHistory, setActiveHistory] = useState<number | null>(null);
 
   const loadCatalog = useCallback(async (force = false) => {
     if (force) setSyncing(true);
@@ -550,36 +552,101 @@ export function ProductDetailLive2026() {
             <section className="pdl-card pdl-history" aria-labelledby="pdl-history-title">
               <header>
                 <div><small>HISTÓRICO</small><h2 id="pdl-history-title"><History aria-hidden="true" /> Como o preço se moveu</h2></div>
+                {historyPoints.length >= 2 && (
+                  <div className="pdl-history__periods" role="group" aria-label="Período do histórico">
+                    {([["30", "30 dias"], ["90", "90 dias"], ["180", "6 meses"], ["all", "Tudo"]] as const).map(([value, label]) => (
+                      <button key={value} type="button" aria-pressed={historyPeriod === value}
+                        onClick={() => { setHistoryPeriod(value); setActiveHistory(null); }}>{label}</button>
+                    ))}
+                  </div>
+                )}
               </header>
-              {historyPoints.length >= 2 ? (
-                <>
-                  {(() => {
-                    const values = historyPoints.map(point => point.value);
-                    const min = Math.min(...values);
-                    const max = Math.max(...values);
-                    const range = max - min || 1;
-                    const coords = historyPoints.map((point, i) => ({
-                      x: historyPoints.length === 1 ? 50 : (i / (historyPoints.length - 1)) * 100,
-                      y: 88 - ((point.value - min) / range) * 68,
-                      ...point,
-                    }));
-                    return (
-                      <>
-                        <svg className="pdl-history__chart" viewBox="0 0 100 100" preserveAspectRatio="none" role="img"
-                          aria-label={`Preço entre ${brl.format(min)} e ${brl.format(max)} em ${historyPoints.length} registros`}>
-                          <polyline points={coords.map(c => `${c.x},${c.y}`).join(" ")} fill="none" strokeWidth="2.4" vectorEffect="non-scaling-stroke" />
-                          {coords.map(c => <circle key={`${c.date}-${c.value}`} cx={c.x} cy={c.y} r="2.2" vectorEffect="non-scaling-stroke" />)}
-                        </svg>
-                        <ul className="pdl-history__points">
-                          {historyPoints.slice(-5).map(point => (
-                            <li key={`${point.date}-${point.value}`}><span>{formatDate(point.date)}</span><b>{brl.format(point.value)}</b></li>
-                          ))}
-                        </ul>
-                      </>
-                    );
-                  })()}
-                </>
-              ) : (
+              {historyPoints.length >= 2 ? (() => {
+                const cutoff = historyPeriod === "all" ? 0 : Date.now() - Number(historyPeriod) * 24 * 60 * 60 * 1000;
+                const points = historyPoints.filter(point => Date.parse(point.date) >= cutoff);
+                const shown = points.length >= 2 ? points : historyPoints.slice(-2);
+                const values = shown.map(point => point.value);
+                const min = Math.min(...values);
+                const max = Math.max(...values);
+                const pad = Math.max((max - min) * 0.18, max * 0.04, 0.5);
+                const yMin = Math.max(0, min - pad);
+                const yMax = max + pad;
+                const W = 640, H = 210, L = 58, R = 16, T = 18, B = 30;
+                const x = (i: number) => L + (shown.length === 1 ? (W - L - R) / 2 : (i / (shown.length - 1)) * (W - L - R));
+                const y = (v: number) => T + (1 - (v - yMin) / (yMax - yMin || 1)) * (H - T - B);
+                const coords = shown.map((point, i) => ({ ...point, cx: x(i), cy: y(point.value), i }));
+                const line = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.cx.toFixed(1)},${c.cy.toFixed(1)}`).join(" ");
+                const area = `${line} L${coords[coords.length - 1].cx.toFixed(1)},${H - B} L${coords[0].cx.toFixed(1)},${H - B} Z`;
+                const first = shown[0], last = shown[shown.length - 1];
+                const change = last.value - first.value;
+                const changePct = first.value > 0 ? (change / first.value) * 100 : 0;
+                const active = activeHistory !== null && coords[activeHistory] ? coords[activeHistory] : coords[coords.length - 1];
+                const prev = active.i > 0 ? shown[active.i - 1] : undefined;
+                const activeChange = prev ? active.value - prev.value : 0;
+                const ticks = [0, 1, 2, 3].map(i => yMin + ((yMax - yMin) * i) / 3);
+                const xLabels = [...new Set([0, Math.floor((shown.length - 1) / 2), shown.length - 1])];
+                return (
+                  <>
+                    <p className={`pdl-history__trend ${change > 0 ? "is-up" : change < 0 ? "is-down" : ""}`}>
+                      {change > 0 ? <TrendingUp aria-hidden="true" /> : change < 0 ? <TrendingDown aria-hidden="true" /> : <History aria-hidden="true" />}
+                      {change === 0
+                        ? `Preço estável em ${brl.format(last.value)} no período`
+                        : `${change > 0 ? "Subiu" : "Baixou"} ${brl.format(Math.abs(change))} (${Math.abs(changePct).toFixed(1).replace(".", ",")}%) de ${formatDate(first.date)} a ${formatDate(last.date)}`}
+                      <span>menor {brl.format(min)} · maior {brl.format(max)} · atual {brl.format(last.value)}</span>
+                    </p>
+                    <div className="pdl-history__wrap">
+                      <svg className="pdl-history__chart" viewBox={`0 0 ${W} ${H}`} role="img"
+                        aria-label={`Histórico de preço entre ${brl.format(min)} e ${brl.format(max)}, ${shown.length} registros, atual ${brl.format(last.value)}`}>
+                        <defs>
+                          <linearGradient id="pdl-history-fill" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="currentColor" stopOpacity="0.28" />
+                            <stop offset="100%" stopColor="currentColor" stopOpacity="0.02" />
+                          </linearGradient>
+                        </defs>
+                        {ticks.map(tick => (
+                          <g key={tick}>
+                            <line x1={L} x2={W - R} y1={y(tick)} y2={y(tick)} className="pdl-history__grid" />
+                            <text x={L - 8} y={y(tick) + 4} textAnchor="end" className="pdl-history__axis">{brl.format(tick)}</text>
+                          </g>
+                        ))}
+                        <path d={area} fill="url(#pdl-history-fill)" stroke="none" />
+                        <path d={line} fill="none" className="pdl-history__line" strokeLinejoin="round" strokeLinecap="round" />
+                        {coords.map(c => (
+                          <g key={`${c.date}-${c.value}-${c.i}`}>
+                            <circle cx={c.cx} cy={c.cy} r="14" fill="transparent" className="pdl-history__hit"
+                              onMouseEnter={() => setActiveHistory(c.i)} onClick={() => setActiveHistory(c.i)}>
+                              <title>{`${formatDate(c.date)} · ${brl.format(c.value)}${c.establishment ? ` · ${c.establishment}` : ""}`}</title>
+                            </circle>
+                            <circle cx={c.cx} cy={c.cy} r={active.i === c.i ? 6 : 4}
+                              className={`pdl-history__dot${c.value === min ? " is-min" : ""}${c.value === max ? " is-max" : ""}${active.i === c.i ? " is-active" : ""}`} />
+                          </g>
+                        ))}
+                        {xLabels.map(i => (
+                          <text key={i} x={x(i)} y={H - 8} textAnchor={i === 0 ? "start" : i === shown.length - 1 ? "end" : "middle"} className="pdl-history__axis">
+                            {formatDate(shown[i].date)}
+                          </text>
+                        ))}
+                      </svg>
+                      <div className="pdl-history__tooltip" role="status">
+                        <b>{brl.format(active.value)}</b>
+                        <span>{formatDate(active.date)}{active.establishment ? ` · ${active.establishment}` : ""}</span>
+                        {prev && activeChange !== 0 && (
+                          <em className={activeChange > 0 ? "is-up" : "is-down"}>
+                            {activeChange > 0 ? "▲" : "▼"} {brl.format(Math.abs(activeChange))} vs. registro anterior
+                          </em>
+                        )}
+                        {active.value === min && <em className="is-down">menor preço do período</em>}
+                        {active.value === max && max !== min && <em className="is-up">maior preço do período</em>}
+                      </div>
+                    </div>
+                    <ul className="pdl-history__points">
+                      {shown.slice(-5).map(point => (
+                        <li key={`${point.date}-${point.value}`}><span>{formatDate(point.date)}</span><b>{brl.format(point.value)}</b></li>
+                      ))}
+                    </ul>
+                  </>
+                );
+              })() : (
                 <p className="pdl-history__honest">
                   <Info aria-hidden="true" />
                   {historyPoints.length === 1
