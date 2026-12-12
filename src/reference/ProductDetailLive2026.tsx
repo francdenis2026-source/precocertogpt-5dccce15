@@ -205,21 +205,25 @@ export function ProductDetailLive2026() {
   }, [comparison]);
 
   const similar = useMemo(
-    () => (!product || !catalog ? [] : findComparableProducts(catalog.products, product, 8)),
+    () => (!product || !catalog ? [] : findComparableProducts(catalog.products, product, 12)),
     [catalog, product],
   );
 
-  /** Sem similar equivalente, a vitrine mostra os menores preços da categoria
-   *  em vez de uma caixa vazia dizendo que não há nada. */
+  /** A vitrine nunca fica com meia fileira vazia: depois dos similares
+   *  equivalentes entram os menores preços da categoria (com foto primeiro)
+   *  até completar a trilha. */
   const categoryPicks = useMemo(() => {
-    if (!product || !catalog || similar.length) return [];
+    if (!product || !catalog) return [];
+    const similarIds = new Set(similar.map(item => String(item.id)));
     const seen = new Set<string>();
     return catalog.products
-      .filter(item => item.category === product.category && String(item.id) !== String(product.id) && item.minPrice > 0)
-      .sort((a, b) => a.minPrice - b.minPrice)
+      .filter(item => item.category === product.category && String(item.id) !== String(product.id) && !similarIds.has(String(item.id)) && item.minPrice > 0)
+      .sort((a, b) => Number(Boolean(resolveProductImage(b))) - Number(Boolean(resolveProductImage(a))) || a.minPrice - b.minPrice)
       .filter(item => { const key = item.name.toLocaleLowerCase("pt-BR"); if (seen.has(key)) return false; seen.add(key); return true; })
-      .slice(0, 8);
-  }, [catalog, product, similar.length]);
+      .slice(0, 12);
+  }, [catalog, product, similar]);
+
+  const similarRail = [...similar, ...categoryPicks].slice(0, 12);
 
   const addToBasket = async (target: Product, qty = 1) => {
     const result = await addToBasketWithAuthGuard(target.id);
@@ -305,16 +309,46 @@ export function ProductDetailLive2026() {
     .filter(point => Number.isFinite(point.value) && point.value > 0 && point.date)
     .sort((a, b) => a.date.localeCompare(b.date))
     .filter((point, index, all) => index === 0 || point.date !== all[index - 1].date || point.value !== all[index - 1].value);
-  const winnerProducts = (() => {
+  /**
+   * Outros produtos da loja vencedora: TODOS os produtos que ela vende
+   * (oferta da loja em `offers`), não só os em que ela é a mais barata —
+   * era esse filtro que deixava a seção com 3 cards e metade da janela
+   * vazia. Mesma categoria primeiro, depois com foto e conferência
+   * recente; o preço exibido é o preço naquela loja.
+   */
+  const winnerAll = (() => {
     if (!catalog || !storeOffers[0]) return [];
     const winnerId = String(storeOffers[0].establishmentId);
     const seen = new Set<string>([product.name.toLocaleLowerCase("pt-BR")]);
     return catalog.products
-      .filter(item => String(item.establishmentId) === winnerId && String(item.id) !== String(product.id) && item.minPrice > 0)
-      .sort((a, b) => (b.capturedAt || "").localeCompare(a.capturedAt || "") || a.minPrice - b.minPrice)
-      .filter(item => { const key = item.name.toLocaleLowerCase("pt-BR"); if (seen.has(key)) return false; seen.add(key); return true; })
-      .slice(0, 8);
+      .filter(item => String(item.id) !== String(product.id))
+      .map(item => {
+        const offer = item.offers?.find(entry => String(entry.establishmentId) === winnerId && entry.value > 0)
+          || (String(item.establishmentId) === winnerId && item.minPrice > 0
+            ? { value: item.minPrice, capturedAt: item.capturedAt, neighborhood: item.neighborhood }
+            : undefined);
+        return offer ? { item, value: offer.value, capturedAt: offer.capturedAt } : null;
+      })
+      .filter((entry): entry is { item: Product; value: number; capturedAt: string } => Boolean(entry))
+      .sort((a, b) =>
+        Number(b.item.category === product.category) - Number(a.item.category === product.category)
+        || Number(Boolean(resolveProductImage(b.item))) - Number(Boolean(resolveProductImage(a.item)))
+        || (b.capturedAt || "").localeCompare(a.capturedAt || "")
+        || a.value - b.value)
+      .filter(entry => { const key = entry.item.name.toLocaleLowerCase("pt-BR"); if (seen.has(key)) return false; seen.add(key); return true; });
   })();
+  const winnerProducts = winnerAll.slice(0, 18);
+  const winnerStore = catalog?.stores.find(store => String(store.id) === String(storeOffers[0]?.establishmentId));
+  const winnerNeighborhood = cleanValue(winnerStore?.neighborhood || storeOffers[0]?.neighborhood, "");
+  const winnerLastCheck = winnerAll.reduce<string | undefined>(
+    (latest, entry) => (!latest || (entry.capturedAt && entry.capturedAt > latest) ? entry.capturedAt : latest),
+    storeOffers[0]?.capturedAt,
+  );
+  const winnerCategories = [...winnerAll.reduce((map, entry) => {
+    const label = formatCategoryLabel(entry.item.category);
+    map.set(label, (map.get(label) || 0) + 1);
+    return map;
+  }, new Map<string, number>())].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([label]) => label);
 
   const fichaFields: Array<{ icon: typeof Tag; label: string; value: string }> = [
     { icon: Tag, label: "Marca", value: cleanValue(product.brand, "") },
@@ -576,7 +610,7 @@ export function ProductDetailLive2026() {
           </aside>
         </div>
 
-        {(similar.length > 0 || categoryPicks.length > 0) && (
+        {similarRail.length > 0 && (
           <section className="pdl-rail" aria-labelledby="pdl-similar-title">
             <header>
               <div>
@@ -586,7 +620,7 @@ export function ProductDetailLive2026() {
               <Link to={`/buscar?q=${encodeURIComponent(product.category)}`}>Ver categoria<ArrowRight aria-hidden="true" /></Link>
             </header>
             <ul className="pdl-rail__track">
-              {(similar.length ? similar : categoryPicks).map(item => (
+              {similarRail.map(item => (
                 <li key={item.id}>
                   <Link to={`/produto/${item.slug || item.id}`} className="pdl-rail__card">
                     <ProductThumb product={item} size="md" className="pdl-rail__thumb" />
@@ -596,30 +630,95 @@ export function ProductDetailLive2026() {
                   </Link>
                 </li>
               ))}
+              {/* Poucos itens de verdade: a fileira se completa com blocos
+                  úteis do próprio Preço Certo, nunca com espaço vazio. */}
+              {similarRail.length < 6 && (
+                <>
+                  <li>
+                    <Link to={`/buscar?q=${encodeURIComponent(product.category)}`} className="pdl-rail__card pdl-rail__promo">
+                      <Sparkles aria-hidden="true" />
+                      <span className="pdl-rail__name">Veja tudo de {formatCategoryLabel(product.category)}</span>
+                      <small>Todos os preços da categoria em Feijó, do menor para o maior.</small>
+                      <span className="pdl-rail__promo-cta">Ver categoria<ArrowRight aria-hidden="true" /></span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/minha-lista" className="pdl-rail__card pdl-rail__promo">
+                      <ShoppingBasket aria-hidden="true" />
+                      <span className="pdl-rail__name">Monte sua lista e compare</span>
+                      <small>A lista soma a compra inteira e mostra onde sai mais barato.</small>
+                      <span className="pdl-rail__promo-cta">Minha lista<ArrowRight aria-hidden="true" /></span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/buscar" className="pdl-rail__card pdl-rail__promo">
+                      <PackageSearch aria-hidden="true" />
+                      <span className="pdl-rail__name">Compare antes de sair de casa</span>
+                      <small>Busque qualquer produto e veja o menor preço da cidade.</small>
+                      <span className="pdl-rail__promo-cta">Buscar produto<ArrowRight aria-hidden="true" /></span>
+                    </Link>
+                  </li>
+                </>
+              )}
             </ul>
           </section>
         )}
 
-        {winnerProducts.length > 0 && storeOffers[0] && (
+        {storeOffers[0] && (
           <section className="pdl-rail" aria-labelledby="pdl-winner-title">
             <header>
               <div>
-                <small>APROVEITE A VIAGEM</small>
+                <small>APROVEITE A VIAGEM{winnerAll.length ? ` · ${winnerAll.length} ${winnerAll.length === 1 ? "PRODUTO" : "PRODUTOS"} COM PREÇO NESTA LOJA` : ""}</small>
                 <h2 id="pdl-winner-title"><Store aria-hidden="true" />Outros produtos em <StoreNameLink name={storeOffers[0].establishment} slug={storeOffers[0].establishmentSlug} id={storeOffers[0].establishmentId} /></h2>
               </div>
               <Link to={`/estabelecimento/${storeOffers[0].establishmentSlug || storeOffers[0].establishmentId}`}>Ver loja<ArrowRight aria-hidden="true" /></Link>
             </header>
             <ul className="pdl-rail__track">
-              {winnerProducts.map(item => (
+              {winnerProducts.map(({ item, value, capturedAt }) => (
                 <li key={item.id}>
                   <Link to={`/produto/${item.slug || item.id}`} className="pdl-rail__card">
                     <ProductThumb product={item} size="md" className="pdl-rail__thumb" />
                     <span className="pdl-rail__name">{item.name}</span>
                     <small>{cleanValue(item.brand, "")}{item.size || item.unit ? ` · ${item.size || item.unit}` : ""}</small>
-                    <span className="pdl-rail__price"><b>{brl.format(item.minPrice)}</b><em>conferido em {formatDate(item.capturedAt)}</em></span>
+                    <span className="pdl-rail__price"><b>{brl.format(value)}</b><em>conferido em {formatDate(capturedAt)}</em></span>
                   </Link>
                 </li>
               ))}
+              {/* Loja com poucos produtos: completa a fileira com informação
+                  real da loja e chamadas do Preço Certo, sem vazio. */}
+              {winnerProducts.length < 6 && (
+                <>
+                  <li>
+                    <Link to={`/estabelecimento/${storeOffers[0].establishmentSlug || storeOffers[0].establishmentId}`} className="pdl-rail__card pdl-rail__promo">
+                      <Store aria-hidden="true" />
+                      <span className="pdl-rail__name">{storeOffers[0].establishment}</span>
+                      <small>
+                        {winnerNeighborhood ? `${winnerNeighborhood} · ` : ""}
+                        {winnerAll.length} {winnerAll.length === 1 ? "produto" : "produtos"} com preço
+                        {winnerLastCheck ? ` · conferido em ${formatDate(winnerLastCheck)}` : ""}
+                        {winnerCategories.length ? ` · ${winnerCategories.join(", ")}` : ""}
+                      </small>
+                      <span className="pdl-rail__promo-cta">Ver catálogo completo<ArrowRight aria-hidden="true" /></span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/minha-lista" className="pdl-rail__card pdl-rail__promo">
+                      <ShoppingBasket aria-hidden="true" />
+                      <span className="pdl-rail__name">Leve a lista pronta</span>
+                      <small>Adicione os itens e compare o total da compra entre as lojas.</small>
+                      <span className="pdl-rail__promo-cta">Minha lista<ArrowRight aria-hidden="true" /></span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/buscar" className="pdl-rail__card pdl-rail__promo">
+                      <PiggyBank aria-hidden="true" />
+                      <span className="pdl-rail__name">Menores preços de Feijó</span>
+                      <small>Compare qualquer produto antes de sair de casa e economize.</small>
+                      <span className="pdl-rail__promo-cta">Buscar produto<ArrowRight aria-hidden="true" /></span>
+                    </Link>
+                  </li>
+                </>
+              )}
             </ul>
           </section>
         )}

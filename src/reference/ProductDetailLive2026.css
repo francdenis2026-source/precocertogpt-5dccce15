@@ -390,3 +390,16 @@
 
 /* Vitrine contida (2026-12-12): imagem em destaque sem ocupar metade da janela; zoom/ampliar mantidos. */
 @media (max-width:767px){.pdl-page .pdl-hero__visual{max-height:290px}}
+
+/* Fileiras sem espaço vazio (2026-12-12): os cards crescem para ocupar
+   toda a largura útil quando são poucos; com muitos, a trilha desliza.
+   Blocos de preenchimento são informação/chamada do próprio Preço Certo. */
+.pdl-rail__track>li{flex:1 0 184px}
+.pdl-rail__promo{justify-content:flex-start;gap:.45rem;background:linear-gradient(160deg,color-mix(in srgb,var(--pdl-accent) 14%,var(--pdl-surface)),var(--pdl-surface))!important;border-color:color-mix(in srgb,var(--pdl-accent) 35%,transparent)}
+.pdl-rail__promo>svg{width:30px;height:30px;color:var(--pdl-accent);margin:.35rem 0 .15rem}
+.pdl-rail__promo .pdl-rail__name{min-height:0}
+.pdl-rail__promo small{white-space:normal;line-height:1.45}
+.pdl-rail__promo-cta{margin-top:auto;display:inline-flex;align-items:center;gap:.3rem;font-size:.84rem;font-weight:750;color:var(--pdl-accent-strong)}
+.pdl-rail__promo-cta svg{width:15px;height:15px}
+:root[data-theme="dark"] .pdl-rail__promo-cta,.dark .pdl-rail__promo-cta{color:#d7b6ff}
+@media (max-width:767px){.pdl-rail__track>li{flex-basis:172px}}
