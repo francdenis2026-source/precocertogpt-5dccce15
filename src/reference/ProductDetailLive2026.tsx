@@ -395,11 +395,9 @@ export function ProductDetailLive2026() {
                   <Link to={storeHref}><Store aria-hidden="true" />{displayed?.establishment || product.establishment}</Link>
                   <CatalogDateTag createdAt={product.createdAt} updatedAt={displayed?.capturedAt || product.capturedAt} category={product.category} variant="full" className="pdl-upd" />
                 </div>
-                {!single && spread > 0 && (price > storeOffers[0].value ? (
+                {!single && spread > 0 && price > storeOffers[0].value && (
                   <span className="pdl-price__save"><TrendingUp aria-hidden="true" />{brl.format(price - storeOffers[0].value)} acima do menor preço</span>
-                ) : (
-                  <span className="pdl-price__save"><PiggyBank aria-hidden="true" />Economize até {brl.format(spread)}</span>
-                ))}
+                )}
                 {dropped > 0 && (
                   <span className="pdl-price__save"><TrendingDown aria-hidden="true" />{brl.format(dropped)} abaixo do preço anterior</span>
                 )}
@@ -473,11 +471,18 @@ export function ProductDetailLive2026() {
               ) : (
                 <div className="pdl-noimage">
                   <CategoryPlaceholder category={product.category} name={product.name} />
-                  <p>Foto ainda não cadastrada para este item. Os preços ao lado já estão conferidos.</p>
+                  <p>Foto ainda não cadastrada. Preços conferidos:</p>
+                  {storeOffers.length > 0 && (
+                    <ul className="pdl-noimage__offers">
+                      {storeOffers.slice(0, 3).map(offer => (
+                        <li key={String(offer.establishmentId)}>
+                          <StoreNameLink name={offer.establishment} slug={offer.establishmentSlug} id={offer.establishmentId} />
+                          <b>{brl.format(offer.value)}</b>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
-              )}
-              {saveVsMax > 0 && (
-                <span className="pdl-visual__badge"><PiggyBank aria-hidden="true" />Economize {brl.format(saveVsMax)}</span>
               )}
               {!single && <span className="pdl-visual__stores">{storeOffers.length} lojas comparadas</span>}
               <figcaption><ShieldCheck aria-hidden="true" />Imagem informativa, embalagem pode variar</figcaption>

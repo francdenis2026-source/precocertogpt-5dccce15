@@ -403,3 +403,30 @@
 .pdl-rail__promo-cta svg{width:15px;height:15px}
 :root[data-theme="dark"] .pdl-rail__promo-cta,.dark .pdl-rail__promo-cta{color:#d7b6ff}
 @media (max-width:767px){.pdl-rail__track>li{flex-basis:172px}}
+
+/* Topo do produto compacto (2026-12-12, print Downy): título proporcional,
+   caixas sem altura vazia, economia dita uma vez (na calculadora) e
+   vitrine sem foto compacta com resumo útil, não caixa alta vazia. */
+.pdl-page .pdl-hero{padding:clamp(.85rem,2vw,1.25rem)}
+.pdl-page .pdl-hero__grid{grid-template-columns:minmax(0,1fr) clamp(250px,27vw,320px);align-items:start}
+.pdl-page .pdl-hero__copy{gap:.55rem}
+.pdl-page .pdl-hero__copy h1{font-size:clamp(1.45rem,2.6vw,1.95rem);line-height:1.18}
+.pdl-page .pdl-price{padding:.65rem .8rem}
+.pdl-page .pdl-price strong{font-size:clamp(1.7rem,3.2vw,2.2rem)}
+.pdl-page .pdl-calc{padding:.6rem .8rem}
+.pdl-page .pdl-actions button{min-height:44px}
+.pdl-page .pdl-hero__visual{max-height:300px;padding:.7rem}
+.pdl-zoom{min-height:170px;max-height:240px}
+.pdl-zoom img{max-height:225px}
+.pdl-noimage{gap:.45rem;padding:.4rem .2rem;width:100%}
+.pdl-noimage .pc-cat-ph{width:84px;height:84px}
+.pdl-noimage p{font-size:.8rem}
+.pdl-noimage__offers{list-style:none;margin:.15rem 0 0;padding:0;width:100%;display:flex;flex-direction:column;gap:.3rem}
+.pdl-noimage__offers li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.42rem .6rem;border-radius:10px;background:var(--pdl-surface-2);font-size:.8rem;min-width:0}
+.pdl-noimage__offers li>*:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdl-noimage__offers b{font-variant-numeric:tabular-nums;flex:none}
+@media (max-width:767px){
+  .pdl-page .pdl-hero__grid{grid-template-columns:1fr}
+  .pdl-page .pdl-hero__visual{max-height:260px}
+  .pdl-page .pdl-hero__copy h1{font-size:1.4rem}
+}
