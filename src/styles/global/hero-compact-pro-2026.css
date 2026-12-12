@@ -172,3 +172,24 @@ html:root body .ph-offer__actions .pca-btn { width: 34px !important; height: 34p
     .sector-product-card__media, .pdl-rail__thumb) img { padding: 12px !important; }
   html:root body .ph-offer__media .ph-thumb img { padding: 18px 14px 12px !important; }
 }
+
+/* Causa da faixa sem imagem (prints Vanderley/Rebouças): o ::after de
+   PublicExperiencePolish cobria a foto com degradê opaco da superfície
+   (92%) e o véu com blur apagava o resto — sobrava só degradê liso.
+   Agora a imagem hero fotográfica por tipo de loja aparece de verdade,
+   com véu açaí só onde está o texto e a foto aberta à direita. */
+html:root body .store-pro-hero::before,
+html:root body .store-pro-hero::after { content: none !important; display: none !important; }
+html:root body .store-pro-hero { isolation: isolate !important; }
+html:root body .store-pro-hero__overlay {
+  z-index: 0 !important;
+  background: linear-gradient(100deg, rgb(30 16 46 / 88%) 0%, rgb(30 16 46 / 66%) 40%, rgb(30 16 46 / 18%) 70%, rgb(30 16 46 / 0%) 100%) !important;
+}
+html:root body .store-pro-hero__content { position: relative !important; z-index: 1 !important; }
+html:root body .store-pro-favorite { z-index: 2 !important; }
+html:root body .store-pro-hero--sector { background-position: center 42% !important; }
+@media (max-width: 767px) {
+  html:root body .store-pro-hero__overlay {
+    background: linear-gradient(100deg, rgb(30 16 46 / 90%) 0%, rgb(30 16 46 / 72%) 55%, rgb(30 16 46 / 28%) 100%) !important;
+  }
+}
