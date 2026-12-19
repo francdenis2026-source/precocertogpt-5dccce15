@@ -70,27 +70,43 @@ export function buildRecentUpdates(products: Product[], stores: StoreRow[], limi
   }
 
   // Uma atualização por loja (a mais recente), para que uma rede com muitos
-  // registros não ocupe todo o destaque.
+  // registros não ocupe todo o destaque. Toda nota recebida conta, mesmo
+  // quando os preços são novos na loja ou foram só reconferidos sem mudança:
+  // descartar esses grupos escondia a atualização mais recente da loja.
   const latestByStore = new Map<string, UpdateGroup>();
   for (const group of groups.values()) {
-    if (!changedOf(group).length) continue;
+    if (!group.changes.length) continue;
     const current = latestByStore.get(group.store);
-    if (!current || group.day > current.day || (group.day === current.day && changedOf(group).length > changedOf(current).length)) {
+    if (!current || group.day > current.day || (group.day === current.day && group.changes.length > current.changes.length)) {
       latestByStore.set(group.store, group);
     }
   }
   return [...latestByStore.values()]
-    .sort((a, b) => b.day.localeCompare(a.day) || changedOf(b).length - changedOf(a).length)
+    .sort((a, b) => b.day.localeCompare(a.day) || b.changes.length - a.changes.length)
     .slice(0, limit);
 }
 
-// Só conta como atualização o que mudou de preço; registros sem mudança não aparecem.
-const changedOf = (group: UpdateGroup) =>
-  group.changes.filter(change => change.previous !== undefined && change.previous !== change.value);
+// Preço que mudou de valor em relação ao registro anterior da mesma loja.
+const hasVariation = (change: Change) =>
+  change.previous !== undefined && change.previous !== change.value;
+
+// Itens do cartão: primeiro os que mudaram de preço, depois os demais
+// conferidos na nota, em ordem alfabética dentro de cada grupo.
+const shownOf = (group: UpdateGroup) =>
+  [...group.changes].sort((a, b) =>
+    Number(hasVariation(b)) - Number(hasVariation(a)) || a.name.localeCompare(b.name, "pt-BR"));
 
 const plural = (n: number, one: string, many: string) => `${integer.format(n)} ${n === 1 ? one : many}`;
 
 function Variation({ change }: { change: Change }) {
+  if (!hasVariation(change)) {
+    return (
+      <span className="ph-update__price">
+        <b>{money.format(change.value)}</b>
+        <small>preço conferido</small>
+      </span>
+    );
+  }
   const previous = change.previous ?? change.value;
   const delta = (change.value - previous) / previous;
   const up = delta > 0;
@@ -117,14 +133,13 @@ export function RecentUpdates({ products, stores }: { products: Product[]; store
       <header className="ph-section__head">
         <div>
           <h2 id="ph-updates-title">Últimas atualizações</h2>
-          <p>Preços que mudaram na última nota de cada loja.</p>
+          <p>Preços conferidos na última nota de cada loja.</p>
         </div>
       </header>
       <ul className="ph-updates">
         {groups.map(group => {
-          const changed = changedOf(group);
-          const shown = changed.slice(0, 3);
-          const rest = changed.length - shown.length;
+          const shown = shownOf(group).slice(0, 3);
+          const rest = group.changes.length - shown.length;
           return (
             <li key={group.key} className="ph-update">
               <header className="ph-update__head">
@@ -132,7 +147,7 @@ export function RecentUpdates({ products, stores }: { products: Product[]; store
                 <div className="ph-update__who">
                   <strong><StoreNameLink name={readableName(group.store)} slug={group.storeSlug} id={group.storeId} /></strong>
                   <small>
-                    {plural(changed.length, "preço novo", "preços novos")}
+                    {plural(group.changes.length, "preço conferido", "preços conferidos")}
                     {group.total ? ` de ${plural(group.total, "produto", "produtos")}` : ""}
                   </small>
                 </div>
@@ -146,7 +161,7 @@ export function RecentUpdates({ products, stores }: { products: Product[]; store
                   </li>
                 ))}
               </ul>
-              {rest > 0 && <p className="ph-update__more">e mais {plural(rest, "produto", "produtos")} com preço novo</p>}
+              {rest > 0 && <p className="ph-update__more">e mais {plural(rest, "produto", "produtos")} com preço conferido</p>}
             </li>
           );
         })}
