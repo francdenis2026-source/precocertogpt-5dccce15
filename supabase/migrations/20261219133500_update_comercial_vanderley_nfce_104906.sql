@@ -1,12 +1,14 @@
 -- Comercial Vanderley (F V F da Silva) - NFC-e 104906 de 19/12/2026
 -- Idempotente: cria produtos ausentes e atualiza só o preço mais recente da loja,
 -- guardando o valor anterior em previous_value quando o preço muda.
+-- Preços já inseridos direto no Supabase em 19/12/2026 (12 preços, 4 produtos novos);
+-- esta migration reaplicada não duplica. O catchup usa o cadastro existente
+-- dajuda-catchup-400g, que já tinha preço no Comercial Central.
 
 insert into public.products (name, brand, category, size, unit, slug)
 select v.name, v.brand, v.category, v.size, v.unit, v.slug
 from (values
   ('Refrigerante Biti Cola Zero PET 2L', 'Biti', 'bebidas', '2l', 'un', 'refrigerante-biti-cola-zero-pet-2l'),
-  ('Catchup D''Ajuda Tradicional PET 400g', 'D''Ajuda', 'mercearia', '400g', 'un', 'catchup-dajuda-tradicional-pet-400g'),
   ('Sardinha Gomes da Costa com Óleo 125g', 'Gomes da Costa', 'mercearia', '125g', 'un', 'sardinha-gomes-da-costa-com-oleo-125g'),
   ('Mortadela Defumada Seara Disfri (Kg)', 'Seara', 'acougue', 'kg', 'kg', 'mortadela-defumada-seara-disfri-kg'),
   ('Queijo Mussarela Italac Fatiado 150g', 'Italac', 'laticinios', '150g', 'un', 'queijo-mussarela-italac-fatiado-150g'),
@@ -22,7 +24,7 @@ with desired(slug, value) as (
     ('lamen-nissin-galinha-85g', 3),
     ('refrigerante-biti-cola-zero-pet-2l', 5),
     ('feijoada-anglo-430g', 15),
-    ('catchup-dajuda-tradicional-pet-400g', 9),
+    ('dajuda-catchup-400g', 9),
     ('sardinha-gomes-da-costa-com-oleo-125g', 8),
     ('mortadela-defumada-seara-disfri-kg', 44.99),
     ('queijo-mussarela-italac-fatiado-150g', 10),
