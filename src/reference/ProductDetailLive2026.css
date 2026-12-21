@@ -437,6 +437,11 @@
 .pdl-history__periods{display:flex;gap:.3rem;flex-wrap:wrap}
 .pdl-history__periods button{min-height:34px;padding:0 .7rem;border-radius:999px;border:1px solid var(--pdl-border);background:var(--pdl-surface-2);color:var(--pdl-muted);font-size:.78rem;font-weight:650;cursor:pointer}
 .pdl-history__periods button[aria-pressed="true"]{background:var(--pdl-accent-strong);border-color:transparent;color:#fff}
+.pdl-history__stores{display:flex;gap:.35rem;overflow-x:auto;margin:0 0 .7rem;padding-bottom:.15rem;scrollbar-width:thin}
+.pdl-history__stores button{display:inline-flex;align-items:center;gap:.35rem;flex:none;min-height:34px;padding:0 .75rem;border-radius:999px;border:1px solid var(--pdl-border);background:var(--pdl-surface);color:var(--pdl-muted);font-size:.78rem;font-weight:650;cursor:pointer;white-space:nowrap}
+.pdl-history__stores button svg{width:14px;height:14px}
+.pdl-history__stores button[aria-pressed="true"]{border-color:var(--pdl-accent);color:var(--pdl-accent-strong);background:var(--pdl-surface-2)}
+.pdl-history__stores button:focus-visible,.pdl-history__periods button:focus-visible{outline:2px solid var(--pdl-accent);outline-offset:2px}
 .pdl-history__trend{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;margin:0 0 .5rem;font-size:.9rem;font-weight:650;color:var(--pdl-text)}
 .pdl-history__trend svg{width:17px;height:17px}
 .pdl-history__trend.is-up{color:#b45309}
@@ -462,5 +467,6 @@
 @media (max-width:767px){
   .pdl-page .pdl-history__chart{max-height:190px}
   .pdl-history__axis{font-size:12px}
-  .pdl-history__periods button{min-height:38px}
+  .pdl-history__tooltip{position:static;max-width:none;margin-top:.4rem;box-shadow:none;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:.15rem .6rem}
+  .pdl-history__periods button,.pdl-history__stores button{min-height:38px}
 }

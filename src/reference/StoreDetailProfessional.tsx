@@ -439,7 +439,7 @@ export function StoreDetailProfessional() {
           {shownProducts.map(product => {
             const brandKnown = cleanBrand(product.brand) !== "Marca não informada";
             const change = priceChange(product.minPrice, product.previousPrice, product.capturedAt);
-            return <Link key={product.id} to={`/produto/${product.slug || product.id}`} className={change ? `has-price-${change.dir}` : undefined}>
+            return <Link key={product.id} to={`/produto/${product.slug || product.id}?oferta=${encodeURIComponent(String(store.id))}`} className={change ? `has-price-${change.dir}` : undefined}>
           <div className="store-pro-product-image"><ProductImage product={product} /><PriceChangeRibbon current={product.minPrice} previous={product.previousPrice} capturedAt={product.capturedAt} /><ProductCardActions product={product} className="pca-row--overlay-left" showFavorite={false} showCart={false} /></div>
           <small className="store-pro-category">{humanizeCategory(product.category)}</small>
           <strong>{properCaseIfShouting(product.name)}</strong>

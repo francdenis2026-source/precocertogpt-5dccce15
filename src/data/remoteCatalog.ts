@@ -117,6 +117,37 @@ function effectivePrice(row: PriceRow, now = Date.now()) {
   };
 }
 
+/**
+ * Histórico de preços por estabelecimento. A tabela `prices` guarda uma linha
+ * por coleta; quando a coleta mais antiga de uma loja ainda traz
+ * `previous_value`, esse preço anterior entra como primeiro ponto (marcado
+ * `previous`), para o gráfico já mostrar a oscilação desde a primeira nota.
+ */
+export function buildPriceHistory(rows: PriceRow[], storesById: Map<string, EstablishmentRow>) {
+  const points: NonNullable<Product["price_history"]> = [];
+  const byStore = new Map<string, PriceRow[]>();
+  rows.forEach(row => {
+    const key = String(row.establishment_id);
+    const list = byStore.get(key);
+    if (list) list.push(row);
+    else byStore.set(key, [row]);
+  });
+  byStore.forEach((storeRows, storeId) => {
+    const name = storesById.get(storeId)?.name || undefined;
+    const sorted = storeRows
+      .filter(row => Number.isFinite(toNumber(row.value)) && row.captured_at)
+      .sort((a, b) => (Date.parse(a.captured_at!) || 0) - (Date.parse(b.captured_at!) || 0));
+    const first = sorted[0];
+    if (!first) return;
+    const before = toNumber(first.previous_value);
+    if (Number.isFinite(before) && before > 0 && Math.abs(before - toNumber(first.value)) >= 0.005) {
+      points.push({ date: first.captured_at!, value: before, establishment: name, establishmentId: storeId, previous: true });
+    }
+    sorted.forEach(row => points.push({ date: row.captured_at!, value: toNumber(row.value), establishment: name, establishmentId: storeId }));
+  });
+  return points;
+}
+
 export type CatalogSource = "supabase" | "local";
 
 export type CatalogResult = CatalogPayload & { source: CatalogSource; error?: string };
@@ -522,10 +553,7 @@ async function loadCatalog(query = ""): Promise<CatalogResult> {
               promo: offerEffective.promo,
             };
           }).sort((a, b) => a.value - b.value),
-          price_history: rows
-            .map(row => ({ date: row.captured_at || new Date().toISOString(), value: toNumber(row.value), establishment: storesById.get(String(row.establishment_id))?.name || undefined }))
-            .filter(item => Number.isFinite(item.value))
-            .sort((a, b) => Date.parse(a.date) - Date.parse(b.date)),
+          price_history: buildPriceHistory(rows, storesById),
         };
       })
       .filter((product): product is Product => product !== null)

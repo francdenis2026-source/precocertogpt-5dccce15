@@ -68,6 +68,9 @@ export function ProductDetailLive2026() {
   const [imageFailed, setImageFailed] = useState(false);
   const [historyPeriod, setHistoryPeriod] = useState<"all" | "30" | "90" | "180">("all");
   const [activeHistory, setActiveHistory] = useState<number | null>(null);
+  const [historyStore, setHistoryStore] = useState<string>("");
+  const offerParam = searchParams.get("oferta");
+  useEffect(() => { setHistoryStore(""); setActiveHistory(null); }, [offerParam, identifier]);
 
   const loadCatalog = useCallback(async (force = false) => {
     if (force) setSyncing(true);
@@ -307,9 +310,40 @@ export function ProductDetailLive2026() {
     product.capturedAt,
   );
   const imageSource = imageFailed ? undefined : resolveProductImage(basketTarget);
-  const historyPoints = [...(product.price_history || [])]
-    .filter(point => Number.isFinite(point.value) && point.value > 0 && point.date)
-    .sort((a, b) => a.date.localeCompare(b.date))
+  /**
+   * Histórico por estabelecimento: o gráfico mostra uma loja por vez (a da
+   * oferta aberta, ex. vindo da página da loja com ?oferta=), para a linha
+   * representar a oscilação real do preço naquele lugar e não a mistura de
+   * lojas diferentes. Inclui os cadastros equivalentes que formam as ofertas.
+   */
+  const historySource = (() => {
+    const seen = new Set<string>();
+    const all: NonNullable<Product["price_history"]> = [];
+    [product, displayedProduct, ...storeOffers.map(offer => catalog?.products.find(item => String(item.id) === String(offer.productId)))]
+      .forEach(item => {
+        if (!item || seen.has(String(item.id))) return;
+        seen.add(String(item.id));
+        all.push(...(item.price_history || []));
+      });
+    return all.filter(point => Number.isFinite(point.value) && point.value > 0 && point.date);
+  })();
+  const historyStores = Array.from(historySource.reduce((map, point) => {
+    const id = String(point.establishmentId || point.establishment || "");
+    if (!id) return map;
+    const entry = map.get(id) || { id, name: point.establishment || "Estabelecimento", count: 0 };
+    entry.count += 1;
+    map.set(id, entry);
+    return map;
+  }, new Map<string, { id: string; name: string; count: number }>()).values())
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "pt-BR"));
+  const defaultHistoryStore = String(displayed?.establishmentId ?? product.establishmentId ?? "");
+  const historyStoreId = [historyStore, defaultHistoryStore].find(id => id && historyStores.some(store => store.id === id))
+    || historyStores[0]?.id || "";
+  const historyStoreName = historyStores.find(store => store.id === historyStoreId)?.name
+    || displayed?.establishment || product.establishment;
+  const historyPoints = historySource
+    .filter(point => !historyStoreId || String(point.establishmentId || point.establishment || "") === historyStoreId)
+    .sort((a, b) => a.date.localeCompare(b.date) || Number(Boolean(b.previous)) - Number(Boolean(a.previous)))
     .filter((point, index, all) => index === 0 || point.date !== all[index - 1].date || point.value !== all[index - 1].value);
   /**
    * Outros produtos da loja vencedora: TODOS os produtos que ela vende
@@ -551,7 +585,7 @@ export function ProductDetailLive2026() {
 
             <section className="pdl-card pdl-history" aria-labelledby="pdl-history-title">
               <header>
-                <div><small>HISTÓRICO</small><h2 id="pdl-history-title"><History aria-hidden="true" /> Como o preço se moveu</h2></div>
+                <div><small>HISTÓRICO{historyStoreName ? ` · ${historyStoreName.toLocaleUpperCase("pt-BR")}` : ""}</small><h2 id="pdl-history-title"><History aria-hidden="true" /> Como o preço se moveu{historyStoreName ? " nesta loja" : ""}</h2></div>
                 {historyPoints.length >= 2 && (
                   <div className="pdl-history__periods" role="group" aria-label="Período do histórico">
                     {([["30", "30 dias"], ["90", "90 dias"], ["180", "6 meses"], ["all", "Tudo"]] as const).map(([value, label]) => (
@@ -561,6 +595,16 @@ export function ProductDetailLive2026() {
                   </div>
                 )}
               </header>
+              {historyStores.length > 1 && (
+                <div className="pdl-history__stores" role="group" aria-label="Estabelecimento do histórico">
+                  {historyStores.map(store => (
+                    <button key={store.id} type="button" aria-pressed={historyStoreId === store.id}
+                      onClick={() => { setHistoryStore(store.id); setActiveHistory(null); }}>
+                      <Store aria-hidden="true" />{store.name}
+                    </button>
+                  ))}
+                </div>
+              )}
               {historyPoints.length >= 2 ? (() => {
                 const cutoff = historyPeriod === "all" ? 0 : Date.now() - Number(historyPeriod) * 24 * 60 * 60 * 1000;
                 const points = historyPoints.filter(point => Date.parse(point.date) >= cutoff);
@@ -591,7 +635,7 @@ export function ProductDetailLive2026() {
                       {change > 0 ? <TrendingUp aria-hidden="true" /> : change < 0 ? <TrendingDown aria-hidden="true" /> : <History aria-hidden="true" />}
                       {change === 0
                         ? `Preço estável em ${brl.format(last.value)} no período`
-                        : `${change > 0 ? "Subiu" : "Baixou"} ${brl.format(Math.abs(change))} (${Math.abs(changePct).toFixed(1).replace(".", ",")}%) de ${formatDate(first.date)} a ${formatDate(last.date)}`}
+                        : `${change > 0 ? "Subiu" : "Baixou"} ${brl.format(Math.abs(change))} (${Math.abs(changePct).toFixed(1).replace(".", ",")}%) ${first.previous ? "desde o preço anterior" : `de ${formatDate(first.date)}`} até ${formatDate(last.date)}`}
                       <span>menor {brl.format(min)} · maior {brl.format(max)} · atual {brl.format(last.value)}</span>
                     </p>
                     <div className="pdl-history__wrap">
@@ -615,7 +659,7 @@ export function ProductDetailLive2026() {
                           <g key={`${c.date}-${c.value}-${c.i}`}>
                             <circle cx={c.cx} cy={c.cy} r="14" fill="transparent" className="pdl-history__hit"
                               onMouseEnter={() => setActiveHistory(c.i)} onClick={() => setActiveHistory(c.i)}>
-                              <title>{`${formatDate(c.date)} · ${brl.format(c.value)}${c.establishment ? ` · ${c.establishment}` : ""}`}</title>
+                              <title>{`${c.previous ? `Antes de ${formatDate(c.date)}` : formatDate(c.date)} · ${brl.format(c.value)}${c.establishment ? ` · ${c.establishment}` : ""}`}</title>
                             </circle>
                             <circle cx={c.cx} cy={c.cy} r={active.i === c.i ? 6 : 4}
                               className={`pdl-history__dot${c.value === min ? " is-min" : ""}${c.value === max ? " is-max" : ""}${active.i === c.i ? " is-active" : ""}`} />
@@ -623,13 +667,13 @@ export function ProductDetailLive2026() {
                         ))}
                         {xLabels.map(i => (
                           <text key={i} x={x(i)} y={H - 8} textAnchor={i === 0 ? "start" : i === shown.length - 1 ? "end" : "middle"} className="pdl-history__axis">
-                            {formatDate(shown[i].date)}
+                            {shown[i].previous ? "Anterior" : formatDate(shown[i].date)}
                           </text>
                         ))}
                       </svg>
                       <div className="pdl-history__tooltip" role="status">
                         <b>{brl.format(active.value)}</b>
-                        <span>{formatDate(active.date)}{active.establishment ? ` · ${active.establishment}` : ""}</span>
+                        <span>{active.previous ? `Preço anterior a ${formatDate(active.date)}` : formatDate(active.date)}{active.establishment ? ` · ${active.establishment}` : ""}</span>
                         {prev && activeChange !== 0 && (
                           <em className={activeChange > 0 ? "is-up" : "is-down"}>
                             {activeChange > 0 ? "▲" : "▼"} {brl.format(Math.abs(activeChange))} vs. registro anterior
@@ -641,7 +685,7 @@ export function ProductDetailLive2026() {
                     </div>
                     <ul className="pdl-history__points">
                       {shown.slice(-5).map(point => (
-                        <li key={`${point.date}-${point.value}`}><span>{formatDate(point.date)}</span><b>{brl.format(point.value)}</b></li>
+                        <li key={`${point.date}-${point.value}-${point.previous ? "p" : "c"}`}><span>{point.previous ? "Anterior" : formatDate(point.date)}</span><b>{brl.format(point.value)}</b></li>
                       ))}
                     </ul>
                   </>

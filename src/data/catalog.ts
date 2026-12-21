@@ -48,7 +48,8 @@ export type Product = {
   createdAt?: string;
   source?: string;
   updated_at?: string;
-  price_history?: { date: string; value: number; establishment?: string }[];
+  /** Coletas em ordem cronológica por loja; `previous` = preço anterior à primeira coleta registrada. */
+  price_history?: { date: string; value: number; establishment?: string; establishmentId?: string; previous?: boolean }[];
   offers?: ProductOffer[];
 };
 
