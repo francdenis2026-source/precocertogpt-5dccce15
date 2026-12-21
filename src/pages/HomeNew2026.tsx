@@ -23,7 +23,8 @@ import {
   verifiedDatasetMetrics,
 } from "../data/catalog";
 import { fetchSectorCatalog, getCachedSectorCatalog } from "../data/sectorCatalog";
-import { buildFeatured, currentCycle, msUntilNextCycle } from "../data/featuredRotation";
+import { buildRecentShowcase } from "../data/featuredRotation";
+import { PriceChangeBadge } from "../components/catalog/PriceChangeBadge";
 import { hasProfessionalProductPhoto, resolveProductImage } from "../data/productImageResolver";
 import { getStoreLogoUrl } from "../data/storeLogos";
 import { freshnessText, priceFreshness } from "../lib/pricing";
@@ -212,6 +213,7 @@ function OfferCard({ product }: { product: Product }) {
           <strong>{brl.format(product.minPrice)}</strong>
           {saving > 0 && <del>{brl.format(product.maxPrice)}</del>}
         </span>
+        <PriceChangeBadge current={product.minPrice} previous={product.previousPrice} capturedAt={product.capturedAt} promo={product.promo} />
         {saving > 0 && <span className="ph-offer__save"><TrendingDown aria-hidden="true" /> Economize {brl.format(saving)}</span>}
         <span className="ph-offer__foot">
           <span>{product.storeCount > 1 ? `Compare ${product.storeCount} lojas` : "1 loja"}</span>
@@ -226,7 +228,6 @@ export function HomeNew2026() {
   const [snapshot] = useState(getCachedSectorCatalog);
   const [catalog, setCatalog] = useState<CatalogPayload>(() => snapshot ?? { ...initialCatalog, metrics: verifiedDatasetMetrics });
   const [loading, setLoading] = useState(!snapshot);
-  const [cycle, setCycle] = useState(() => currentCycle());
   // Uma atualização que falha mantém o último catálogo visível, com aviso.
   const [syncFailed, setSyncFailed] = useState(false);
   const [syncNoticeDismissed, setSyncNoticeDismissed] = useState(false);
@@ -262,17 +263,10 @@ export function HomeNew2026() {
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => setCycle(currentCycle()), msUntilNextCycle() + 250);
-    return () => window.clearTimeout(timer);
-  }, [cycle]);
-
   const products = useMemo(() => catalog.products.filter(product => product.minPrice > 0), [catalog.products]);
-  // Vitrine prioriza produtos com foto própria; sem foto só entra se faltar opção.
-  const featured = useMemo(() => {
-    const withPhoto = products.filter(hasProfessionalProductPhoto);
-    return buildFeatured(withPhoto.length >= 8 ? withPhoto : products, cycle, 8);
-  }, [products, cycle]);
+  // Vitrine por novidade: cadastrados ou com preço atualizado mais
+  // recentemente primeiro (pedido do Franc, 21/12/2026).
+  const featured = useMemo(() => buildRecentShowcase(products, 8), [products]);
   const board = useMemo(
     () => products.filter(product => product.storeCount > 1 && spread(product) > 0 && hasProfessionalProductPhoto(product)).sort((a, b) => spread(b) - spread(a)).slice(0, 5),
     [products],
@@ -364,8 +358,8 @@ export function HomeNew2026() {
         <section className="ph-section ph-wrap" aria-labelledby="ph-offers-title">
           <header className="ph-section__head">
             <div>
-              <h2 id="ph-offers-title">Ofertas de hoje</h2>
-              <p>Seleção que muda ao longo do dia, sempre com o menor preço encontrado.</p>
+              <h2 id="ph-offers-title">Novidades e preços atualizados</h2>
+              <p>Produtos cadastrados ou com preço atualizado mais recentemente aparecem primeiro.</p>
             </div>
             <Link to="/buscar">Ver catálogo <ArrowRight aria-hidden="true" /></Link>
           </header>
@@ -377,7 +371,7 @@ export function HomeNew2026() {
               {guest && featured.length > FREE_OFFERS && (
                 <div className="ph-lock">
                   <div className="ph-offers ph-lock__content" inert aria-hidden="true">{featured.slice(FREE_OFFERS).map(product => <LockedOfferCard key={product.id} product={product} />)}</div>
-                  <LockVeil title="Veja todas as ofertas de hoje" text={`Crie sua conta grátis e desbloqueie o preço de mais ${featured.length - FREE_OFFERS} produtos, o comparativo entre as lojas e os favoritos.`} />
+                  <LockVeil title="Veja todas as novidades" text={`Crie sua conta grátis e desbloqueie o preço de mais ${featured.length - FREE_OFFERS} produtos, o comparativo entre as lojas e os favoritos.`} />
                 </div>
               )}
             </>

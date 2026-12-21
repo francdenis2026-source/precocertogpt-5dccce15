@@ -136,3 +136,46 @@ export function buildFeatured(products: Product[], cycle: number, size = 6) {
 
   return escolhidos;
 }
+
+const recencyDay = (iso?: string) => {
+  const at = iso ? Date.parse(iso) : NaN;
+  return Number.isFinite(at) ? new Date(at).toLocaleDateString("en-CA", { timeZone: "America/Rio_Branco" }) : "";
+};
+
+/** Data mais recente do produto: preço capturado ou cadastro no catálogo. */
+export const productRecency = (product: Product) => {
+  const captured = Date.parse(product.capturedAt);
+  const created = product.createdAt ? Date.parse(product.createdAt) : NaN;
+  return Math.max(Number.isFinite(captured) ? captured : 0, Number.isFinite(created) ? created : 0);
+};
+
+/**
+ * Vitrine da home por novidade: produtos cadastrados ou com preço atualizado
+ * mais recentemente vêm primeiro. Dentro do mesmo dia, sobe quem tem foto
+ * própria e quem teve o preço alterado, para a vitrine ficar bonita e útil.
+ */
+export function buildRecentShowcase(products: Product[], size = 8) {
+  const rank = (product: Product) => {
+    const changed = product.previousPrice !== undefined && Math.abs(product.previousPrice - product.minPrice) >= 0.005;
+    return (hasProfessionalProductPhoto(product) ? 0 : 2) + (changed ? 0 : 1);
+  };
+  const ordered = products
+    .filter((product) => product.minPrice > 0 && productRecency(product) > 0)
+    .map((product) => ({ product, day: recencyDay(new Date(productRecency(product)).toISOString()), rank: rank(product) }))
+    .sort((a, b) =>
+      b.day.localeCompare(a.day) ||
+      a.rank - b.rank ||
+      productRecency(b.product) - productRecency(a.product) ||
+      productKey(a.product).localeCompare(productKey(b.product), "pt-BR"));
+
+  const chosen: Product[] = [];
+  const seen = new Set<string>();
+  for (const { product } of ordered) {
+    if (chosen.length >= size) break;
+    const key = productKey(product);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    chosen.push(product);
+  }
+  return chosen;
+}
