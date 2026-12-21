@@ -36,3 +36,16 @@ html[data-theme="dark"] .ref-store-card .pc-store-updated small{color:#fcd34d}
 .store-pro-updated:disabled{cursor:default}
 .store-pro-updated:focus-visible{outline:2px solid #f5c542;outline-offset:3px}
 .store-pro-updated .pc-store-updated{font-size:.82rem;padding:6px 12px 6px 10px}
+
+/* Preço mantido: reconferido na última atualização, mesmo valor. */
+.pc-price-kept{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;font-size:.75rem;font-weight:800;white-space:nowrap;background:#e8eefc;color:#1d4ed8}
+.pc-change-ribbon.is-kept{background:#1d4ed8;color:#fff}
+.store-pro-grid>a>footer>.pc-price-kept{order:3;margin-right:auto}
+html[data-theme="dark"] .pc-price-kept{background:#1e2a4a;color:#bfd0ff}
+
+/* Visão em lista: miniatura pequena, então a faixa vira só o ícone e o
+   contorno vira uma barra lateral, sem riscar a linha inteira. */
+[data-view="list"] .pc-change-ribbon{left:4px;bottom:4px;padding:3px;border-radius:50%}
+[data-view="list"] .pc-change-ribbon__text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[data-view="list"] .has-price-up{outline:0;box-shadow:inset 4px 0 0 #f04438}
+[data-view="list"] .has-price-down{outline:0;box-shadow:inset 4px 0 0 #12b76a}

@@ -19,7 +19,7 @@ import { MinimalTopBar } from "./PublicChrome";
 import { useFavorites } from "../features/favorites/FavoritesProvider";
 import { useStoreFavorites } from "../features/favorites/StoreFavoritesProvider";
 import { PriceChangeBadge, PriceChangeRibbon, StoreUpdateBadge } from "../components/catalog/PriceChangeBadge";
-import { priceChange } from "../lib/priceChange";
+import { priceChange, priceKept } from "../lib/priceChange";
 import { buildStoreUpdates, isRecentUpdate } from "../lib/storeUpdates";
 import { usePriceVisibility } from "../hooks/usePriceVisibility";
 import { ProductCardActions } from "../components/catalog/ProductCardActions";
@@ -33,6 +33,10 @@ import "./StoreSectorHero.css";
 import { CatalogDateTag } from "../components/catalog/UpdatedTag";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Ordem "atualização": alterados, depois mantidos, depois o resto.
+const updateRank = (product: { minPrice: number; previousPrice?: number; capturedAt: string }) =>
+  priceChange(product.minPrice, product.previousPrice, product.capturedAt) ? 0 : priceKept(product.minPrice, product.previousPrice, product.capturedAt) ? 1 : 2;
 
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const FREE_PREVIEW_LIMIT = 4;
@@ -221,6 +225,7 @@ export function StoreDetailProfessional() {
     return isRecentUpdate(update) ? update : undefined;
   }, [allProducts, store]);
   const changedCount = useMemo(() => allProducts.filter(product => priceChange(product.minPrice, product.previousPrice, product.capturedAt)).length, [allProducts]);
+  const keptCount = useMemo(() => allProducts.filter(product => priceKept(product.minPrice, product.previousPrice, product.capturedAt)).length, [allProducts]);
 
   const specialties = useMemo(() => {
     const counts = new Map<string, number>();
@@ -256,7 +261,7 @@ export function StoreDetailProfessional() {
     return [...filtered].sort((a, b) => {
       if (sort === "price-asc") return a.minPrice - b.minPrice || a.name.localeCompare(b.name, "pt-BR");
       if (sort === "price-desc") return b.minPrice - a.minPrice || a.name.localeCompare(b.name, "pt-BR");
-      if (sort === "changed") return Number(Boolean(priceChange(b.minPrice, b.previousPrice, b.capturedAt))) - Number(Boolean(priceChange(a.minPrice, a.previousPrice, a.capturedAt))) || a.name.localeCompare(b.name, "pt-BR");
+      if (sort === "changed") return updateRank(a) - updateRank(b) || a.name.localeCompare(b.name, "pt-BR");
       return a.name.localeCompare(b.name, "pt-BR");
     });
   }, [allProducts, query, category, sort]);
@@ -391,7 +396,7 @@ export function StoreDetailProfessional() {
               <small>{allProducts.length || store.products} produtos · {lastUpdatedLabel ? `atualizado em ${lastUpdatedLabel}` : "dados locais organizados"}</small>
             </span>
           </div>
-          {storeUpdate && <button type="button" className="store-pro-updated" onClick={() => { setSort("changed"); document.getElementById("store-catalog-title")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} disabled={!storeUpdate.changed} aria-label={storeUpdate.changed ? "Ver produtos com preço alterado" : undefined}>
+          {storeUpdate && <button type="button" className="store-pro-updated" onClick={() => { setSort("changed"); document.getElementById("store-catalog-title")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} disabled={!storeUpdate.changed && !storeUpdate.kept} aria-label={storeUpdate.changed || storeUpdate.kept ? "Ver produtos da última atualização" : undefined}>
             <StoreUpdateBadge update={storeUpdate} />
           </button>}
         </div>
@@ -431,7 +436,7 @@ export function StoreDetailProfessional() {
         <div className="store-pro-toolbar">
           <label className="store-pro-search"><Search /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Ex.: refresco, Brassuk, leite em pó…" aria-label="Buscar no catálogo do estabelecimento" /></label>
           <label className="store-pro-select"><SlidersHorizontal /><select value={category} onChange={event => setCategory(event.target.value)} aria-label="Filtrar por categoria">{categories.map(item => <option key={item} value={item}>{item === "Todos" ? item : humanizeCategory(item)}</option>)}</select></label>
-          <label className="store-pro-select"><select value={sort} onChange={event => setSort(event.target.value as typeof sort)} aria-label="Ordenar produtos"><option value="name">Ordenar: A-Z</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option>{changedCount > 0 && <option value="changed">Preço alterado primeiro ({changedCount})</option>}</select></label>
+          <label className="store-pro-select"><select value={sort} onChange={event => setSort(event.target.value as typeof sort)} aria-label="Ordenar produtos"><option value="name">Ordenar: A-Z</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option>{(changedCount > 0 || keptCount > 0) && <option value="changed">Última atualização primeiro ({changedCount} alterados · {keptCount} mantidos)</option>}</select></label>
           <CatalogViewToggle value={catalogView} onChange={setCatalogView} className="store-pro-view" />
         </div>
 

@@ -1,6 +1,6 @@
-import { Tag, TrendingDown, TrendingUp } from "lucide-react";
+import { Equal, Tag, TrendingDown, TrendingUp } from "lucide-react";
 import type { PricePromo } from "../../data/catalog";
-import { priceChange } from "../../lib/priceChange";
+import { priceChange, priceKept } from "../../lib/priceChange";
 import type { StoreUpdate } from "../../lib/storeUpdates";
 import "./PriceChange.css";
 
@@ -34,7 +34,7 @@ export function PriceChangeBadge({ current, previous, capturedAt, promo }: {
   // Promoção e alteração aparecem juntas: todo produto que mudou de preço
   // precisa da indicação, mesmo quando também está em promoção.
   if (promo && !change) return <PromoBadge promo={promo} />;
-  if (!change) return null;
+  if (!change) return priceKept(current, previous, capturedAt) ? <PriceKeptBadge previous={previous!} /> : null;
   if (promo) return <span className="pc-badge-pair"><PromoBadge promo={promo} /><PriceChangeBadge current={current} previous={previous} capturedAt={capturedAt} /></span>;
   const up = change.dir === "up";
   const Icon = up ? TrendingUp : TrendingDown;
@@ -53,18 +53,36 @@ export function PriceChangeBadge({ current, previous, capturedAt, promo }: {
   );
 }
 
+/** Preço reconferido na última atualização e igual ao anterior. */
+export function PriceKeptBadge({ previous }: { previous: number }) {
+  return (
+    <span className="pc-price-kept" title={`Mesmo valor da atualização anterior (${brl.format(previous)})`}>
+      <Equal aria-hidden="true" width={12} height={12} />
+      Preço mantido
+    </span>
+  );
+}
+
 /** Faixa no canto da foto do produto, para a alteração saltar aos olhos na grade. */
 export function PriceChangeRibbon({ current, previous, capturedAt }: {
   current?: number; previous?: number; capturedAt?: string | null;
 }) {
   const change = priceChange(current, previous, capturedAt);
-  if (!change) return null;
+  if (!change) {
+    if (!priceKept(current, previous, capturedAt)) return null;
+    return (
+      <span className="pc-change-ribbon is-kept" title={`Mesmo valor da atualização anterior (${brl.format(previous!)})`}>
+        <Equal aria-hidden="true" />
+        <span className="pc-change-ribbon__text">Preço mantido</span>
+      </span>
+    );
+  }
   const up = change.dir === "up";
   const Icon = up ? TrendingUp : TrendingDown;
   return (
     <span className={`pc-change-ribbon ${up ? "is-up" : "is-down"}`} title={`Preço anterior: ${brl.format(previous!)}`}>
       <Icon aria-hidden="true" />
-      {up ? "Preço subiu" : "Preço baixou"}
+      <span className="pc-change-ribbon__text">{up ? "Preço subiu" : "Preço baixou"}</span>
     </span>
   );
 }
@@ -72,12 +90,15 @@ export function PriceChangeRibbon({ current, previous, capturedAt }: {
 /** Selo de loja com preços atualizados recentemente. */
 export function StoreUpdateBadge({ update, className = "" }: { update: StoreUpdate; className?: string }) {
   const date = shortDate.format(new Date(update.lastAt));
-  const changed = update.changed === 1 ? "1 preço alterado" : `${update.changed} preços alterados`;
+  const details = [
+    update.changed ? (update.changed === 1 ? "1 alterado" : `${update.changed} alterados`) : "",
+    update.kept ? (update.kept === 1 ? "1 mantido" : `${update.kept} mantidos`) : "",
+  ].filter(Boolean).join(" · ");
   return (
     <span className={`pc-store-updated ${className}`.trim()}>
       <i className="pc-store-updated__dot" aria-hidden="true" />
       <b>Preços atualizados em {date}</b>
-      {update.changed > 0 && <small>{changed}</small>}
+      {details && <small>{details}</small>}
     </span>
   );
 }

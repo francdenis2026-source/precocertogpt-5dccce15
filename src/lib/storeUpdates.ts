@@ -1,5 +1,5 @@
 import type { Product, ProductOffer } from "../data/catalog";
-import { priceChange, RECENT_DAYS } from "./priceChange";
+import { priceChange, priceKept, RECENT_DAYS } from "./priceChange";
 
 /** Resumo da atualização de preços mais recente de uma loja. */
 export type StoreUpdate = {
@@ -9,6 +9,8 @@ export type StoreUpdate = {
   changed: number;
   up: number;
   down: number;
+  /** Preços reconferidos recentemente com o mesmo valor anterior. */
+  kept: number;
 };
 
 type OfferLike = Pick<ProductOffer, "establishmentId" | "value" | "capturedAt" | "previousPrice">;
@@ -27,7 +29,7 @@ export function buildStoreUpdates(products: Product[]): Map<string, StoreUpdate>
       const key = String(offer.establishmentId);
       let entry = byStore.get(key);
       if (!entry) {
-        entry = { lastAt: offer.capturedAt, changed: 0, up: 0, down: 0 };
+        entry = { lastAt: offer.capturedAt, changed: 0, up: 0, down: 0, kept: 0 };
         byStore.set(key, entry);
       }
       if (Date.parse(offer.capturedAt) > Date.parse(entry.lastAt)) entry.lastAt = offer.capturedAt;
@@ -35,6 +37,8 @@ export function buildStoreUpdates(products: Product[]): Map<string, StoreUpdate>
       if (change) {
         entry.changed += 1;
         entry[change.dir] += 1;
+      } else if (priceKept(offer.value, offer.previousPrice, offer.capturedAt)) {
+        entry.kept += 1;
       }
     }
   }

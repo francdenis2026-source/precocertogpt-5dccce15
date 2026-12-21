@@ -16,7 +16,7 @@ describe("buildStoreUpdates", () => {
       product("b", [{ store: "v", value: 5, previous: 4, at: now }]),
       product("c", [{ store: "v", value: 7, previous: 7, at: now }]),
     ]);
-    expect(updates.get("v")).toMatchObject({ changed: 2, up: 1, down: 1, lastAt: now });
+    expect(updates.get("v")).toMatchObject({ changed: 2, up: 1, down: 1, kept: 1, lastAt: now });
     expect(updates.get("x")).toMatchObject({ changed: 0 });
     expect(isRecentUpdate(updates.get("v"))).toBe(true);
     expect(isRecentUpdate(updates.get("x"))).toBe(false);
