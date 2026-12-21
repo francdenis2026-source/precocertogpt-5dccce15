@@ -18,6 +18,9 @@ import { marketplaceSectors } from "./MarketplaceSectors";
 import { MinimalTopBar } from "./PublicChrome";
 import { useFavorites } from "../features/favorites/FavoritesProvider";
 import { useStoreFavorites } from "../features/favorites/StoreFavoritesProvider";
+import { PriceChangeBadge, PriceChangeRibbon, StoreUpdateBadge } from "../components/catalog/PriceChangeBadge";
+import { priceChange } from "../lib/priceChange";
+import { buildStoreUpdates, isRecentUpdate } from "../lib/storeUpdates";
 import { usePriceVisibility } from "../hooks/usePriceVisibility";
 import { ProductCardActions } from "../components/catalog/ProductCardActions";
 import { CategoryPlaceholder } from "../components/catalog/CategoryPlaceholder";
@@ -121,7 +124,7 @@ export function StoreDetailProfessional() {
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Todos");
-  const [sort, setSort] = useState<"name" | "price-asc" | "price-desc">("name");
+  const [sort, setSort] = useState<"name" | "price-asc" | "price-desc" | "changed">("name");
   const [page, setPage] = useState(1);
   const [logoFailed, setLogoFailed] = useState(false);
   const pageRef = useRef<HTMLDivElement>(null);
@@ -194,7 +197,9 @@ export function StoreDetailProfessional() {
     // Na página da loja o preço mostrado é o DESTA loja, não o menor da cidade.
     return catalog.products.flatMap(item => {
       const own = item.offers?.find(offer => String(offer.establishmentId) === String(store.id));
-      if (own) return [{ ...item, minPrice: own.value, capturedAt: own.capturedAt || item.capturedAt }];
+      // Preço anterior e promoção também são os desta loja: antes o anterior
+      // vinha da loja mais barata e a alteração daqui não aparecia.
+      if (own) return [{ ...item, minPrice: own.value, capturedAt: own.capturedAt || item.capturedAt, previousPrice: own.previousPrice, promo: own.promo }];
       return String(item.establishmentId) === String(store.id) ? [item] : [];
     });
   }, [catalog, store]);
@@ -208,6 +213,14 @@ export function StoreDetailProfessional() {
     const date = latest ? new Date(latest) : null;
     return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }) : null;
   }, [allProducts, catalog]);
+
+  // Destaque da loja quando recebeu preços nos últimos dias.
+  const storeUpdate = useMemo(() => {
+    if (!store) return undefined;
+    const update = buildStoreUpdates(allProducts.map(product => ({ ...product, offers: undefined, establishmentId: store.id }))).get(String(store.id));
+    return isRecentUpdate(update) ? update : undefined;
+  }, [allProducts, store]);
+  const changedCount = useMemo(() => allProducts.filter(product => priceChange(product.minPrice, product.previousPrice, product.capturedAt)).length, [allProducts]);
 
   const specialties = useMemo(() => {
     const counts = new Map<string, number>();
@@ -243,6 +256,7 @@ export function StoreDetailProfessional() {
     return [...filtered].sort((a, b) => {
       if (sort === "price-asc") return a.minPrice - b.minPrice || a.name.localeCompare(b.name, "pt-BR");
       if (sort === "price-desc") return b.minPrice - a.minPrice || a.name.localeCompare(b.name, "pt-BR");
+      if (sort === "changed") return Number(Boolean(priceChange(b.minPrice, b.previousPrice, b.capturedAt))) - Number(Boolean(priceChange(a.minPrice, a.previousPrice, a.capturedAt))) || a.name.localeCompare(b.name, "pt-BR");
       return a.name.localeCompare(b.name, "pt-BR");
     });
   }, [allProducts, query, category, sort]);
@@ -377,6 +391,9 @@ export function StoreDetailProfessional() {
               <small>{allProducts.length || store.products} produtos · {lastUpdatedLabel ? `atualizado em ${lastUpdatedLabel}` : "dados locais organizados"}</small>
             </span>
           </div>
+          {storeUpdate && <button type="button" className="store-pro-updated" onClick={() => { setSort("changed"); document.getElementById("store-catalog-title")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} disabled={!storeUpdate.changed} aria-label={storeUpdate.changed ? "Ver produtos com preço alterado" : undefined}>
+            <StoreUpdateBadge update={storeUpdate} />
+          </button>}
         </div>
         {sector.id === "pharmacies" && <figure className="store-pro-pharmacy-photo">
           <img src={pharmacyHeroPhoto} alt="" width="1280" height="720" fetchPriority="high" />
@@ -414,15 +431,16 @@ export function StoreDetailProfessional() {
         <div className="store-pro-toolbar">
           <label className="store-pro-search"><Search /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Ex.: refresco, Brassuk, leite em pó…" aria-label="Buscar no catálogo do estabelecimento" /></label>
           <label className="store-pro-select"><SlidersHorizontal /><select value={category} onChange={event => setCategory(event.target.value)} aria-label="Filtrar por categoria">{categories.map(item => <option key={item} value={item}>{item === "Todos" ? item : humanizeCategory(item)}</option>)}</select></label>
-          <label className="store-pro-select"><select value={sort} onChange={event => setSort(event.target.value as typeof sort)} aria-label="Ordenar produtos"><option value="name">Ordenar: A-Z</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option></select></label>
+          <label className="store-pro-select"><select value={sort} onChange={event => setSort(event.target.value as typeof sort)} aria-label="Ordenar produtos"><option value="name">Ordenar: A-Z</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option>{changedCount > 0 && <option value="changed">Preço alterado primeiro ({changedCount})</option>}</select></label>
           <CatalogViewToggle value={catalogView} onChange={setCatalogView} className="store-pro-view" />
         </div>
 
         {visibleProducts.length ? <div className="ref-product-grid store-pro-grid" data-view={catalogView}>
           {shownProducts.map(product => {
             const brandKnown = cleanBrand(product.brand) !== "Marca não informada";
-            return <Link key={product.id} to={`/produto/${product.slug || product.id}`}>
-          <div className="store-pro-product-image"><ProductImage product={product} /><ProductCardActions product={product} className="pca-row--overlay-left" showFavorite={false} showCart={false} /></div>
+            const change = priceChange(product.minPrice, product.previousPrice, product.capturedAt);
+            return <Link key={product.id} to={`/produto/${product.slug || product.id}`} className={change ? `has-price-${change.dir}` : undefined}>
+          <div className="store-pro-product-image"><ProductImage product={product} /><PriceChangeRibbon current={product.minPrice} previous={product.previousPrice} capturedAt={product.capturedAt} /><ProductCardActions product={product} className="pca-row--overlay-left" showFavorite={false} showCart={false} /></div>
           <small className="store-pro-category">{humanizeCategory(product.category)}</small>
           <strong>{properCaseIfShouting(product.name)}</strong>
           {/* Sempre ocupa a linha (mesmo sem marca conhecida) para as fileiras
@@ -430,7 +448,7 @@ export function StoreDetailProfessional() {
               em vez de anunciar a ausência dela. */}
           <span className={`store-pro-brand${brandKnown ? "" : " store-pro-brand--empty"}`} aria-hidden={brandKnown ? undefined : true}>{brandKnown && <><Tag aria-hidden="true"/><b>Marca</b> {cleanBrand(product.brand)}</>}</span>
           <span className="store-pro-spec">{formatProductSpec(product.size, product.unit)}</span>
-          <footer><em>Preço aqui</em><b>{brl.format(product.minPrice)}</b><CatalogDateTag createdAt={product.createdAt} updatedAt={product.capturedAt} category={product.category} className="store-pro-upd" /></footer>
+          <footer><em>Preço aqui</em><b>{brl.format(product.minPrice)}</b><PriceChangeBadge current={product.minPrice} previous={product.previousPrice} capturedAt={product.capturedAt} promo={product.promo} /><CatalogDateTag createdAt={product.createdAt} updatedAt={product.capturedAt} category={product.category} className="store-pro-upd" /></footer>
         </Link>;
           })}
           {teaserProducts.map(product => {

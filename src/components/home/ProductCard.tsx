@@ -14,6 +14,7 @@ import { freshnessText, priceFreshness } from "../../lib/pricing";
 import { ProductCardActions } from "../catalog/ProductCardActions";
 import { PriceBadge } from "../catalog/PriceBadge";
 import { PriceChangeBadge } from "../catalog/PriceChangeBadge";
+import { priceChange } from "../../lib/priceChange";
 import { CatalogDateTag, priceDateOf } from "../catalog/UpdatedTag";
 
 const brl = new Intl.NumberFormat("pt-BR", {
@@ -40,10 +41,11 @@ export const ProductCard = memo(function ProductCard({
   const priceDate = priceDateOf(product);
   const freshness = priceFreshness(priceDate, product.category);
   const freshnessLabel = freshnessText(freshness);
+  const change = priceChange(product.minPrice, product.previousPrice, product.capturedAt);
 
   return (
     <Link
-      className="pcx-product"
+      className={`pcx-product${change ? ` has-price-${change.dir}` : ""}`}
       to={`/produto/${product.slug || product.id}`}
       aria-label={`Comparar preços de ${product.name}`}
     >

@@ -1,7 +1,7 @@
 export type PriceChange = { dir: "up" | "down"; diff: number; pct: number };
 
 // Só avisa alterações recentes: previous_value fica guardado indefinidamente.
-const RECENT_DAYS = 14;
+export const RECENT_DAYS = 14;
 
 export function priceChange(
   current: number | undefined,

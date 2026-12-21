@@ -1,6 +1,8 @@
 import { Tag, TrendingDown, TrendingUp } from "lucide-react";
 import type { PricePromo } from "../../data/catalog";
 import { priceChange } from "../../lib/priceChange";
+import type { StoreUpdate } from "../../lib/storeUpdates";
+import "./PriceChange.css";
 
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
@@ -28,9 +30,12 @@ export function PromoBadge({ promo }: { promo: PricePromo }) {
 export function PriceChangeBadge({ current, previous, capturedAt, promo }: {
   current?: number; previous?: number; capturedAt?: string | null; promo?: PricePromo;
 }) {
-  if (promo) return <PromoBadge promo={promo} />;
   const change = priceChange(current, previous, capturedAt);
+  // Promoção e alteração aparecem juntas: todo produto que mudou de preço
+  // precisa da indicação, mesmo quando também está em promoção.
+  if (promo && !change) return <PromoBadge promo={promo} />;
   if (!change) return null;
+  if (promo) return <span className="pc-badge-pair"><PromoBadge promo={promo} /><PriceChangeBadge current={current} previous={previous} capturedAt={capturedAt} /></span>;
   const up = change.dir === "up";
   const Icon = up ? TrendingUp : TrendingDown;
   return (
@@ -44,6 +49,35 @@ export function PriceChangeBadge({ current, previous, capturedAt, promo }: {
     >
       <Icon aria-hidden="true" width={12} height={12} />
       {up ? "Subiu" : "Baixou"} {brl.format(change.diff)} ({change.pct}%)
+    </span>
+  );
+}
+
+/** Faixa no canto da foto do produto, para a alteração saltar aos olhos na grade. */
+export function PriceChangeRibbon({ current, previous, capturedAt }: {
+  current?: number; previous?: number; capturedAt?: string | null;
+}) {
+  const change = priceChange(current, previous, capturedAt);
+  if (!change) return null;
+  const up = change.dir === "up";
+  const Icon = up ? TrendingUp : TrendingDown;
+  return (
+    <span className={`pc-change-ribbon ${up ? "is-up" : "is-down"}`} title={`Preço anterior: ${brl.format(previous!)}`}>
+      <Icon aria-hidden="true" />
+      {up ? "Preço subiu" : "Preço baixou"}
+    </span>
+  );
+}
+
+/** Selo de loja com preços atualizados recentemente. */
+export function StoreUpdateBadge({ update, className = "" }: { update: StoreUpdate; className?: string }) {
+  const date = shortDate.format(new Date(update.lastAt));
+  const changed = update.changed === 1 ? "1 preço alterado" : `${update.changed} preços alterados`;
+  return (
+    <span className={`pc-store-updated ${className}`.trim()}>
+      <i className="pc-store-updated__dot" aria-hidden="true" />
+      <b>Preços atualizados em {date}</b>
+      {update.changed > 0 && <small>{changed}</small>}
     </span>
   );
 }

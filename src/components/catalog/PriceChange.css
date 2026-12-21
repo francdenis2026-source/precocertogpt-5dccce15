@@ -1,0 +1,38 @@
+/* Indicações visuais de preço alterado e de loja atualizada. */
+.pc-badge-pair{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+
+.pc-change-ribbon{position:absolute;left:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 6px;border-radius:999px;font-size:.72rem;font-weight:800;line-height:1.2;white-space:nowrap;box-shadow:0 2px 6px rgb(0 0 0 / .18);pointer-events:none}
+.pc-change-ribbon svg{width:13px;height:13px;flex:none}
+.pc-change-ribbon.is-up{background:#b42318;color:#fff}
+.pc-change-ribbon.is-down{background:#146c3a;color:#fff}
+
+/* Cartão de produto com preço alterado: contorno na cor da alteração. */
+.has-price-up{outline:2px solid #f04438;outline-offset:-2px}
+.has-price-down{outline:2px solid #12b76a;outline-offset:-2px}
+
+.pc-store-updated{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:4px 10px 4px 8px;border-radius:999px;background:#fff7d6;color:#7a4d00;border:1px solid #f5c542;font-size:.78rem;line-height:1.25}
+.pc-store-updated b{font-weight:800}
+.pc-store-updated small{font-size:.74rem;font-weight:600;color:#8a5a00}
+.pc-store-updated__dot{width:8px;height:8px;border-radius:50%;background:#e8a400;flex:none;box-shadow:0 0 0 0 rgb(232 164 0 / .6);animation:pc-store-pulse 1.8s ease-out infinite}
+@keyframes pc-store-pulse{0%{box-shadow:0 0 0 0 rgb(232 164 0 / .55)}70%{box-shadow:0 0 0 7px rgb(232 164 0 / 0)}100%{box-shadow:0 0 0 0 rgb(232 164 0 / 0)}}
+@media (prefers-reduced-motion:reduce){.pc-store-updated__dot{animation:none}}
+
+/* Loja com preços atualizados em destaque no diretório. */
+.ref-store-card.is-price-updated{border-color:#f5c542!important;box-shadow:0 0 0 2px #f5c542,0 8px 22px rgb(245 197 66 / .22)!important;background:linear-gradient(180deg,#fffbea 0,transparent 90px)}
+.ref-store-card .pc-store-updated{margin-top:6px;align-self:flex-start}
+
+html[data-theme="dark"] .pc-store-updated{background:#3a2e05;color:#fde68a;border-color:#a77d0a}
+html[data-theme="dark"] .pc-store-updated small{color:#fcd34d}
+html[data-theme="dark"] .ref-store-card.is-price-updated{background:linear-gradient(180deg,rgb(245 197 66 / .1) 0,transparent 90px)}
+.ref-store-card .pc-store-updated{justify-self:start;width:fit-content;max-width:100%}
+.ref-store-card .pc-store-updated small{text-transform:none;letter-spacing:0;font-size:.74rem;font-weight:600;color:#8a5a00}
+html[data-theme="dark"] .ref-store-card .pc-store-updated small{color:#fcd34d}
+
+/* Página da loja */
+.store-pro-grid>a>footer{flex-wrap:wrap!important}
+.store-pro-grid>a>footer>.pc-badge-pair,.store-pro-grid>a>footer>span[title^="Preço"]{order:3;flex-basis:100%;width:fit-content;max-width:100%}
+.store-pro-grid>a>footer>span[title^="Preço"]{flex-basis:auto;margin-right:auto}
+.store-pro-updated{grid-column:1/-1;justify-self:start;padding:0;border:0;background:none;cursor:pointer;border-radius:999px}
+.store-pro-updated:disabled{cursor:default}
+.store-pro-updated:focus-visible{outline:2px solid #f5c542;outline-offset:3px}
+.store-pro-updated .pc-store-updated{font-size:.82rem;padding:6px 12px 6px 10px}
