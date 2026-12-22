@@ -10,13 +10,13 @@
 
 @media (min-width: 768px) {
   :root {
-    --wp-canvas: #f7f5fa;
+    --wp-canvas: #f4f6f5;
     --wp-surface: #ffffff;
-    --wp-surface-2: #f2ecf8;
-    --wp-ink: #1f1430;
-    --wp-muted: #5d5470;
-    --wp-line: #e2dbec;
-    --wp-accent: #6b2e9e;
+    --wp-surface-2: #eaf2ee;
+    --wp-ink: #13201b;
+    --wp-muted: #55645d;
+    --wp-line: #dce3df;
+    --wp-accent: #0b6e4f;
     --wp-accent-soft: #f0e7f8;
     --wp-save: #0b8a55;
     --wp-save-ink: #06603b;
@@ -25,17 +25,17 @@
     --wp-shadow: 0 1px 2px rgb(31 20 48 / 5%), 0 10px 28px -18px rgb(31 20 48 / 22%);
   }
   html[data-theme="dark"] {
-    --wp-canvas: #140d1c;
-    --wp-surface: #1e1429;
-    --wp-surface-2: #281a36;
-    --wp-ink: #f5f0fa;
-    --wp-muted: #b5a8c6;
-    --wp-line: #38294a;
+    --wp-canvas: #0c1512;
+    --wp-surface: #13201b;
+    --wp-surface-2: #182a23;
+    --wp-ink: #eef5f1;
+    --wp-muted: #a3b5ac;
+    --wp-line: #26392f;
     --wp-accent: #c79bf0;
     --wp-accent-soft: #2e1d42;
     --wp-save: #34c98a;
     --wp-save-ink: #6fe0ad;
-    --wp-thumb: #f2ecf8;
+    --wp-thumb: #eaf2ee;
     --wp-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 12px 30px -18px rgb(0 0 0 / 60%);
   }
 

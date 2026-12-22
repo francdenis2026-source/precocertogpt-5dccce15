@@ -21,7 +21,7 @@ export function MerchantBusinessSetupShortcut() {
 
   return (
     <div style={{ position:"fixed", right:20, bottom:20, zIndex:1000, display:"flex", gap:8, flexWrap:"wrap", justifyContent:"flex-end" }}>
-      <a href="/painel-lojista/vendas-online" title="Verificar requisitos e publicar vendas online" style={{...base,background:"#7c3aed"}}>
+      <a href="/painel-lojista/vendas-online" title="Verificar requisitos e publicar vendas online" style={{...base,background:"#0b6e4f"}}>
         <Rocket size={17}/> Vendas online
       </a>
       <a href="/painel-lojista/catalogo" title="Gerenciar cardápio, variações e adicionais" style={{...base,background:"#155e75"}}>

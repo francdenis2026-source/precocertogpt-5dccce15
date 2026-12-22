@@ -7,7 +7,7 @@ const store: StoreRow = {
   slug: "comercial-vanderley",
   name: "COMERCIAL VANDERLEY",
   neighborhood: "Centro",
-  color: "#6b2e9e",
+  color: "#0b6e4f",
   products: 407,
 };
 

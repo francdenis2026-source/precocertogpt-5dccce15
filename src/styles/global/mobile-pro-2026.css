@@ -9,8 +9,8 @@
   :root {
     --mp-gutter: 14px;
     --mp-radius: 16px;
-    --mp-acai: #6b2e9e;
-    --mp-acai-strong: #5b2185;
+    --mp-acai: #0b6e4f;
+    --mp-acai-strong: #075a40;
     --mp-save: #0b8a55;
     --mp-dock-h: calc(62px + env(safe-area-inset-bottom));
   }
@@ -225,13 +225,13 @@
     height: var(--mp-dock-h) !important;
     padding: 4px 6px env(safe-area-inset-bottom) !important;
     background: var(--pc-surface, #fff) !important;
-    border-top: 1px solid var(--pc-border, #e2dbec) !important;
+    border-top: 1px solid var(--pc-border, #dce3df) !important;
     box-shadow: 0 -6px 24px rgba(31, 20, 48, .08);
   }
-  html[data-theme="dark"] body .ref-dock { background: #1e1429 !important; border-top-color: #38294a !important; }
+  html[data-theme="dark"] body .ref-dock { background: #13201b !important; border-top-color: #26392f !important; }
   html body .ref-dock a {
     min-height: 54px; gap: 2px; border-radius: 12px;
-    color: var(--pc-muted, #5d5470) !important; font-size: 11px; font-weight: 650;
+    color: var(--pc-muted, #55645d) !important; font-size: 11px; font-weight: 650;
   }
   html body .ref-dock a svg { width: 22px; height: 22px; color: inherit !important; }
   html body .ref-dock a.is-active { color: var(--mp-acai-strong) !important; font-weight: 800; }
@@ -244,11 +244,11 @@
 
   /* Tema escuro das páginas internas na identidade açaí, não azul-acinzentado */
   html[data-theme="dark"] body .ref-page {
-    --ref-bg: #140d1c; --ref-paper: #1e1429; --ref-line: #38294a;
-    --ref-ink: #f5f0fa; --ref-muted: #b5a8c6;
-    background: #140d1c !important;
+    --ref-bg: #0c1512; --ref-paper: #13201b; --ref-line: #26392f;
+    --ref-ink: #eef5f1; --ref-muted: #a3b5ac;
+    background: #0c1512 !important;
   }
-  html[data-theme="dark"] body { background: #140d1c !important; }
+  html[data-theme="dark"] body { background: #0c1512 !important; }
 
   /* Aviso de sincronização não cobre o dock */
   .pcx-sync-notice { bottom: calc(var(--mp-dock-h) + 10px) !important; }
@@ -485,7 +485,7 @@
   /* --- Cards de oferta redesenhados: uniformes e compactos --- */
   .ph-offers { gap: 10px !important; }
   .ph-offer {
-    border-radius: 18px !important; border: 1px solid var(--ph-line, #e2dbec);
+    border-radius: 18px !important; border: 1px solid var(--ph-line, #dce3df);
     box-shadow: 0 1px 2px rgba(31, 20, 48, .05); overflow: hidden;
   }
   .ph-offer.ph-skeleton { min-height: 224px !important; }

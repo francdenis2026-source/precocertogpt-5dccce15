@@ -12,8 +12,8 @@
   /* Azul da marca (o mesmo usado no resto do site), não mais o verde
      esmeralda antigo — --accent nunca era definido em lugar nenhum, então
      esta página sempre caía nos fallbacks hardcoded em verde. */
-  --pdl-accent:var(--accent,#6b2e9e);
-  --pdl-accent-strong:var(--accent-strong,#5b2185);
+  --pdl-accent:var(--accent,#0b6e4f);
+  --pdl-accent-strong:var(--accent-strong,#075a40);
   --pdl-gap:clamp(.8rem,2vw,1.2rem);
   display:flex;flex-direction:column;min-height:100vh;color:var(--pdl-text);
 }
@@ -154,10 +154,10 @@
 /* Dark — mesma paleta navy do resto do site (não mais superfícies com viés
    verde: #0E1D16/#14271D eram um verde-preto quase imperceptível à primeira
    vista, mas destoavam de qualquer outra página no escuro). */
-:root[data-theme="dark"] .pdl-page,.dark .pdl-page{--pdl-surface:#1e1429;--pdl-surface-2:#281a36;--pdl-border:rgba(255,255,255,.14);--pdl-text:#f7f5fa;--pdl-muted:#a9b7c9;--pdl-accent:#c08cf0;--pdl-accent-strong:#8b4fc4}
+:root[data-theme="dark"] .pdl-page,.dark .pdl-page{--pdl-surface:#13201b;--pdl-surface-2:#182a23;--pdl-border:rgba(255,255,255,.14);--pdl-text:#f4f6f5;--pdl-muted:#a9b7c9;--pdl-accent:#4cc79a;--pdl-accent-strong:#8b4fc4}
 :root[data-theme="dark"] .pdl-actions__primary,.dark .pdl-actions__primary{box-shadow:0 8px 20px rgba(59,130,246,.32)}
-:root[data-theme="dark"] .pdl-live,.dark .pdl-live{background:rgba(96,165,250,.18);color:#d7b6ff}
-:root[data-theme="dark"] .pdl-similar b,.dark .pdl-similar b{color:#d7b6ff}
+:root[data-theme="dark"] .pdl-live,.dark .pdl-live{background:rgba(96,165,250,.18);color:#7fddb8}
+:root[data-theme="dark"] .pdl-similar b,.dark .pdl-similar b{color:#7fddb8}
 
 /* Responsivo */
 @media (max-width:1000px){
@@ -363,7 +363,7 @@
 
 /* Escuro legível, sem roxo lavado */
 :root[data-theme="dark"] .pdl-page,.dark .pdl-page{--pdl-surface:#1d1528;--pdl-surface-2:#281c38;--pdl-green:#3ecf9a;--pdl-green-soft:color-mix(in srgb,#12805c 26%,#1d1528)}
-:root[data-theme="dark"] .pdl-rail__price b,.dark .pdl-rail__price b{color:#d7b6ff}
+:root[data-theme="dark"] .pdl-rail__price b,.dark .pdl-rail__price b{color:#7fddb8}
 :root[data-theme="dark"] .pdl-compare__price .is-diff,.dark .pdl-compare__price .is-diff{color:#fbbf24}
 
 @media (max-width:1000px){
@@ -401,7 +401,7 @@
 .pdl-rail__promo small{white-space:normal;line-height:1.45}
 .pdl-rail__promo-cta{margin-top:auto;display:inline-flex;align-items:center;gap:.3rem;font-size:.84rem;font-weight:750;color:var(--pdl-accent-strong)}
 .pdl-rail__promo-cta svg{width:15px;height:15px}
-:root[data-theme="dark"] .pdl-rail__promo-cta,.dark .pdl-rail__promo-cta{color:#d7b6ff}
+:root[data-theme="dark"] .pdl-rail__promo-cta,.dark .pdl-rail__promo-cta{color:#7fddb8}
 @media (max-width:767px){.pdl-rail__track>li{flex-basis:172px}}
 
 /* Topo do produto compacto (2026-12-12, print Downy): título proporcional,

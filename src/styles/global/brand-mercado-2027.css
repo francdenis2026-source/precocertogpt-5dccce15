@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Preço Certo — identidade "mercado de Feijó" (2027). Última da cascata.
+   Verde-mercado como cor principal, amarelo de etiqueta só para preço/oferta,
+   Archivo estreita em títulos e preços, Manrope no texto.
+   ========================================================================== */
+:root{
+  --mk-green:#0b6e4f; --mk-green-ink:#075a40; --mk-green-soft:#e3f3ec; --mk-green-hover:#09603f;
+  --mk-tag:#ffc83d; --mk-tag-ink:#2a2100; --mk-tag-soft:#fff4d1;
+  --mk-up:#c8382e; --mk-down:#1e8e5a;
+  --mk-canvas:#f4f6f5; --mk-surface:#ffffff; --mk-ink:#13201b; --mk-muted:#55645d;
+  --mk-line:#dce3df; --mk-line-strong:#b9c6bf;
+  --mk-r-sm:8px; --mk-r:12px; --mk-r-lg:16px;
+  --mk-shadow:0 1px 2px rgb(19 32 27 / 6%),0 4px 14px rgb(19 32 27 / 6%);
+  --mk-shadow-hover:0 2px 4px rgb(19 32 27 / 8%),0 10px 24px rgb(19 32 27 / 10%);
+  --mk-display:"Archivo Variable","Archivo","Manrope Variable",system-ui,sans-serif;
+  --mk-body:"Manrope Variable","Manrope",system-ui,sans-serif;
+  --mk-ease:cubic-bezier(.2,.7,.2,1);
+  --brand-canvas:var(--mk-canvas); --brand-surface:var(--mk-surface); --brand-soft:#eaf2ee;
+  --brand-ink:var(--mk-ink); --brand-muted:var(--mk-muted); --brand-line:var(--mk-line);
+  --brand-lineStrong:var(--mk-line-strong); --brand-primary:var(--mk-green);
+  --brand-primaryText:var(--mk-green-ink); --brand-primarySoft:var(--mk-green-soft);
+  --brand-onPrimary:#fff; --brand-navy:#0a2e23;
+  --pc-font-display:var(--mk-display); --pc-font-body:var(--mk-body);
+}
+html[data-theme="dark"]{
+  --mk-green:#4cc79a; --mk-green-ink:#7fddb8; --mk-green-soft:#173a2d; --mk-green-hover:#62d3a9;
+  --mk-tag:#ffd25e; --mk-tag-ink:#231b00; --mk-tag-soft:#3a3010;
+  --mk-up:#ff7a6e; --mk-down:#5fd39b;
+  --mk-canvas:#0c1512; --mk-surface:#13201b; --mk-ink:#eef5f1; --mk-muted:#a3b5ac;
+  --mk-line:#26392f; --mk-line-strong:#3b5247;
+  --mk-shadow:0 1px 2px rgb(0 0 0 / 30%); --mk-shadow-hover:0 8px 22px rgb(0 0 0 / 40%);
+  --brand-soft:#182a23; --brand-onPrimary:#04150e; --brand-navy:#07120e;
+}
+
+/* ---------- Base e tipografia ---------- */
+html:root body{background:var(--mk-canvas);color:var(--mk-ink);font-family:var(--mk-body);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html:root body :is(h1,h2,h3){font-family:var(--mk-display);font-stretch:88%;letter-spacing:-.015em;text-wrap:balance}
+html:root body h1{font-weight:800;line-height:1.05}
+html:root body :is(h2,h3){font-weight:750;line-height:1.15}
+html:root body p{text-wrap:pretty}
+::selection{background:var(--mk-tag);color:var(--mk-tag-ink)}
+
+/* Preços: números tabulares, fonte de placa */
+html:root body :is(.search26-price strong,.store-pro-grid>a footer b,.sector-product-card__price b,
+  .pcx-product__price,.pcx-product__price strong,.pdl-price strong,.msl-item__price b,.msl-total strong,
+  .msl-plan__tabs b,.msl-plan__summary strong,.pc-qa__price b,.pc-qa__hero strong,.ref-product-price,
+  .ref-search-results__price){font-family:var(--mk-display) !important;font-stretch:85%;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;font-weight:800}
+
+/* ---------- Cabeçalho ---------- */
+html:root body .ref-header{background:color-mix(in srgb,var(--mk-surface) 92%,transparent) !important;
+  backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--mk-line) !important;box-shadow:none !important}
+html:root body .ref-header .ref-nav a{border-radius:var(--mk-r-sm);font-weight:650;color:var(--mk-muted);
+  transition:color .15s var(--mk-ease),background-color .15s var(--mk-ease)}
+html:root body .ref-header .ref-nav a:hover{color:var(--mk-ink);background:var(--brand-soft)}
+html:root body .ref-header .ref-nav a.is-active,html:root body .ref-header .ref-nav a[aria-current="page"]{
+  color:var(--mk-green-ink) !important;background:var(--mk-green-soft) !important;border-color:transparent !important}
+html:root body .ref-header .ref-nav a.is-active::after{background:var(--mk-green) !important}
+html:root body .ref-signin{background:var(--mk-green) !important;color:#fff !important;border-color:var(--mk-green) !important;border-radius:var(--mk-r-sm) !important}
+html[data-theme="dark"] body .ref-signin{color:#04150e !important}
+
+/* ---------- Barra inferior (celular) ---------- */
+html:root body .ref-dock{background:color-mix(in srgb,var(--mk-surface) 94%,transparent) !important;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--mk-line) !important;
+  box-shadow:0 -6px 20px rgb(19 32 27 / 6%) !important}
+html:root body .ref-dock :is(a,button){color:var(--mk-muted) !important}
+html:root body .ref-dock :is(a,button):is(.is-active,[aria-current="page"]){color:var(--mk-green-ink) !important}
+html:root body .ref-dock :is(a,button):is(.is-active,[aria-current="page"]) svg{color:var(--mk-green) !important}
+
+/* ---------- Botões ---------- */
+html:root body :is(.pc-btn,.pcx-btn,.est-action--primary,.est-action--secondary,.pdl-actions button,.pdl-actions a,
+  .msl-add>button,.msl-clear,.pc-qa__shortcuts a,.pc-qa__shortcuts button,.store-pro-toolbar button,.search26-page button,
+  .ref-auth button,.avs-cta,.kelly-cta){border-radius:var(--mk-r-sm) !important;font-weight:700;
+  transition:background-color .15s var(--mk-ease),border-color .15s var(--mk-ease),color .15s var(--mk-ease),transform .12s var(--mk-ease),box-shadow .15s var(--mk-ease)}
+html:root body :is(button,a,[role="button"],input,select,textarea):focus-visible{
+  outline:3px solid color-mix(in srgb,var(--mk-green) 55%,transparent) !important;outline-offset:2px !important}
+html:root body :is(.pc-btn,.pcx-btn,.est-action--primary,.est-action--secondary,.pdl-actions button,.pdl-actions a,
+  .msl-add>button,.pc-qa__shortcuts a,.pc-qa__shortcuts button,.ref-auth button[type="submit"]):active{transform:scale(.97)}
+html:root body :is(.est-action--primary,.msl-add>button,.ref-auth button[type="submit"],.pdl-actions :is(button,a):first-child){
+  background:var(--mk-green) !important;border-color:var(--mk-green) !important;color:#fff !important}
+html:root body :is(.est-action--primary,.msl-add>button,.ref-auth button[type="submit"],.pdl-actions :is(button,a):first-child):hover{background:var(--mk-green-hover) !important}
+html[data-theme="dark"] body :is(.est-action--primary,.msl-add>button,.ref-auth button[type="submit"],.pdl-actions :is(button,a):first-child){color:#04150e !important}
+@media (max-width:767px){
+  html:root body :is(.pc-btn,.pcx-btn,.est-action--primary,.est-action--secondary,.pdl-actions button,.pdl-actions a,.msl-add>button){min-height:44px}
+}
+
+/* Campos */
+html:root body :is(.ref-page,.search26-page,.store-pro-page,.msl-page,.ref-auth) :is(input[type="search"],input[type="text"],input[type="email"],input[type="password"],textarea,select){
+  border-radius:var(--mk-r-sm);transition:border-color .15s var(--mk-ease),box-shadow .15s var(--mk-ease)}
+html:root body :is(.ref-page,.search26-page,.store-pro-page,.msl-page,.ref-auth) :is(input,textarea,select):focus{
+  border-color:var(--mk-green) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--mk-green) 18%,transparent) !important}
+
+/* ---------- Cartões de produto (busca, loja, categorias, início) ---------- */
+html:root body :is(.search26-card,.store-pro-grid>a,.sector-product-card,.pcx-product,.ref-product-card){
+  background:var(--mk-surface) !important;border:1px solid var(--mk-line) !important;border-radius:var(--mk-r) !important;
+  box-shadow:var(--mk-shadow) !important;overflow:hidden;
+  transition:border-color .18s var(--mk-ease),box-shadow .18s var(--mk-ease),transform .18s var(--mk-ease)}
+@media (hover:hover) and (pointer:fine){
+  html:root body :is(.search26-card,.store-pro-grid>a,.sector-product-card,.pcx-product,.ref-product-card):hover{
+    border-color:color-mix(in srgb,var(--mk-green) 45%,var(--mk-line)) !important;box-shadow:var(--mk-shadow-hover) !important;transform:translateY(-2px)}
+}
+html:root body :is(.search26-card,.store-pro-grid>a,.sector-product-card,.pcx-product,.ref-product-card):active{transform:scale(.99)}
+/* Nome do produto: 2 linhas no máximo, peso firme */
+html:root body :is(.search26-card .search26-copy strong,.store-pro-grid>a h3,.store-pro-grid>a strong:not(footer b),.sector-product-card h3,.pcx-product h3){
+  font-weight:700;line-height:1.25;color:var(--mk-ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Preço em verde-escuro; rótulo "Menor preço" vira etiqueta amarela */
+html:root body :is(.search26-price strong,.store-pro-grid>a footer b,.sector-product-card__price b,.pcx-product__price){color:var(--mk-green-ink) !important}
+html:root body :is(.search26-price small,.store-pro-grid>a footer em,.sector-product-card__price em){
+  display:inline-flex;align-items:center;width:max-content;padding:2px 7px;border-radius:4px;
+  background:var(--mk-tag) !important;color:var(--mk-tag-ink) !important;font-size:10.5px !important;font-style:normal;font-weight:800;letter-spacing:0;text-transform:none}
+/* Área da foto: fundo neutro uniforme */
+html:root body :is(.search26-thumb,.store-pro-product-image,.sector-product-card__media,.pcx-product__media){background:#f7f9f8 !important}
+html[data-theme="dark"] body :is(.search26-thumb,.store-pro-product-image,.sector-product-card__media,.pcx-product__media){background:#0f1a16 !important}
+/* Botões rápidos dos cartões (favoritar/lista) */
+html:root body .pc-card-action{background:color-mix(in srgb,var(--mk-surface) 92%,transparent) !important;border:1px solid var(--mk-line) !important;
+  color:var(--mk-ink) !important;box-shadow:0 1px 3px rgb(19 32 27 / 10%) !important;transition:transform .12s var(--mk-ease),background-color .15s}
+html:root body .pc-card-action:hover{background:var(--mk-green-soft) !important;color:var(--mk-green-ink) !important}
+html:root body .pc-card-action:active{transform:scale(.9)}
+html:root body .pc-card-action[aria-pressed="true"]{background:var(--mk-green) !important;color:#fff !important;border-color:var(--mk-green) !important}
+
+/* Variação de preço: subiu vermelho, caiu verde */
+html:root body :is(.is-up,.price-up,[data-trend="up"]){color:var(--mk-up) !important}
+html:root body :is(.is-down,.price-down,[data-trend="down"],.msl-drop){color:var(--mk-down) !important}
+
+/* ---------- Seletores, abas e filtros ---------- */
+html:root body .pc-view-toggle{border-radius:var(--mk-r-sm) !important;border-color:var(--mk-line) !important;background:var(--mk-surface) !important}
+html:root body .pc-view-toggle button[aria-pressed="true"],html:root body .msl-seg button[aria-pressed="true"],
+html:root body .msl-plan__tabs button[aria-selected="true"],html:root body .pc-qa__tabs button[aria-selected="true"]{
+  background:var(--mk-green) !important;border-color:var(--mk-green) !important;color:#fff !important}
+html[data-theme="dark"] body :is(.pc-view-toggle button[aria-pressed="true"],.msl-seg button[aria-pressed="true"],.msl-plan__tabs button[aria-selected="true"],.pc-qa__tabs button[aria-selected="true"]){color:#04150e !important}
+html:root body :is(.store-pro-chips button,.search26-chips button,.pcx-chips button)[aria-pressed="true"]{background:var(--mk-green-soft) !important;color:var(--mk-green-ink) !important;border-color:var(--mk-green) !important}
+
+/* Botão "Ações rápidas" */
+html:root body .pc-qa-fab{background:var(--mk-green) !important;box-shadow:0 10px 24px color-mix(in srgb,var(--mk-green) 35%,transparent) !important}
+html:root body .pc-qa-fab svg{fill:var(--mk-tag) !important;stroke:var(--mk-tag) !important}
+
+/* ---------- Seções, painéis e página do produto ---------- */
+html:root body :is(.msl-card,.msl-items>li,.msl-plan,.msl-plan__stores article,.msl-add,.pdl-price,.pc-qa__panel){
+  border-color:var(--mk-line) !important;border-radius:var(--mk-r-lg) !important}
+html:root body .msl-plan{background:var(--mk-surface) !important}
+html:root body :is(.msl-total strong,.msl-item__price b,.msl-plan__stores article>header b){color:var(--mk-green-ink) !important}
+
+/* Rodapé */
+html:root body .ref-footer{background:#0a2e23 !important;color:#d8e6df !important;border-top:0 !important}
+html:root body .ref-footer a{color:#fff !important}
+html:root body .ref-footer :is(p,small,li){color:#b9cdc3 !important}
+
+/* ---------- Movimento ---------- */
+@media (prefers-reduced-motion:reduce){
+  html:root body *,html:root body *::before,html:root body *::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important}
+  html:root body :is(.search26-card,.store-pro-grid>a,.sector-product-card,.pcx-product,.ref-product-card):hover{transform:none}
+}

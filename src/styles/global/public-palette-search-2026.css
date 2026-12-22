@@ -1,47 +1,47 @@
 /* Shared public palette. Legacy aliases are kept to avoid changing business components.
    Status/error colors and store-specific identities are intentionally not remapped. */
 :root {
-  --brand-canvas: #f7f5fa;
+  --brand-canvas: #f4f6f5;
   --brand-surface: #ffffff;
-  --brand-soft: #f2ecf8;
-  --brand-ink: #1f1430;
-  --brand-muted: #5d5470;
-  --brand-line: #e2dbec;
-  --brand-lineStrong: #c7bcd8;
-  --brand-primary: #6b2e9e;
-  --brand-primaryText: #5b2185;
-  --brand-primarySoft: #f2e9fb;
+  --brand-soft: #eaf2ee;
+  --brand-ink: #13201b;
+  --brand-muted: #55645d;
+  --brand-line: #dce3df;
+  --brand-lineStrong: #b9c6bf;
+  --brand-primary: #0b6e4f;
+  --brand-primaryText: #075a40;
+  --brand-primarySoft: #e3f3ec;
   --brand-onPrimary: #ffffff;
-  --brand-navy: #2b0f3d;
+  --brand-navy: #0a2e23;
 }
 html[data-theme="dark"] {
-  --brand-canvas: #140d1c;
-  --brand-surface: #1e1429;
-  --brand-soft: #281a36;
-  --brand-ink: #f5f0fa;
-  --brand-muted: #b5a8c6;
-  --brand-line: #38294a;
-  --brand-lineStrong: #5b4a71;
-  --brand-primary: #c08cf0;
-  --brand-primaryText: #d7b6ff;
-  --brand-primarySoft: #2e1b42;
-  --brand-onPrimary: #190a24;
-  --brand-navy: #120a1a;
+  --brand-canvas: #0c1512;
+  --brand-surface: #13201b;
+  --brand-soft: #182a23;
+  --brand-ink: #eef5f1;
+  --brand-muted: #a3b5ac;
+  --brand-line: #26392f;
+  --brand-lineStrong: #3b5247;
+  --brand-primary: #4cc79a;
+  --brand-primaryText: #7fddb8;
+  --brand-primarySoft: #173a2d;
+  --brand-onPrimary: #04150e;
+  --brand-navy: #07120e;
 }
 @media (prefers-color-scheme: dark) {
 html:not([data-theme="light"]) {
-  --brand-canvas: #140d1c;
-  --brand-surface: #1e1429;
-  --brand-soft: #281a36;
-  --brand-ink: #f5f0fa;
-  --brand-muted: #b5a8c6;
-  --brand-line: #38294a;
-  --brand-lineStrong: #5b4a71;
-  --brand-primary: #c08cf0;
-  --brand-primaryText: #d7b6ff;
-  --brand-primarySoft: #2e1b42;
-  --brand-onPrimary: #190a24;
-  --brand-navy: #120a1a;
+  --brand-canvas: #0c1512;
+  --brand-surface: #13201b;
+  --brand-soft: #182a23;
+  --brand-ink: #eef5f1;
+  --brand-muted: #a3b5ac;
+  --brand-line: #26392f;
+  --brand-lineStrong: #3b5247;
+  --brand-primary: #4cc79a;
+  --brand-primaryText: #7fddb8;
+  --brand-primarySoft: #173a2d;
+  --brand-onPrimary: #04150e;
+  --brand-navy: #07120e;
 }
 }
 html:root, html:root body, html:root body :is(.pcx-home,.ref-page,.ref-auth,.search26-page,.msearch26-page,.sector26-page,.smart-basket-page,.pro-basket-page,.store-pro-page,.product-pro-page,.pharmacy-directory-page) {
@@ -110,19 +110,19 @@ html:root, html:root body, html:root body :is(.pcx-home,.ref-page,.ref-auth,.sea
   --pc-light-accent-strong: var(--brand-primaryText) !important;
   --pc-light-accent-soft: var(--brand-primarySoft) !important;
   /* Botões cheios legados têm rótulo branco: roxo açaí com AA nos dois temas. */
-  --pc-primary: #6b2e9e !important;
-  --pc-green: #6b2e9e !important;
-  --ref-green: #6b2e9e !important;
-  --ref-gold: #6b2e9e !important;
-  --pc-gold: #6b2e9e !important;
-  --accent: #6b2e9e !important;
+  --pc-primary: #0b6e4f !important;
+  --pc-green: #0b6e4f !important;
+  --ref-green: #0b6e4f !important;
+  --ref-gold: #0b6e4f !important;
+  --pc-gold: #0b6e4f !important;
+  --accent: #0b6e4f !important;
   --pc-forest-950: var(--brand-navy) !important;
   --pc-forest-900: #38164d !important;
   --pc-forest-850: #45215c !important;
-  --pc-forest-800: #5b2185 !important;
-  --pc-green-600: #6b2e9e !important;
-  --pc-green-500: #6b2e9e !important;
-  --pc-green-400: #c08cf0 !important;
+  --pc-forest-800: #075a40 !important;
+  --pc-green-600: #0b6e4f !important;
+  --pc-green-500: #0b6e4f !important;
+  --pc-green-400: #4cc79a !important;
   --pc-off-white: var(--brand-canvas) !important;
   --pc-surface-soft: var(--brand-soft) !important;
   --pc-graphite: var(--brand-ink) !important;
@@ -158,16 +158,16 @@ html:root body .ref-header .ref-theme[data-active-theme="light"] {
 html:root body .ref-header .ref-theme[data-active-theme="dark"] {
   background:#16233f !important; color:#cdb4ff !important; border-color:#8b5cd6 !important;
 }
-html:root body .ref-header .ref-signin { background:#6b2e9e !important; color:#fff !important; }
+html:root body .ref-header .ref-signin { background:#0b6e4f !important; color:#fff !important; }
 html:root body .ref-dock a { color:var(--brand-muted) !important; }
 html:root body .ref-dock a.is-active, html:root body .ref-nav a.is-active {
   background:var(--brand-primarySoft) !important; color:var(--brand-primaryText) !important;
 }
 html:root body .ref-header__home { color:var(--brand-primaryText) !important; }
-html:root body .ref-footer { background:var(--brand-navy) !important; color:#f7f5fa !important; }
+html:root body .ref-footer { background:var(--brand-navy) !important; color:#f4f6f5 !important; }
 html:root body .ref-footer :is(a,p,small) { color:#c4d1e2 !important; }
 html:root body :is(.search26-search,.ref-directory-search) button[type="submit"] {
-  background:#6b2e9e !important; color:#fff !important;
+  background:#0b6e4f !important; color:#fff !important;
 }
 html .pcx-home .pcx-product { border:1px solid var(--h-border) !important; box-shadow:none !important; }
 html .pcx-home .pcx-product:hover { border-color:var(--h-border-strong) !important; }
@@ -193,7 +193,7 @@ html:root .pcx-search-panel__list > button {
   border-radius:0; text-align:left; font-family:var(--h-font); cursor:pointer; box-shadow:none;
 }
 html:root .pcx-search-panel__list > button:is(:hover,:focus-visible,.is-active) { background:var(--h-primary-soft); border-radius:8px; }
-.pcx-search-panel__thumb { width:48px; height:48px; border:1px solid var(--h-border); border-radius:10px; display:grid; place-items:center; background:#fff; color:#5d5470; }
+.pcx-search-panel__thumb { width:48px; height:48px; border:1px solid var(--h-border); border-radius:10px; display:grid; place-items:center; background:#fff; color:#55645d; }
 .pcx-search-panel__thumb img { width:42px; height:42px; object-fit:contain; }
 .pcx-search-panel__copy { min-width:0; display:grid; gap:3px; }
 .pcx-search-panel__copy strong { font-size:14px; font-weight:600; line-height:1.4; overflow-wrap:anywhere; }

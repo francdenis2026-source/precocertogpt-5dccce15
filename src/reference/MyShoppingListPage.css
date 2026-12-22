@@ -1,4 +1,4 @@
-.msl-page { --msl-line: var(--ref-line, #e3e0ec); --msl-ink: var(--pc-ink, #1d1830); --msl-muted: var(--pc-muted, #645d75); --msl-brand: var(--brand-primary, #6d2fa8); --msl-surface: var(--pc-surface, #fff); }
+.msl-page { --msl-line: var(--ref-line, #e3e0ec); --msl-ink: var(--pc-ink, #1d1830); --msl-muted: var(--pc-muted, #645d75); --msl-brand: var(--brand-primary, #0b6e4f); --msl-surface: var(--pc-surface, #fff); }
 .msl-shell { width: min(1120px, calc(100% - 28px)); margin: 0 auto; padding: 20px 0 110px; color: var(--msl-ink); }
 .msl-hero > span { display: inline-flex; align-items: center; gap: 7px; color: var(--msl-brand); font-size: 12px; font-weight: 900; letter-spacing: .1em; }
 .msl-hero > span svg { width: 15px; height: 15px; }

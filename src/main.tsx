@@ -68,6 +68,8 @@ import "./styles/global/dock-pro-2026.css";
 import "./styles/global/modals-mobile-pro-2026.css";
 // Faixa hero compacta em todo o site: última da cascata.
 import "./styles/global/hero-compact-pro-2026.css";
+// Identidade "mercado de Feijó" (verde-mercado + etiqueta amarela): última da cascata.
+import "./styles/global/brand-mercado-2027.css";
 
 initializeSiteTheme();
 initializeImageLoadFade();

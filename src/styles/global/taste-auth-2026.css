@@ -7,7 +7,7 @@
    in a dedicated section, not squeezed under a hero headline), and vertical
    padding is trimmed so the whole page fits comfortably above 700px tall. */
 .ref-auth{
-  --auth-bg:#f7f5fa;--auth-surface:#fff;--auth-text:#1f1430;--auth-muted:#5d5470;--auth-line:#e2dbec;--auth-green:#8a5a00;--auth-green-strong:#6f4700;--auth-green-soft:#f7ecd6;--auth-gold:#8a5a00;
+  --auth-bg:#f4f6f5;--auth-surface:#fff;--auth-text:#13201b;--auth-muted:#55645d;--auth-line:#dce3df;--auth-green:#8a5a00;--auth-green-strong:#6f4700;--auth-green-soft:#f7ecd6;--auth-gold:#8a5a00;
   height:100dvh!important;max-height:100dvh!important;display:grid!important;grid-template-columns:minmax(380px,.92fr) minmax(480px,1.08fr)!important;background:var(--auth-bg)!important;color:var(--auth-text)!important;overflow:hidden!important
 }
 .ref-auth__story{position:relative!important;height:100%!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;padding:26px clamp(28px,4vw,56px)!important;isolation:isolate!important;overflow:hidden!important;background:#1a0a24!important;color:#fff!important}

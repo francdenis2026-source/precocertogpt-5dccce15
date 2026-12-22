@@ -16,35 +16,35 @@
   --pc-card-shadow-hover: 0 18px 42px rgb(9 28 54 / 10%), 0 3px 8px rgb(9 28 54 / 5%);
 
   /* Aliases legados usados pelos painéis de lojista com estilos inline. */
-  --pc-color-background: var(--brand-canvas, #f7f5fa);
+  --pc-color-background: var(--brand-canvas, #f4f6f5);
   --pc-color-surface: var(--brand-surface, #fff);
-  --pc-color-foreground: var(--brand-ink, #1f1430);
-  --pc-color-muted: var(--brand-muted, #5d5470);
-  --pc-color-border: var(--brand-line, #e2dbec);
-  --pc-color-primary: var(--brand-primary, #6b2e9e);
+  --pc-color-foreground: var(--brand-ink, #13201b);
+  --pc-color-muted: var(--brand-muted, #55645d);
+  --pc-color-border: var(--brand-line, #dce3df);
+  --pc-color-primary: var(--brand-primary, #0b6e4f);
   --pc-color-primary-foreground: var(--brand-onPrimary, #fff);
-  --pc-color-primary-hover: var(--brand-primaryText, #5b2185);
-  --pc-color-accent: var(--brand-primarySoft, #f2e9fb);
-  --pc-color-accent-foreground: var(--brand-primaryText, #5b2185);
+  --pc-color-primary-hover: var(--brand-primaryText, #075a40);
+  --pc-color-accent: var(--brand-primarySoft, #e3f3ec);
+  --pc-color-accent-foreground: var(--brand-primaryText, #075a40);
   --pc-color-success: #0b9568;
   --pc-color-danger: #c83d4b;
-  --pc-card-bg: var(--brand-soft, #f2ecf8);
+  --pc-card-bg: var(--brand-soft, #eaf2ee);
 }
 
 html[data-theme="dark"] {
-  --pc-color-background: var(--brand-canvas, #140d1c);
-  --pc-color-surface: var(--brand-surface, #1e1429);
-  --pc-color-foreground: var(--brand-ink, #f7f5fa);
+  --pc-color-background: var(--brand-canvas, #0c1512);
+  --pc-color-surface: var(--brand-surface, #13201b);
+  --pc-color-foreground: var(--brand-ink, #f4f6f5);
   --pc-color-muted: var(--brand-muted, #a9b7c9);
-  --pc-color-border: var(--brand-line, #38294a);
-  --pc-color-primary: var(--brand-primary, #c08cf0);
-  --pc-color-primary-foreground: var(--brand-onPrimary, #140d1c);
-  --pc-color-primary-hover: var(--brand-primaryText, #d7b6ff);
-  --pc-color-accent: var(--brand-primarySoft, #2e1b42);
-  --pc-color-accent-foreground: var(--brand-primaryText, #d7b6ff);
+  --pc-color-border: var(--brand-line, #26392f);
+  --pc-color-primary: var(--brand-primary, #4cc79a);
+  --pc-color-primary-foreground: var(--brand-onPrimary, #0c1512);
+  --pc-color-primary-hover: var(--brand-primaryText, #7fddb8);
+  --pc-color-accent: var(--brand-primarySoft, #173a2d);
+  --pc-color-accent-foreground: var(--brand-primaryText, #7fddb8);
   --pc-color-success: #42c99a;
   --pc-color-danger: #fb7185;
-  --pc-card-bg: var(--brand-soft, #281a36);
+  --pc-card-bg: var(--brand-soft, #182a23);
 }
 
 html,
@@ -54,13 +54,13 @@ body {
 }
 
 body {
-  color: var(--brand-ink, #1f1430);
-  background: var(--brand-canvas, #f7f5fa);
+  color: var(--brand-ink, #13201b);
+  background: var(--brand-canvas, #f4f6f5);
 }
 
 html[data-theme="dark"] body {
-  color: var(--brand-ink, #f7f5fa);
-  background: var(--brand-canvas, #140d1c);
+  color: var(--brand-ink, #f4f6f5);
+  background: var(--brand-canvas, #0c1512);
 }
 
 /* A mesma base visual em todas as experiências públicas. */
@@ -139,7 +139,7 @@ html:root body :is(.ref-theme, .pcx-header__theme, .pcx-header__icon) {
 
 html:root body .ref-footer {
   background: var(--brand-navy);
-  color: #f7f5fa;
+  color: #f4f6f5;
 }
 
 html:root body .ref-footer :is(a, p, small) {
@@ -315,7 +315,7 @@ html:root body :is(.search26-page, .sector-hub, .store-pro-page, .pdl-page) :is(
 
 .pc-merchant-sidebar {
   background: var(--brand-navy) !important;
-  color: #f7f5fa !important;
+  color: #f4f6f5 !important;
   border-right: 1px solid color-mix(in srgb, #fff 9%, transparent);
 }
 
@@ -400,7 +400,7 @@ html:root body :is(.acc-sidebar, .acw-sidebar) {
   top: 0;
   height: 100dvh;
   background: var(--brand-navy) !important;
-  color: #f7f5fa !important;
+  color: #f4f6f5 !important;
   border-right: 1px solid color-mix(in srgb, #fff 10%, transparent);
 }
 
@@ -1928,7 +1928,7 @@ html:root body .pc-user-avatar {
 html:root body .pc-user-menu {
   border-color: color-mix(in srgb, var(--brand-primary) 40%, #fff);
   background: var(--brand-navy);
-  color: #f7f5fa;
+  color: #f4f6f5;
 }
 
 html:root body .pc-user-menu > header {
@@ -2259,7 +2259,7 @@ html:root body .pc-offers__badge {
 }
 
 html[data-theme="dark"] body .pc-offers__badge {
-  color: #140d1c;
+  color: #0c1512;
 }
 
 

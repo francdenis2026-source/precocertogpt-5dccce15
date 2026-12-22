@@ -20,9 +20,9 @@
 .pca-btn svg { width: 16px; height: 16px; }
 .pca-btn .pca-spin { animation: pca-spin 0.8s linear infinite; }
 @keyframes pca-spin { to { transform: rotate(360deg); } }
-.pca-btn:hover { transform: translateY(-1px); border-color: var(--brand-primary, #6b2e9e); color: var(--brand-primaryText, #5b2185); }
+.pca-btn:hover { transform: translateY(-1px); border-color: var(--brand-primary, #0b6e4f); color: var(--brand-primaryText, #075a40); }
 .pca-btn:active { transform: scale(0.88); transition-duration: 0.08s; }
-.pca-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand-primary, #6b2e9e) 42%, transparent); outline-offset: 2px; }
+.pca-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand-primary, #0b6e4f) 42%, transparent); outline-offset: 2px; }
 .pca-btn:disabled { opacity: 0.7; cursor: default; transform: none; }
 .pca-btn.is-favorite { background: #fff0f3; border-color: #f1b7c6; color: #be123c; }
 .pca-btn.is-added { background: var(--pc-color-success, #0b9568); border-color: var(--pc-color-success, #0b9568); color: #fff; }
@@ -31,12 +31,12 @@
   .pca-btn { transition-duration: 0.01ms !important; }
   .pca-btn:hover, .pca-btn:active { transform: none !important; }
 }
- .pca-btn--buy { background: var(--brand-primary, #6b2e9e); border-color: var(--brand-primary, #6b2e9e); color: var(--brand-onPrimary, #fff); text-decoration: none; }
-.pca-btn--buy:hover { background: var(--brand-primaryText, #5b2185); border-color: var(--brand-primaryText, #5b2185); }
+ .pca-btn--buy { background: var(--brand-primary, #0b6e4f); border-color: var(--brand-primary, #0b6e4f); color: var(--brand-onPrimary, #fff); text-decoration: none; }
+.pca-btn--buy:hover { background: var(--brand-primaryText, #075a40); border-color: var(--brand-primaryText, #075a40); }
 
 html[data-theme="dark"] .pca-btn { background: rgba(23, 29, 35, 0.9); border-color: rgba(241, 244, 247, 0.14); color: #f1f4f7; }
 html[data-theme="dark"] .pca-btn.is-favorite { background: #3a1a28; border-color: #7f1d3a; color: #fda4af; }
-html[data-theme="dark"] .pca-btn.is-added { background: #42c99a; border-color: #42c99a; color: #140d1c; }
+html[data-theme="dark"] .pca-btn.is-added { background: #42c99a; border-color: #42c99a; color: #0c1512; }
 
 /* Overlay: encaixa no canto de um card com imagem, como no e-commerce comum. */
 .pca-row--overlay {
@@ -93,17 +93,17 @@ html[data-theme="dark"] .pca-btn.is-added { background: #42c99a; border-color: #
 
 
 html[data-theme="dark"] .pca-btn:hover:not(.pca-btn--buy):not(.is-active) {
-  border-color: var(--brand-primary, #c08cf0);
-  color: var(--brand-primaryText, #d7b6ff);
+  border-color: var(--brand-primary, #4cc79a);
+  color: var(--brand-primaryText, #7fddb8);
 }
 
 html[data-theme="dark"] .pca-btn--buy {
-  background: var(--brand-primary, #c08cf0);
-  border-color: var(--brand-primary, #c08cf0);
-  color: var(--brand-onPrimary, #140d1c);
+  background: var(--brand-primary, #4cc79a);
+  border-color: var(--brand-primary, #4cc79a);
+  color: var(--brand-onPrimary, #0c1512);
 }
 
 html[data-theme="dark"] .pca-btn--buy:hover {
-  background: var(--brand-primaryText, #d7b6ff);
-  border-color: var(--brand-primaryText, #d7b6ff);
+  background: var(--brand-primaryText, #7fddb8);
+  border-color: var(--brand-primaryText, #7fddb8);
 }

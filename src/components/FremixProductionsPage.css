@@ -21,7 +21,7 @@ html body.pc-app-shell:has(.fx-page){
   --fx-border: rgba(214, 190, 255, .16);
   --fx-pink: #ff3d9a;
   --fx-cyan: #35e7ff;
-  --fx-purple: #8b5cf6;
+  --fx-purple: #13875f;
   min-height: 100dvh;
   background: var(--fx-void);
   color: var(--fx-ink);
@@ -175,7 +175,7 @@ html body.pc-app-shell:has(.fx-page){
 
 /* ---------- Licenciamento ---------- */
 .fx-license {
-  background: linear-gradient(135deg, var(--fx-purple), #4c1d95); color: #fff;
+  background: linear-gradient(135deg, var(--fx-purple), #0a2e23); color: #fff;
   padding: clamp(48px, 7vw, 72px) clamp(20px, 5vw, 64px);
   display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); gap: 28px; align-items: center;
 }

@@ -32,7 +32,7 @@ html:root body .pc-campaign::after { content:""; position:absolute; inset:0; z-i
    dono do produto pediu compactação depois de o clamp anterior (até 680px +
    88px de padding) empurrar quase a viewport inteira antes de qualquer
    conteúdo útil (categorias, ofertas) aparecer. */
-html:root body .pc-campaign--home { min-height:clamp(320px,30vw,420px)!important; background:#2b0f3d!important; color:#fff!important; border-radius:0!important; padding:clamp(26px,3vw,40px) 0!important; }
+html:root body .pc-campaign--home { min-height:clamp(320px,30vw,420px)!important; background:#0a2e23!important; color:#fff!important; border-radius:0!important; padding:clamp(26px,3vw,40px) 0!important; }
 html:root body .pc-campaign--home .pcx-intro__inner { position:relative; z-index:1; min-height:clamp(240px,20vw,300px); align-items:center; }
 html:root body .pc-campaign--home .pcx-intro__copy { max-width:650px; }
 html:root body .pc-campaign--home :is(.pcx-intro__eyebrow,.pcx-intro__lead,.pcx-intro__suggestions,.pcx-intro__suggestions a,.pcx-intro__store-link,.pcx-intro__stat) { color:#f5eeff!important; }
@@ -47,20 +47,20 @@ html:root body .pc-campaign--home .pcx-intro__stat strong { color:#fff!important
    localização e o h1 precisa vir do título em vez do parágrafo que sumiu. */
 html:root body .pc-campaign--home h1 { color:#fff!important; font-size:clamp(34px,4.4vw,58px)!important; margin-top:16px!important; max-width:13ch; }
 html:root body .pc-campaign--home h1 strong { color:#c2a9ff!important; }
-html:root body .pc-campaign--home .pc26-hero-search { background:#fff!important; color:#1f1430!important; }
+html:root body .pc-campaign--home .pc26-hero-search { background:#fff!important; color:#13201b!important; }
 /* A barra de busca da home é sempre um pílula branca, de propósito, mesmo no
    tema escuro do site (contraste contra a foto/hero escuro) — mas uma regra
    de tema (home-refinement-2026.css) pintava o texto do campo com a tinta
    clara do modo escuro, ganhando por especificidade e deixando o texto
    digitado (quase) invisível sobre esse fundo sempre branco. Força de volta
    a tinta escura, sempre, aqui dentro. */
-html:root body .pc-campaign--home .pc26-hero-search input { color:#1f1430!important; }
+html:root body .pc-campaign--home .pc26-hero-search input { color:#13201b!important; }
 html:root body .pc-campaign--home .pc26-hero-search input::placeholder { color:#6b7686!important; opacity:1!important; }
 html:root body .pc-campaign--home .pcx-intro__stats { border-color:rgb(255 255 255 / .25)!important; }
 /* Mesmo problema, mesma causa: uma regra genérica de tema pintava o nome do
    produto (strong) com a tinta clara do modo escuro, mas a tela do mockup
    do celular é sempre um retângulo branco — texto quase invisível. */
-html:root body .pcx-appshowcase__phone-list strong { color:#1f1430!important; }
+html:root body .pcx-appshowcase__phone-list strong { color:#13201b!important; }
 html:root body .pc-campaign--home .pc-campaign-credit,
 html:root body .pc-campaign--guide .pc-campaign-credit { position:absolute; right:18px; bottom:12px; z-index:2; color:rgb(255 255 255 / .72); font-size:10px; }
 html:root body .pc-campaign--guide { min-height:clamp(300px,34vw,430px)!important; margin-top:20px; background:#102a43!important; color:#fff!important; border:0!important; }
