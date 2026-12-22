@@ -82,7 +82,7 @@ html:root body :is(.pc-account-hero, .pc-lists-hero, .pc-service-hero, .pc-colla
    Logo da loja intacta e em destaque. Endereço/informativo/estatísticas
    numa linha de informações compacta; produtos na primeira tela. */
 html:root body .store-pro-shell {
-  width: min(1240px, calc(100% - 32px)) !important;
+  width: min(1400px, calc(100% - 32px)) !important;
   padding-block: 76px 26px !important;
 }
 html:root body .store-pro-hero {

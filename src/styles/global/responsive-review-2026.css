@@ -10,7 +10,7 @@ html { scroll-padding-top: 88px; }
 .pc-inner-nav a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; color: var(--px-ink); font-size: 14px; font-weight: 700; border-radius: 10px; text-decoration: none; }
 .pc-inner-nav a:hover { background: var(--px-brand-soft); }
 .pcx-header__nav .pcx-header__mobile-account { display: none; }
-.pcx-home .pcx-header__bar { max-width: 1240px; min-height: 72px; gap: 20px; }
+.pcx-home .pcx-header__bar { max-width: 1400px; min-height: 72px; gap: 20px; }
 .pcx-header__search { flex: 1; min-width: 160px; }
 .pcx-home .pcx-header__tools { gap: 8px; }
 .pcx-home .pcx-header__icon { display: none; } /* Já disponíveis no dock e na conta. */
@@ -25,7 +25,7 @@ html { scroll-padding-top: 88px; }
 /* Hero: uma busca principal, fotografia em enquadramento próprio e dados reais. */
 .pcx-home .pcx-hero { min-height: 480px; padding-block: 36px; background: #073b2b; border: 0; }
 .pcx-home .pcx-hero::before { background: linear-gradient(120deg, #073b2b, #0c513b); }
-.pcx-home .pcx-hero__inner { width: min(1240px, 100%); grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr); gap: 48px; align-items: center; }
+.pcx-home .pcx-hero__inner { width: min(1400px, 100%); grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr); gap: 48px; align-items: center; }
 .pcx-home .pcx-hero h1 { max-width: 18ch; font-size: clamp(36px, 3.9vw, 52px); line-height: 1.08; letter-spacing: -.035em; text-shadow: none; }
 .pcx-home .pcx-hero h1 strong { color: #94edb8; font-weight: 750; }
 .pcx-home .pcx-hero h1 strong::after { display: none; }
@@ -63,7 +63,7 @@ html { scroll-padding-top: 88px; }
 .pc-recovery h1 { font-size: clamp(28px, 5vw, 40px); margin: 0; }
 .pc-recovery p { color: var(--px-muted); line-height: 1.6; }
 .pc-recovery button, .pc-retry-button, .pc-catalog-notice button { min-height: 44px; padding: 10px 18px; border: 0; border-radius: 10px; background: #087843; color: white; font: inherit; font-weight: 700; cursor: pointer; }
-.pc-catalog-notice { width: min(1180px, calc(100% - 32px)); margin: 16px auto; padding: 20px; background: var(--px-surface); border: 1px solid var(--px-line); border-radius: 14px; }
+.pc-catalog-notice { width: min(1400px, calc(100% - 32px)); margin: 16px auto; padding: 20px; background: var(--px-surface); border: 1px solid var(--px-line); border-radius: 14px; }
 .pc-catalog-notice p { margin: 0 0 12px; }
 /* A trava de altura única (sem rolagem) da tela de login vive em
    taste-auth-2026.css, carregado antes deste arquivo. As três regras que
@@ -86,7 +86,7 @@ html { scroll-padding-top: 88px; }
 .ref-auth .ref-auth__recover { padding: 10px !important; }
 
 /* Diretórios: mantém a fotografia de cada ramo, com o mesmo ritmo e navegação. */
-.pharmacy-directory-page .pharmacy-directory { width: min(1180px, calc(100% - 48px)); gap: 24px; padding-block: 28px 48px; }
+.pharmacy-directory-page .pharmacy-directory { width: min(1400px, calc(100% - 48px)); gap: 24px; padding-block: 28px 48px; }
 .pharmacy-directory-page .pc26-sector-hero { min-height: 220px; border-radius: 20px; padding: 32px; }
 .pharmacy-directory-page .pharmacy-directory__hero-copy { padding: 0; }
 .pharmacy-directory-page .pharmacy-directory__hero h1 { font-size: clamp(32px, 4vw, 46px); line-height: 1.12; }
@@ -98,7 +98,7 @@ html { scroll-padding-top: 88px; }
 .pharmacy-directory-page .pharmacy-footer p,
 .pharmacy-directory-page .pharmacy-footer > small,
 .pharmacy-directory-page .pharmacy-footer__brand > span { color: #c4d9cf !important; font-size: 12px; line-height: 1.6; }
-.ref-footer .ref-shell { width: min(1180px, calc(100% - 40px)) !important; margin-inline: auto; }
+.ref-footer .ref-shell { width: min(1400px, calc(100% - 40px)) !important; margin-inline: auto; }
 
 /* Layout do formulário de colaboração: ver src/reference/CollaborationPage.css
    (fonte única, sem disputa de !important com este arquivo). */

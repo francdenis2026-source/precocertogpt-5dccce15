@@ -239,7 +239,7 @@
   }
   html:root body .ref-header .ref-menu { display: none !important; }
   /* Janela média: cidade sai antes de espremer a navegação */
-  @media (max-width: 1180px) {
+  @media (max-width: 1400px) {
     html:root body .ref-header .ref-location { display: none !important; }
     html:root body .ref-header .ref-header__app-brand small { display: none !important; }
     html:root body .ref-header .ref-nav a { padding: 0 10px !important; font-size: 14.5px !important; }

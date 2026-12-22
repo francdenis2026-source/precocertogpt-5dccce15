@@ -222,3 +222,98 @@ html:root body .search26-grid:not([data-view="compact"]):not([data-view="list"])
 html:root body :is(.search26-hero,.search26-page) figure :is(figcaption,div)[class*="badge"],
 html:root body .search26-page [class*="hero"] [class*="stat"]{background:rgb(6 32 26 / 78%) !important;color:#fff !important}
 html:root body .search26-page [class*="hero"] [class*="stat"] :is(strong,b,span,small,p){color:#fff !important}
+
+/* ==========================================================================
+   Rodada 3 — mais sóbrio e mais denso, como os sites de supermercado.
+   Cabeçalho branco; verde só na ação principal e no destaque de preço;
+   amarelo suave apenas na etiqueta "menor preço"; telas largas aproveitadas.
+   ========================================================================== */
+/* Computador: escala um pouco menor e conteúdo mais largo (containers até 1400 px) */
+@media (min-width:1200px){
+  html:root{zoom:.9}
+}
+
+/* Cabeçalho branco profissional (substitui a barra verde) */
+html:root body :is(.ref-header.ref-header,.pcx-header__bar.pcx-header__bar),html:root body .pcx-header{
+  background:var(--mk-surface) !important;border-bottom:1px solid var(--mk-line) !important;
+  box-shadow:0 1px 0 rgb(19 32 27 / 4%) !important;color:var(--mk-ink) !important}
+html:root body .pcx-header__bar.pcx-header__bar{border-bottom:0 !important;background:transparent !important;box-shadow:none !important}
+html:root body .ref-header.ref-header{--hd-canvas:var(--mk-surface);--hd-ink:var(--mk-ink);--hd-muted:var(--mk-muted);--hd-line:var(--mk-line);
+  --hd-soft:var(--brand-soft);--hd-accent:var(--mk-green);--hd-accent-ink:var(--mk-green-ink);--hd-on-accent:#fff}
+html:root body :is(.ref-header.ref-header,.pcx-header__bar.pcx-header__bar) :is(.ref-brand,.pcx-header__brand,.ref-header__app-brand,.ref-header__context-title,.ref-header__context),
+html:root body :is(.ref-header.ref-header,.pcx-header__bar.pcx-header__bar) :is(.ref-brand,.pcx-header__brand) :is(strong,span,b,p){color:var(--mk-ink) !important}
+html:root body :is(.ref-header.ref-header,.pcx-header__bar.pcx-header__bar) :is(.ref-brand,.pcx-header__brand) small{color:var(--mk-muted) !important}
+html:root body .ref-header.ref-header .ref-brand__dark{display:inline-flex !important}
+html:root body .ref-header.ref-header :is(.ref-brand__light,.ref-brand__inverse){display:none !important}
+html:root body :is(.ref-header.ref-header .ref-nav a,.pcx-header__bar.pcx-header__bar nav a,.pcx-header__bar.pcx-header__bar nav button){color:var(--mk-muted) !important;background:transparent !important;font-weight:600 !important}
+html:root body :is(.ref-header.ref-header .ref-nav a,.pcx-header__bar.pcx-header__bar nav a):hover{color:var(--mk-ink) !important;background:var(--brand-soft) !important}
+html:root body .ref-header.ref-header .ref-nav a:is(.is-active,[aria-current="page"]){color:var(--mk-green-ink) !important;background:transparent !important;
+  box-shadow:inset 0 -2px 0 var(--mk-green) !important;border-radius:0 !important}
+html:root body :is(.ref-header.ref-header,.pcx-header__bar.pcx-header__bar) :is(.ref-theme,.ref-menu,.pcx-header__icon,.pcx-header__menu,.ref-header__home,.ref-header__back,.ref-location,.ref-header__utility>a,.ref-header__utility>button,.ref-header__actions>a:not(.ref-signin),.ref-header__actions>button){
+  background:var(--mk-surface) !important;border:1px solid var(--mk-line) !important;color:var(--mk-ink) !important}
+html:root body :is(.ref-header.ref-header,.pcx-header__bar.pcx-header__bar) .ref-location :is(span,strong,b,small){color:var(--mk-ink) !important}
+html:root body :is(.ref-signin,.pcx-header__login,.pcx-header__nav-login),
+html:root body .pcx-header__bar :is(a,button)[class*="cta"],html:root body .pcx-header__bar a[href*="cadastro"]{
+  background:var(--mk-green) !important;border-color:var(--mk-green) !important;color:#fff !important;font-weight:700 !important}
+html:root body :is(.ref-signin,.pcx-header__login,.pcx-header__nav-login):hover{background:var(--mk-green-hover) !important}
+html:root body .pcx-header__bar :is(.pcx-header__login){background:var(--mk-surface) !important;color:var(--mk-ink) !important;border:1px solid var(--mk-line) !important}
+
+/* Preço em tinta escura (verde só no destaque), etiqueta "menor preço" suave */
+html:root body :is(.search26-price strong,.store-pro-grid>a footer b,.sector-product-card__price b,.pcx-product__price){color:var(--mk-ink) !important}
+html:root body :is(.search26-price small,.store-pro-grid>a footer em,.sector-product-card__price em){
+  background:#fff1c2 !important;color:#6b4e00 !important;font-weight:700 !important;font-size:10px !important;padding:1px 6px !important}
+html[data-theme="dark"] body :is(.search26-price small,.store-pro-grid>a footer em,.sector-product-card__price em){background:#3a3010 !important;color:#ffd25e !important}
+
+/* Ações repetidas em listas: contorno, não verde cheio */
+html:root body :is(.pharmacy-establishment__action,.pdl-compare__actions a,.pdl-compare__actions button){
+  background:var(--mk-surface) !important;color:var(--mk-green-ink) !important;border:1px solid var(--mk-line-strong) !important;box-shadow:none !important;font-weight:700 !important}
+html:root body :is(.pharmacy-establishment__action,.pdl-compare__actions a,.pdl-compare__actions button):hover{background:var(--mk-green-soft) !important;border-color:var(--mk-green) !important}
+html:root body .est-action--secondary{background:var(--mk-surface) !important;color:var(--mk-green-ink) !important}
+
+/* Cartões mais densos */
+html:root body :is(.search26-card,.store-pro-grid>a,.sector-product-card,.pcx-product){box-shadow:0 1px 2px rgb(19 32 27 / 5%) !important}
+html:root body :is(.search26-card .search26-copy,.sector-product-card__body){gap:3px}
+html:root body :is(h1){font-size:clamp(1.6rem,2.6vw,2.4rem)}
+html:root body :is(.ref-page,.search26-page,.store-pro-page) :is(h2){font-size:clamp(1.15rem,1.6vw,1.5rem)}
+
+/* Rodapé mais neutro */
+html:root body .ref-footer{background:#10201a !important}
+
+/* ---------- Correções de cor (claro e escuro) ---------- */
+/* Faixa sobre a foto da busca: sempre texto claro sobre fundo escuro */
+html:root body .search26-hero__visual :is(figcaption,div,span,p,strong,small,b){color:#fff !important}
+html:root body .search26-hero__visual > :is(figcaption,div){background:rgb(6 32 26 / 72%) !important;backdrop-filter:blur(6px)}
+html:root body .search26-hero__visual svg{color:#fff !important}
+/* Cartões de loja: sem borda dourada; selecionado em verde */
+html:root body .est-card{border-color:var(--mk-line) !important;box-shadow:0 1px 2px rgb(19 32 27 / 5%) !important}
+html:root body .est-card.is-selected{border-color:var(--mk-green) !important;box-shadow:0 0 0 1px var(--mk-green) !important}
+/* Selo "Preços atualizados" legível nos dois modos */
+html:root body .pc-store-updated{background:#fff4d6 !important;color:#6b4e00 !important;border:1px solid #f3dc9a !important}
+html:root body .pc-store-updated small{color:#8a6a10 !important}
+html[data-theme="dark"] body .pc-store-updated{background:#2e2710 !important;color:#ffd978 !important;border-color:#4a3e17 !important}
+html[data-theme="dark"] body .pc-store-updated small{color:#d9bf73 !important}
+/* Modo escuro: campos e caixas de busca sem fundo branco */
+html[data-theme="dark"] body :is(form,div):has(> input[type="search"]),
+html[data-theme="dark"] body :is(input[type="search"],input[type="text"],input[type="email"],input[type="password"],textarea,select){
+  background-color:#0f1a16 !important;color:var(--mk-ink) !important;border-color:var(--mk-line-strong) !important}
+html[data-theme="dark"] body :is(input,textarea)::placeholder{color:#7f938a !important}
+/* Modo escuro: botões verdes com texto escuro e sem brilho exagerado */
+html[data-theme="dark"] body :is(.ref-signin,.pcx-header__nav-login),
+html[data-theme="dark"] body .pcx-header__bar :is(a,button)[class*="cta"],html[data-theme="dark"] body .pcx-header__bar a[href*="cadastro"]{
+  background:#3fb88c !important;border-color:#3fb88c !important;color:#04150e !important}
+/* Modo escuro: foto do produto num quadro neutro, não um bloco branco solto */
+html[data-theme="dark"] body :is(.pcx-product__media,.store-pro-product-image,.search26-thumb,.sector-product-card__media,.pdl-gallery,.pdl-media) img{
+  background:#fff;border-radius:8px}
+html[data-theme="dark"] body :is(.pcx-product__media,.store-pro-product-image,.sector-product-card__media){background:#1a2a23 !important}
+/* Modo escuro: textos secundários com contraste suficiente */
+html[data-theme="dark"] body :is(small,.muted,[class*="__meta"],[class*="__sub"]){color:#a9bbb2}
+/* Modo claro: etiquetas e textos verdes sobre verde claro com contraste */
+html:root body :is(.pcx-chip,.search26-chip,[class*="chip"])[aria-pressed="true"]{color:var(--mk-green-ink) !important}
+/* Lojas com preço atualizado: destaque discreto (filete verde à esquerda), sem moldura dourada */
+html:root body .ref-store-card.is-price-updated{border-color:var(--mk-line) !important;box-shadow:inset 3px 0 0 var(--mk-green),0 1px 2px rgb(19 32 27 / 5%) !important}
+/* Busca do início no modo escuro */
+html[data-theme="dark"] body .pc26-hero-search{background:#13201b !important;border-color:var(--mk-line-strong) !important;box-shadow:none !important}
+html[data-theme="dark"] body .pc26-live-search__submit{background:#3fb88c !important;color:#04150e !important}
+html[data-theme="dark"] body .pc26-live-search__submit *{color:#04150e !important}
+/* Moldura da foto na busca (modo escuro) */
+html[data-theme="dark"] body .search26-thumb .pthumb{background:#1a2a23 !important}

@@ -48,7 +48,7 @@
 html:root body .store-pro-page .store-pro-toolbar:has(.store-pro-view) {
   grid-template-columns: minmax(0, 1fr) auto auto auto !important;
 }
-@media (max-width: 1180px) {
+@media (max-width: 1400px) {
   html:root body .store-pro-page .store-pro-toolbar:has(.store-pro-view) { grid-template-columns: 1fr 1fr auto !important; }
   html:root body .store-pro-page .store-pro-toolbar:has(.store-pro-view) .store-pro-search { grid-column: 1 / -1; }
 }

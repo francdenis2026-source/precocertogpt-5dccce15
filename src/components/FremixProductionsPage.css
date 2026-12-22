@@ -110,7 +110,7 @@ html body.pc-app-shell:has(.fx-page){
 .fx-hero__stats svg { width: 15px; height: 15px; color: var(--fx-cyan) }
 
 /* ---------- Assista às produções ---------- */
-.fx-watch { background: var(--fx-void); padding: clamp(56px, 8vw, 96px) clamp(20px, 5vw, 64px); max-width: 1240px; margin: 0 auto }
+.fx-watch { background: var(--fx-void); padding: clamp(56px, 8vw, 96px) clamp(20px, 5vw, 64px); max-width: 1400px; margin: 0 auto }
 .fx-watch__head { max-width: 760px; margin-bottom: clamp(28px, 4vw, 40px) }
 .fx-watch__head h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); color: #fff }
 .fx-watch__head p { max-width: 62ch; margin: 12px 0 14px; font-size: 14.5px; line-height: 1.6; color: var(--fx-muted) }
@@ -163,7 +163,7 @@ html body.pc-app-shell:has(.fx-page){
 .fx-about {
   background: var(--fx-void); color: var(--fx-ink);
   padding: clamp(56px, 8vw, 96px) clamp(20px, 5vw, 64px);
-  max-width: 1180px; margin: 0 auto;
+  max-width: 1400px; margin: 0 auto;
 }
 .fx-about__copy h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); color: #fff }
 .fx-about__copy > p { max-width: 74ch; margin: 16px 0 0; font-size: 15px; line-height: 1.65; color: var(--fx-muted) }

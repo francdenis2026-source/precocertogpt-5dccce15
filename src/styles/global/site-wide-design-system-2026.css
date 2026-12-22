@@ -852,7 +852,7 @@ html:root body :is(.ref-page, .search26-page, .sector-hub, .store-pro-page, .pdl
 /* Diretório por cidade e páginas de estabelecimentos parceiros:
    acabamento consistente sem apagar a identidade de cada negócio. */
 html:root body .city-page {
-  width: min(1240px, calc(100% - clamp(24px, 4vw, 56px)));
+  width: min(1400px, calc(100% - clamp(24px, 4vw, 56px)));
   margin-inline: auto;
   color: var(--brand-ink);
   font-family: var(--pc-font-body);
@@ -901,7 +901,7 @@ html:root body :is(.kelly-page, .sanduba-page) {
 }
 
 html:root body :is(.kelly-page, .sanduba-page) .kelly-shell {
-  width: min(1240px, calc(100% - clamp(24px, 4vw, 56px)));
+  width: min(1400px, calc(100% - clamp(24px, 4vw, 56px)));
   margin-inline: auto;
 }
 
@@ -1004,7 +1004,7 @@ html:root body .pc-account-page {
 }
 
 html:root body .pc-account-page .pc-account-shell {
-  width: min(1160px, calc(100% - clamp(24px, 4vw, 56px)));
+  width: min(1400px, calc(100% - clamp(24px, 4vw, 56px)));
   margin-inline: auto;
   padding-block: clamp(20px, 3vw, 36px) 48px;
 }

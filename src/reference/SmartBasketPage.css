@@ -64,7 +64,7 @@
 
 /* Design audit: planner settings remain secondary to the recommended basket;
    strategy choices express cost, store count and selection without color alone. */
-.smart-basket-shell{max-width:1180px;padding-top:18px}.smart-basket-hero{min-height:0;padding:clamp(20px,2.5vw,28px)}.smart-basket-hero h1{max-width:21ch}.smart-basket-hero p{max-width:62ch;font-size:14px;line-height:1.55}
+.smart-basket-shell{max-width:1400px;padding-top:18px}.smart-basket-hero{min-height:0;padding:clamp(20px,2.5vw,28px)}.smart-basket-hero h1{max-width:21ch}.smart-basket-hero p{max-width:62ch;font-size:14px;line-height:1.55}
 .smart-planner,.smart-product-picker{padding:16px;border-radius:18px}.money-input,.smart-controls select{min-height:46px}.money-input input,.smart-controls select{height:44px;font-size:14px}.smart-product-search{min-height:46px;height:auto}.smart-product-search input{font-size:14px}
 .smart-strategies>button{min-height:104px;border-radius:16px;padding:14px}.smart-strategies>button.is-active{border:2px solid var(--sb-green-strong);box-shadow:0 0 0 3px color-mix(in srgb,var(--sb-green-strong) 14%,transparent)}.smart-strategies b,.smart-summary>h2,.smart-plan-list article>b{font-variant-numeric:tabular-nums}.smart-strategies b{font-size:19px;color:var(--sb-green-strong)}
 .smart-summary{border-color:color-mix(in srgb,var(--sb-green-strong) 28%,var(--sb-line));box-shadow:0 12px 28px rgba(21,37,49,.07)}.smart-summary button{min-height:46px;background:var(--sb-green);color:#fff}.smart-summary button:hover{background:var(--sb-green-strong)}

@@ -229,7 +229,7 @@ html:root body .store-pro-hero:not(.store-pro-hero--pharmacies) .store-pro-copy 
    completo (display:none) em vez de só mudar de lugar — em tablet e celular
    a informação simplesmente sumia. Agora ele desce para uma linha própria,
    ocupando a largura toda do cartão da hero, em vez de desaparecer. */
-@media(max-width:1180px){.store-pro-shell{width:min(100% - 30px,1100px)}.store-pro-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.store-pro-toolbar{grid-template-columns:1fr 190px 175px}.store-pro-hero__content{grid-template-columns:74px minmax(0,1fr);row-gap:12px}.store-pro-status{grid-column:1/-1;min-width:0}}
+@media(max-width:1400px){.store-pro-shell{width:min(100% - 30px,1100px)}.store-pro-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.store-pro-toolbar{grid-template-columns:1fr 190px 175px}.store-pro-hero__content{grid-template-columns:74px minmax(0,1fr);row-gap:12px}.store-pro-status{grid-column:1/-1;min-width:0}}
 @media(max-width:860px){.store-pro-hero__content{grid-template-columns:60px 1fr;padding:18px 22px}.store-pro-logo{width:60px;height:60px;border-radius:15px}.store-pro-copy h1{font-size:clamp(1.5rem,6vw,2.3rem)}.store-pro-status{grid-column:1/-1;min-width:0}.store-pro-summary{grid-template-columns:1fr 1fr}.store-pro-summary article:nth-child(3){grid-column:1/-1;border-top:1px solid var(--pc-border)}.store-pro-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.store-pro-toolbar{position:relative;top:auto;grid-template-columns:1fr 1fr}.store-pro-search{grid-column:1/-1}.store-pro-catalog-hint{display:none}
   /* Em coluna única: divisória embaixo de cada item, não à direita — o
      grid horizontal com border-right não faz sentido depois que os itens

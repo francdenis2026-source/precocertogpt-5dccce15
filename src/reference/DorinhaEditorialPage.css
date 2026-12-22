@@ -243,7 +243,7 @@ html[data-theme="dark"] body.pc-app-shell .db-close p{
   background:var(--db-plum-900);color:var(--db-cream);
   padding:clamp(56px,8vw,96px) clamp(20px,5vw,64px);
   display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:clamp(32px,5vw,72px);
-  align-items:center;max-width:1180px;margin:0 auto;
+  align-items:center;max-width:1400px;margin:0 auto;
 }
 /* Selo circular da autora — a foto já vem recortada em círculo com uma
    borda desfocada decorativa; o corte de object-fit:cover sobre um

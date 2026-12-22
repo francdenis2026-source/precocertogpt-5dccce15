@@ -17,7 +17,7 @@
   --pdl-gap:clamp(.8rem,2vw,1.2rem);
   display:flex;flex-direction:column;min-height:100vh;color:var(--pdl-text);
 }
-.pdl-main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:clamp(.65rem,2vw,1.1rem) clamp(.85rem,3vw,1.4rem) clamp(2rem,5vw,3rem);display:flex;flex-direction:column;gap:var(--pdl-gap)}
+.pdl-main{flex:1;width:100%;max-width:1400px;margin:0 auto;padding:clamp(.65rem,2vw,1.1rem) clamp(.85rem,3vw,1.4rem) clamp(2rem,5vw,3rem);display:flex;flex-direction:column;gap:var(--pdl-gap)}
 .pdl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ---------- Hero ---------- */
@@ -138,7 +138,7 @@
 .pdl-back a svg{width:15px;height:15px}
 
 /* Estados */
-.pdl-skeleton,.pdl-state{max-width:1180px;margin:0 auto;padding:clamp(1rem,4vw,2.5rem);display:flex;flex-direction:column;gap:1rem}
+.pdl-skeleton,.pdl-state{max-width:1400px;margin:0 auto;padding:clamp(1rem,4vw,2.5rem);display:flex;flex-direction:column;gap:1rem}
 .pdl-skeleton__band{height:clamp(180px,26vw,240px);border-radius:var(--pdl-radius);background:rgba(125,125,125,.16);animation:pdl-fade 1.2s ease-in-out infinite}
 .pdl-skeleton__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
 .pdl-skeleton__panel{height:200px;border-radius:var(--pdl-radius);background:rgba(125,125,125,.12);animation:pdl-fade 1.2s ease-in-out infinite}
@@ -240,7 +240,7 @@
    similares e produtos da loja vencedora preenchem a janela.
    ============================================================ */
 .pdl-page{--pdl-green:#12805c;--pdl-green-soft:color-mix(in srgb,#12805c 12%,var(--pdl-surface))}
-.pdl-page .pdl-main{max-width:1240px}
+.pdl-page .pdl-main{max-width:1400px}
 .pdl-page .pdl-hero{background:var(--pdl-surface)!important;border:1px solid var(--pdl-border);box-shadow:0 10px 30px rgba(14,46,34,.07)}
 .pdl-page .pdl-hero__grid{grid-template-columns:minmax(0,1fr) clamp(280px,30vw,360px);align-items:center}
 .pdl-page .pdl-hero__copy{gap:.7rem;justify-content:center}

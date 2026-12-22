@@ -46,7 +46,7 @@ html:has(.sector-page){overflow-y:auto;scrollbar-width:none}
 html:has(.sector-page)::-webkit-scrollbar{width:0;height:0}
 body:has(.sector-page){overflow-x:hidden}
 .sector-page{width:100%;min-width:0;overflow-x:clip}
-.sector-page .sector-shell{width:min(1180px,calc(100vw - 40px));max-width:1180px}
+.sector-page .sector-shell{width:min(1400px,calc(100vw - 40px));max-width:1400px}
 .sector-page :is(.sector-hero__grid,.sector-hero__copy,.sector-hero aside,.sector-content,.sector-real-content){min-width:0}
 
 @media (min-width:901px){

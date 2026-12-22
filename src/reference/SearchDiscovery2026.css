@@ -20,7 +20,7 @@
   .search26-page .ref-header__inner{height:54px}
   .search26-page .ref-brand img{width:100px}
 }
-.search26-shell{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+.search26-shell{width:min(1400px,calc(100% - 40px));margin-inline:auto}
 .search26-main{padding-block:30px 54px}
 /* Mesmo padrão compacto de /explorar, /estabelecimentos, /cesta-inteligente e
    /cesta-basica: antes era um cartão plano sem nenhuma imagem — agora tem

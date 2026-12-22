@@ -15,14 +15,14 @@
 .sector-hub *, .sector-hub *::before, .sector-hub *::after { box-sizing: border-box; }
 .sector-hub a { color: inherit; text-decoration: none; }
 .sector-hub button { font: inherit; }
-.sector-hub__shell { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+.sector-hub__shell { width: min(1400px, calc(100% - 40px)); margin-inline: auto; }
 
 /* Hero curto: uma mensagem, dois dados e duas ações. Superfície do tema
    (não mais uma faixa verde-escura fixa) para casar com o resto do site,
    que já usa dourado como único destaque em /buscar e /estabelecimentos. */
 .sector-hub__hero {
   position: relative;
-  width: min(1160px, calc(100% - 40px));
+  width: min(1400px, calc(100% - 40px));
   margin: 20px auto 0;
   overflow: hidden;
   border-radius: 22px;

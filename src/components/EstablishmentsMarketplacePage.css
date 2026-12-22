@@ -2,7 +2,7 @@
 .est-page *{box-sizing:border-box}
 .est-page a{text-decoration:none;color:inherit}
 .est-page :is(a,button,input,select):focus-visible{outline:3px solid rgba(64,183,139,.34);outline-offset:2px}
-.est-shell{width:min(1240px,calc(100% - 28px));margin-inline:auto}
+.est-shell{width:min(1400px,calc(100% - 28px));margin-inline:auto}
 
 .est-header{flex:0 0 auto;border-bottom:1px solid var(--est-line);background:color-mix(in srgb,var(--est-bg) 92%,transparent);backdrop-filter:blur(14px)}
 .est-header__inner{min-height:52px;display:flex;align-items:center;gap:14px}
