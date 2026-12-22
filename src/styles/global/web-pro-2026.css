@@ -17,12 +17,12 @@
     --wp-muted: #55645d;
     --wp-line: #dce3df;
     --wp-accent: #0b6e4f;
-    --wp-accent-soft: #f0e7f8;
+    --wp-accent-soft: #e9f6f1;
     --wp-save: #0b8a55;
     --wp-save-ink: #06603b;
-    --wp-thumb: #f4f0f8;
+    --wp-thumb: #f1f7f5;
     --wp-radius: 18px;
-    --wp-shadow: 0 1px 2px rgb(31 20 48 / 5%), 0 10px 28px -18px rgb(31 20 48 / 22%);
+    --wp-shadow: 0 1px 2px rgb(23 45 37 / 5%), 0 10px 28px -18px rgb(23 45 37 / 22%);
   }
   html[data-theme="dark"] {
     --wp-canvas: #0c1512;
@@ -31,8 +31,8 @@
     --wp-ink: #eef5f1;
     --wp-muted: #a3b5ac;
     --wp-line: #26392f;
-    --wp-accent: #c79bf0;
-    --wp-accent-soft: #2e1d42;
+    --wp-accent: #a3e8cf;
+    --wp-accent-soft: #203f34;
     --wp-save: #34c98a;
     --wp-save-ink: #6fe0ad;
     --wp-thumb: #eaf2ee;
@@ -51,7 +51,7 @@
     --hp-accent-soft: var(--wp-accent-soft);
   }
   html[data-theme="dark"] body .pcx-header {
-    --hp-bg: rgb(24 15 36 / 94%);
+    --hp-bg: rgb(17 34 28 / 94%);
     --hp-line: var(--wp-line);
     --hp-ink: var(--wp-ink);
     --hp-muted: var(--wp-muted);
@@ -65,9 +65,9 @@
     margin-inline: auto;
   }
   html body .pcx-header__signup { background: var(--wp-accent); color: #fff; box-shadow: none; }
-  html[data-theme="dark"] body .pcx-header__signup { color: #241233; }
+  html[data-theme="dark"] body .pcx-header__signup { color: #153026; }
   html body .pcx-header .pc-radio__control { background: var(--wp-accent); }
-  html[data-theme="dark"] body .pcx-header .pc-radio__control { color: #241233; }
+  html[data-theme="dark"] body .pcx-header .pc-radio__control { color: #153026; }
   html body .pcx-header .ref-online__signal { color: var(--wp-save); }
 
   /* ── Home: largura organizada, respiro curto ── */
@@ -284,7 +284,7 @@
   html body .pc26-live-search__panel,
   html body .pcx-search-panel {
     border: 1px solid var(--wp-line); border-radius: 16px;
-    background: var(--wp-surface); box-shadow: 0 24px 56px -20px rgb(31 20 48 / 35%);
+    background: var(--wp-surface); box-shadow: 0 24px 56px -20px rgb(23 45 37 / 35%);
     overflow: hidden;
   }
 

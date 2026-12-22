@@ -51,7 +51,7 @@
   outline: 0;
   background: transparent;
   color: #462f46;
-  caret-color: #601e61;
+  caret-color: #245b47;
   -webkit-text-fill-color: #462f46;
   font: inherit;
   font-size: 1rem;
@@ -77,8 +77,8 @@
 }
 
 @media(hover:hover) and (pointer:fine){.pc-search-overlay__clear:hover {
-  background: #eee6ef;
-  color: #491c4a;
+  background: #e7eeeb;
+  color: #204638;
 }}
 
 .pc-search-overlay__clear:active { transform: scale(.95); }

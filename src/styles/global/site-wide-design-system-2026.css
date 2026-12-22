@@ -1159,7 +1159,7 @@ html:root body .acw-gap-hero p {
 }
 
 html:root body .acw-gap-hero small {
-  color: #cbb3f3 !important;
+  color: #b9edda !important;
 }
 
 html:root body .acw-gap-hero select {
@@ -1945,7 +1945,7 @@ html:root body .pc-user-menu > button {
 html:root body .pc-user-menu > header em,
 html:root body .pc-user-menu nav a > svg {
   background: color-mix(in srgb, var(--brand-primary) 22%, var(--brand-navy));
-  color: #e6dbf7;
+  color: #def4ec;
 }
 
 html:root body .pc-user-menu nav a:is(:hover, :focus-visible),

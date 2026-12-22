@@ -13,7 +13,7 @@ const RULES: Array<[RegExp, LucideIcon, string]> = [
   [/cerveja|vinho|whisky|vodka|cachaca/, Wine, "#8a5a1f"],
   [/limpeza|sabao|detergente|desinfet|amaciante/, SprayCan, "#2f7fb5"],
   [/bucal|dent|creme dental|escova/, Smile, "#2f8fa8"],
-  [/cabelo|shampoo|condicionador/, Scissors, "#9a4fb0"],
+  [/cabelo|shampoo|condicionador/, Scissors, "#58a78a"],
   [/higiene|sabonete|desodorante|absorvente/, ShowerHead, "#3c8fbd"],
   [/perfum|cuidados_pele|pele|cosmet/, Sparkles, "#b0548a"],
   [/acougue|carne|frango|calabresa|linguica|salsicha/, Beef, "#b5452f"],
@@ -40,7 +40,7 @@ export function categoryVisual(category?: string | null, name?: string | null) {
   const hay = norm(`${category || ""} ${name || ""}`);
   const cat = norm(category || "");
   const rule = RULES.find(([re]) => re.test(cat)) ?? RULES.find(([re]) => re.test(hay));
-  return { Icon: rule?.[1] ?? Package, color: rule?.[2] ?? "#6d5a9a" };
+  return { Icon: rule?.[1] ?? Package, color: rule?.[2] ?? "#609481" };
 }
 
 export function CategoryPlaceholder({ category, name, className = "", showLabel = true }: { category?: string | null; name?: string | null; className?: string; showLabel?: boolean }) {

@@ -141,7 +141,7 @@ html[data-theme="dark"] .msl-plan__missing{background:#3a2c10;color:#ffd58a}
 /* Detecção ao vivo: sugestões enquanto digita */
 .msl-live{position:relative;min-width:0}
 .msl-live textarea{width:100%;box-sizing:border-box}
-.msl-live__pop{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);max-height:min(420px,60vh);overflow-y:auto;border:1px solid var(--msl-line);border-radius:14px;background:var(--msl-surface);box-shadow:0 18px 40px rgb(30 15 60 / 18%)}
+.msl-live__pop{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);max-height:min(420px,60vh);overflow-y:auto;border:1px solid var(--msl-line);border-radius:14px;background:var(--msl-surface);box-shadow:0 18px 40px rgb(19 56 42 / 18%)}
 .msl-live__head,.msl-live__none,.msl-live__tip{margin:0;padding:10px 14px 6px;color:var(--msl-muted);font-size:12.5px}
 .msl-live__head b{color:var(--msl-brand)}
 .msl-live__none{padding:14px}

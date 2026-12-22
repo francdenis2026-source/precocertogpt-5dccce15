@@ -4,18 +4,18 @@
   opacity: 1 !important;
   visibility: visible !important;
   color: #462f46 !important;
-  caret-color: #601e61 !important;
+  caret-color: #245b47 !important;
   -webkit-text-fill-color: #462f46 !important;
   text-shadow: none !important;
 }
 
 .pc-search-overlay__floating-search input::selection {
-  background: rgba(96,30,97, .18);
+  background: rgba(36,91,71, .18);
   color: #462f46;
 }
 
 [data-theme="dark"] .pc-search-overlay__floating-search input {
   color: #452e45 !important;
-  caret-color: #601e61 !important;
+  caret-color: #245b47 !important;
   -webkit-text-fill-color: #452e45 !important;
 }

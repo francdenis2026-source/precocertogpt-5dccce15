@@ -1,7 +1,7 @@
-.est-page{--est-bg:#faf6fa;--est-paper:#fff;--est-ink:#552855;--est-muted:#806681;--est-line:rgba(56,23,56,.11);--est-blue:#c433c2;--est-blue-strong:#a0259e;--est-amber:#d89414;min-height:100dvh;display:flex;flex-direction:column;background:var(--est-bg);color:var(--est-ink);font-family:"Manrope Variable",Manrope,system-ui,sans-serif}
+.est-page{--est-bg:#faf6fa;--est-paper:#fff;--est-ink:#2c5143;--est-muted:#806681;--est-line:rgba(26,53,43,.11);--est-blue:#40b78b;--est-blue-strong:#309570;--est-amber:#d89414;min-height:100dvh;display:flex;flex-direction:column;background:var(--est-bg);color:var(--est-ink);font-family:"Manrope Variable",Manrope,system-ui,sans-serif}
 .est-page *{box-sizing:border-box}
 .est-page a{text-decoration:none;color:inherit}
-.est-page :is(a,button,input,select):focus-visible{outline:3px solid rgba(196,51,194,.34);outline-offset:2px}
+.est-page :is(a,button,input,select):focus-visible{outline:3px solid rgba(64,183,139,.34);outline-offset:2px}
 .est-shell{width:min(1240px,calc(100% - 28px));margin-inline:auto}
 
 .est-header{flex:0 0 auto;border-bottom:1px solid var(--est-line);background:color-mix(in srgb,var(--est-bg) 92%,transparent);backdrop-filter:blur(14px)}
@@ -42,7 +42,7 @@
 .est-scroll{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));align-content:start;gap:7px;padding-right:4px;scrollbar-width:thin}
 
 .est-card{display:flex;flex-direction:column;border:1px solid var(--est-line);border-radius:12px;background:var(--est-paper);overflow:hidden;transition:border-color 140ms ease,box-shadow 140ms ease}
-.est-card.is-selected{border-color:var(--est-blue);box-shadow:0 0 0 2px rgba(196,51,194,.14)}
+.est-card.is-selected{border-color:var(--est-blue);box-shadow:0 0 0 2px rgba(64,183,139,.14)}
 .est-card__main{display:flex;gap:9px;align-items:flex-start;padding:9px 10px 7px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .est-logo{width:38px;height:38px;flex:0 0 auto;display:grid;place-items:center;overflow:hidden;border-radius:10px;color:#fff}
 .est-logo img{width:100%;height:100%;object-fit:contain;padding:3px;background:var(--est-paper)}
@@ -52,7 +52,7 @@
 .est-card__row strong{font-size:.85rem;line-height:1.2;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .est-badges{display:flex;flex-wrap:wrap;gap:3px}
 .est-badge{min-height:18px;display:inline-flex;align-items:center;gap:3px;padding:0 5px;border-radius:999px;font-size:.55rem;font-weight:850}
-.est-badge--verified,.est-badge--online{background:#fcf0fc;color:var(--est-blue-strong)}
+.est-badge--verified,.est-badge--online{background:#f1fbf7;color:var(--est-blue-strong)}
 .est-badge--premium{background:#fff5dc;color:#a96808}
 .est-meta{display:flex;flex-wrap:wrap;gap:3px 8px;color:var(--est-muted);font-size:.63rem}
 .est-meta>span{display:inline-flex;align-items:center;gap:3px}
@@ -73,13 +73,13 @@
 .est-footer a{margin-left:auto;color:var(--est-blue);font-weight:800}
 .est-footer a+a{margin-left:0}
 
-@media(hover:hover) and (pointer:fine){@media(hover:hover) and (pointer:fine){.est-card:hover{border-color:rgba(196,51,194,.3);box-shadow:0 6px 18px rgba(56,23,56,.07)}}}
+@media(hover:hover) and (pointer:fine){@media(hover:hover) and (pointer:fine){.est-card:hover{border-color:rgba(64,183,139,.3);box-shadow:0 6px 18px rgba(26,53,43,.07)}}}
 @media(min-width:1024px){.est-page{height:100dvh;overflow:hidden}}
 
-html[data-theme="dark"] .est-page{--est-bg:#482148;--est-paper:#4c284c;--est-ink:#fcf0fc;--est-muted:#c6acc7;--est-line:rgba(225,191,225,.14);--est-blue:#eb84ea;--est-blue-strong:#f1aaf0}
+html[data-theme="dark"] .est-page{--est-bg:#254439;--est-paper:#2b493e;--est-ink:#f1fbf7;--est-muted:#c6acc7;--est-line:rgba(194,222,212,.14);--est-blue:#8de2c3;--est-blue-strong:#b0ebd5}
 html[data-theme="dark"] .est-brand img{filter:none}
-html[data-theme="dark"] :is(.est-header__cta,.est-filter.is-active,.est-action--primary){background:#b43cb4;color:#fff}
-html[data-theme="dark"] :is(.est-badge--verified,.est-badge--online){background:#471c47;color:#f3b5f2}
+html[data-theme="dark"] :is(.est-header__cta,.est-filter.is-active,.est-action--primary){background:#47a985;color:#fff}
+html[data-theme="dark"] :is(.est-badge--verified,.est-badge--online){background:#204336;color:#bbeddb}
 html[data-theme="dark"] .est-badge--premium{background:#392d16;color:#ffd47a}
 
 @media(max-width:1023px){

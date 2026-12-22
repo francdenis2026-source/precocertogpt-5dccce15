@@ -117,12 +117,12 @@
   html body .pcx-header__scrim {
     position: fixed; inset: 66px 0 0 0; z-index: 0;
     border: 0; padding: 0; cursor: pointer;
-    background: rgb(24 8 38 / 46%);
+    background: rgb(11 35 26 / 46%);
     animation: pcx-menu-fade 180ms ease both;
   }
   html body .pcx-header__nav {
-    --mm-surface: #ffffff; --mm-ink: #241233; --mm-muted: #6f5d85;
-    --mm-line: #ece4f5; --mm-soft: #f3ecfb; --mm-accent: #0b6e4f;
+    --mm-surface: #ffffff; --mm-ink: #153026; --mm-muted: #6f5d85;
+    --mm-line: #e6f3ee; --mm-soft: #edfaf5; --mm-accent: #0b6e4f;
     height: auto !important;
     max-height: calc(100dvh - 66px);
     overflow-y: auto; overscroll-behavior: contain;
@@ -131,12 +131,12 @@
     background: var(--mm-surface) !important;
     border-bottom: 1px solid var(--mm-line);
     border-radius: 0 0 22px 22px;
-    box-shadow: 0 24px 48px -18px rgb(36 10 58 / 38%) !important;
+    box-shadow: 0 24px 48px -18px rgb(14 54 39 / 38%) !important;
     z-index: 1;
   }
   html[data-theme="dark"] body .pcx-header__nav {
-    --mm-surface: #13201b; --mm-ink: #f4eefb; --mm-muted: #b7a6cc;
-    --mm-line: #33234a; --mm-soft: #2b1c40; --mm-accent: #c79bf0;
+    --mm-surface: #13201b; --mm-ink: #effaf6; --mm-muted: #a9c9bd;
+    --mm-line: #27463b; --mm-soft: #1f3d32; --mm-accent: #a3e8cf;
   }
   html body .pcx-header__menu-group,
   html body .pcx-header__menu-extras { display: grid; gap: 2px; }
@@ -180,7 +180,7 @@
     width: 42px; height: 42px; border-radius: 50%;
     background: var(--mm-accent); color: #fff;
   }
-  html[data-theme="dark"] body .pcx-header__menu-radio .pc-radio__control { color: #241233; }
+  html[data-theme="dark"] body .pcx-header__menu-radio .pc-radio__control { color: #153026; }
   html body .pcx-header__menu-radio .pc-radio__copy { display: grid !important; min-width: 0; gap: 1px; text-align: left; }
   html body .pcx-header__menu-radio .pc-radio__copy small {
     display: inline-flex; align-items: center; gap: 5px;
@@ -223,7 +223,7 @@
   html body .pcx-header__menu-head strong { font-size: 15px; font-weight: 800; }
   html body .pcx-header__menu-close {
     width: 40px; height: 40px; min-height: 40px; display: grid; place-items: center;
-    border: 0; border-radius: 12px; background: #f0e7f8; color: #075a40; cursor: pointer;
+    border: 0; border-radius: 12px; background: #e9f6f1; color: #075a40; cursor: pointer;
   }
-  html[data-theme="dark"] body .pcx-header__menu-close { background: #2e1d42; color: #c79bf0; }
+  html[data-theme="dark"] body .pcx-header__menu-close { background: #203f34; color: #a3e8cf; }
 }

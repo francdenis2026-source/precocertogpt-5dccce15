@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import "./SiteIntro.css";
 
 const SESSION_KEY = "pc-intro-shown";
-const DURATION = 2300;
+const DURATION = 3000;
 const DURATION_REDUCED = 1100;
 
-/** Abertura curta do PreçoCerto: mostra a marca e, em dois segundos, o que o
- *  site faz — o mesmo produto com preços diferentes e o menor em destaque.
+/** Abertura do Preço Certo: uma nota de mercado é "impressa" com o mesmo
+ *  produto em três lojas, a etiqueta amarela marca o menor preço e a marca
+ *  aparece. Mostra em três segundos o que o site faz.
  *  Aparece uma vez por sessão, só na home, e sai com qualquer toque, tecla ou
  *  rolagem. Não prende o foco nem esconde a página: é uma camada decorativa
  *  por cima de um conteúdo que já está pronto atrás dela. */
@@ -53,17 +54,22 @@ export function SiteIntro() {
   return (
     <div className={`pci ${state === "leaving" ? "is-leaving" : ""}`} aria-hidden="true">
       <div className="pci__stage">
-        <img className="pci__mark" src="/pwa-192x192.png" alt="" width="72" height="72" />
-        <p className="pci__brand">Preço<span>Certo</span></p>
-        <p className="pci__place">Feijó · Acre</p>
-
-        <div className="pci__demo">
-          <span className="pci__item">Arroz 1 kg</span>
-          <span className="pci__price pci__price--high">R$ 7,00</span>
-          <span className="pci__price pci__price--low">R$ 5,99<small>menor preço</small></span>
+        <div className="pci__receipt">
+          <p className="pci__rhead">Bolacha Miragina Água e Sal 330g</p>
+          <ul className="pci__rows">
+            <li><span>100% Feijoense</span><b>R$ 5,99</b></li>
+            <li><span>Comercial Central</span><b>R$ 5,50</b></li>
+            <li className="is-best"><span>Comercial Vanderley</span><b>R$ 5,00</b></li>
+          </ul>
+          <span className="pci__tag">menor preço</span>
+          <p className="pci__save">Economia de R$ 0,99 na mesma bolacha</p>
         </div>
 
-        <p className="pci__line">Veja onde está mais barato antes de sair de casa.</p>
+        <div className="pci__brandline">
+          <img className="pci__mark" src="/preco-certo-mark.svg?v=17" alt="" width="44" height="44" />
+          <p className="pci__brand">Preço Certo</p>
+        </div>
+        <p className="pci__line">Compare os mercados de Feijó antes de sair de casa.</p>
       </div>
       <span className="pci__bar" />
     </div>

@@ -15,8 +15,8 @@
     --mp-dock-h: calc(62px + env(safe-area-inset-bottom));
   }
   html[data-theme="dark"] {
-    --mp-acai: #b07fe0;
-    --mp-acai-strong: #c79bf0;
+    --mp-acai: #88d7ba;
+    --mp-acai-strong: #a3e8cf;
   }
 
   /* Base: sem inflação de fonte, sem rolagem lateral, números tabulares */
@@ -226,7 +226,7 @@
     padding: 4px 6px env(safe-area-inset-bottom) !important;
     background: var(--pc-surface, #fff) !important;
     border-top: 1px solid var(--pc-border, #dce3df) !important;
-    box-shadow: 0 -6px 24px rgba(31, 20, 48, .08);
+    box-shadow: 0 -6px 24px rgba(23, 45, 37, .08);
   }
   html[data-theme="dark"] body .ref-dock { background: #13201b !important; border-top-color: #26392f !important; }
   html body .ref-dock a {
@@ -412,7 +412,7 @@
     max-height: calc(100dvh - 60px); overflow-y: auto;
     padding: 8px 14px 16px !important; gap: 2px !important;
     border-radius: 0 0 22px 22px;
-    box-shadow: 0 24px 48px -18px rgb(36 10 58 / 38%) !important;
+    box-shadow: 0 24px 48px -18px rgb(14 54 39 / 38%) !important;
   }
   html body .ref-mobile-menu a {
     min-height: 52px !important; padding: 6px 10px !important;
@@ -486,7 +486,7 @@
   .ph-offers { gap: 10px !important; }
   .ph-offer {
     border-radius: 18px !important; border: 1px solid var(--ph-line, #dce3df);
-    box-shadow: 0 1px 2px rgba(31, 20, 48, .05); overflow: hidden;
+    box-shadow: 0 1px 2px rgba(23, 45, 37, .05); overflow: hidden;
   }
   .ph-offer.ph-skeleton { min-height: 224px !important; }
   .ph-offer__link { padding: 9px 11px 11px !important; gap: 3px !important; }
@@ -569,17 +569,17 @@
     width: 40px; height: 40px; min-height: 40px;
     display: grid; place-items: center;
     border: 0; border-radius: 12px;
-    background: var(--mp-acai-soft, #f0e7f8); color: var(--mp-acai-strong);
+    background: var(--mp-acai-soft, #e9f6f1); color: var(--mp-acai-strong);
     cursor: pointer;
   }
   html[data-theme="dark"] body .pcx-header__menu-close,
-  html[data-theme="dark"] body .ref-mobile-menu__close { background: #2e1d42; color: #c79bf0; }
+  html[data-theme="dark"] body .ref-mobile-menu__close { background: #203f34; color: #a3e8cf; }
   html body .pcx-header__menu-close svg,
   html body .ref-mobile-menu__close svg { width: 19px; height: 19px; }
   html body .ref-mobile-menu__scrim {
     position: fixed; inset: 0; z-index: 139;
     border: 0; padding: 0; cursor: pointer;
-    background: rgb(24 8 38 / 46%);
+    background: rgb(11 35 26 / 46%);
   }
   html body .ref-mobile-menu { z-index: 141; }
 

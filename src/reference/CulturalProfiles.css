@@ -20,7 +20,7 @@
   transition: transform .18s ease, border-color .18s ease;
 }
 
-.sector-profile-grid > a > svg:first-child { width: 44px; height: 44px; padding: 11px; border-radius: 12px; background: #4a233f; color: #fff; }
+.sector-profile-grid > a > svg:first-child { width: 44px; height: 44px; padding: 11px; border-radius: 12px; background: #27463b; color: #fff; }
 .sector-profile-grid > a > span { display: grid; gap: 4px; }
 .sector-profile-grid small { color: #8a5a27; font-size: 10px; font-weight: 850; letter-spacing: .08em; }
 .sector-profile-grid strong { font-family: "Outfit Variable", Outfit, sans-serif; font-size: 21px; }

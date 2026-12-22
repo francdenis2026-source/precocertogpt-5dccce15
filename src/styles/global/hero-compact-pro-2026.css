@@ -91,7 +91,7 @@ html:root body .store-pro-hero {
   border-radius: 18px !important;
 }
 html:root body .store-pro-hero__overlay {
-  background: linear-gradient(100deg, rgb(30 16 46 / 86%) 0%, rgb(30 16 46 / 62%) 42%, rgb(30 16 46 / 22%) 72%, rgb(30 16 46 / 4%) 100%) !important;
+  background: linear-gradient(100deg, rgb(19 43 34 / 86%) 0%, rgb(19 43 34 / 62%) 42%, rgb(19 43 34 / 22%) 72%, rgb(19 43 34 / 4%) 100%) !important;
   backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
 }
 html:root body .store-pro-hero__content {
@@ -101,17 +101,17 @@ html:root body .store-pro-hero__content {
 }
 html:root body .store-pro-logo { width: 84px !important; height: 84px !important; border-radius: 18px !important; }
 html:root body .store-pro-copy h1 { font-size: clamp(1.6rem, 2.8vw, 2.15rem) !important; margin-top: 4px !important; }
-html:root body .store-pro-page .store-pro-copy > span { color: #d9bcf5 !important; letter-spacing: .12em !important; }
+html:root body .store-pro-page .store-pro-copy > span { color: #c1f0df !important; letter-spacing: .12em !important; }
 html:root body .store-pro-specialties { margin-top: 9px !important; }
 html:root body .store-pro-specialties li { background: rgb(255 255 255 / 12%) !important; border-color: rgb(255 255 255 / 24%) !important; color: #fff !important; }
-html:root body .store-pro-specialties li b { background: rgb(185 131 224 / 32%) !important; color: #fff !important; }
+html:root body .store-pro-specialties li b { background: rgb(139 216 188 / 32%) !important; color: #fff !important; }
 html:root body .store-pro-status {
-  background: rgb(30 16 46 / 58%) !important; border-color: rgb(255 255 255 / 22%) !important;
+  background: rgb(19 43 34 / 58%) !important; border-color: rgb(255 255 255 / 22%) !important;
   padding: 9px 13px 9px 9px !important; border-radius: 13px !important;
 }
 html:root body .store-pro-status > svg { background: rgb(18 128 92 / 32%) !important; color: #7ee2b8 !important; }
-html:root body .store-pro-status small { color: #e6dcf2 !important; white-space: normal !important; }
-html:root body .store-pro-favorite { background: rgb(30 16 46 / 55%) !important; border-color: rgb(255 255 255 / 24%) !important; }
+html:root body .store-pro-status small { color: #def0e9 !important; white-space: normal !important; }
+html:root body .store-pro-favorite { background: rgb(19 43 34 / 55%) !important; border-color: rgb(255 255 255 / 24%) !important; }
 html:root body .store-pro-pharmacy-photo { max-height: 196px !important; }
 html:root body .store-pro-pharmacy-photo img { max-height: 196px !important; object-fit: cover !important; width: 100%; }
 
@@ -183,24 +183,24 @@ html:root body .store-pro-hero::after { content: none !important; display: none 
 html:root body .store-pro-hero { isolation: isolate !important; }
 html:root body .store-pro-hero__overlay {
   z-index: 0 !important;
-  background: linear-gradient(100deg, rgb(30 16 46 / 88%) 0%, rgb(30 16 46 / 66%) 40%, rgb(30 16 46 / 18%) 70%, rgb(30 16 46 / 0%) 100%) !important;
+  background: linear-gradient(100deg, rgb(19 43 34 / 88%) 0%, rgb(19 43 34 / 66%) 40%, rgb(19 43 34 / 18%) 70%, rgb(19 43 34 / 0%) 100%) !important;
 }
 html:root body .store-pro-hero__content { position: relative !important; z-index: 1 !important; }
 html:root body .store-pro-favorite { z-index: 2 !important; }
 html:root body .store-pro-hero--sector { background-position: center 42% !important; }
 @media (max-width: 767px) {
   html:root body .store-pro-hero__overlay {
-    background: linear-gradient(100deg, rgb(30 16 46 / 90%) 0%, rgb(30 16 46 / 72%) 55%, rgb(30 16 46 / 28%) 100%) !important;
+    background: linear-gradient(100deg, rgb(19 43 34 / 90%) 0%, rgb(19 43 34 / 72%) 55%, rgb(19 43 34 / 28%) 100%) !important;
   }
 }
 
 /* Busca própria da página de setor (açougues, farmácias, padarias…):
    barra limpa acima dos produtos, sugestões tocáveis, contagem honesta. */
-html:root body .sector-search{display:flex;align-items:center;gap:.55rem;margin:.7rem 0 .4rem;padding:.35rem .5rem .35rem .9rem;border:1px solid var(--border,#e5e0f0);border-radius:999px;background:var(--surface,#fff);color:var(--muted,#6b6480)}
+html:root body .sector-search{display:flex;align-items:center;gap:.55rem;margin:.7rem 0 .4rem;padding:.35rem .5rem .35rem .9rem;border:1px solid var(--border,#e1efea);border-radius:999px;background:var(--surface,#fff);color:var(--muted,#6b6480)}
 html:root body .sector-search svg{width:19px;height:19px;flex:none}
 html:root body .sector-search input{flex:1;min-width:0;min-height:42px;border:0;outline:0;background:transparent;color:inherit;font-size:1rem}
-html:root body .sector-search>button{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:rgba(124,58,237,.1);color:inherit;cursor:pointer}
+html:root body .sector-search>button{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:rgba(74,221,167,.1);color:inherit;cursor:pointer}
 html:root body .sector-search__suggestions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.35rem 0}
-html:root body .sector-search__suggestions button{min-height:36px;padding:0 .75rem;border-radius:999px;border:1px solid rgba(124,58,237,.28);background:rgba(124,58,237,.07);color:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+html:root body .sector-search__suggestions button{min-height:36px;padding:0 .75rem;border-radius:999px;border:1px solid rgba(74,221,167,.28);background:rgba(74,221,167,.07);color:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
 html:root body .sector-search__count{margin:.3rem 0 .6rem;font-size:.85rem;font-weight:600;opacity:.75}
-html:root body .sector-search__empty{margin:.6rem 0;padding:1rem;border-radius:14px;background:rgba(124,58,237,.06);font-size:.92rem}
+html:root body .sector-search__empty{margin:.6rem 0;padding:1rem;border-radius:14px;background:rgba(74,221,167,.06);font-size:.92rem}

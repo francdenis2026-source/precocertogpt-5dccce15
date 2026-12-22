@@ -84,7 +84,7 @@
 .sector-hub__arrow { width: 15px; color: var(--sh-blue); transition: transform 160ms var(--sh-ease); }
 .sector-hub__sector--pharmacies .sector-hub__sector-icon { background: color-mix(in srgb, #0f9ba6 13%, var(--pc-surface)); color: #087985; }
 .sector-hub__sector--bakery .sector-hub__sector-icon { background: var(--pc-gold-soft); color: #a65d00; }
-.sector-hub__sector--books .sector-hub__sector-icon { background: color-mix(in srgb, #7048c8 12%, var(--pc-surface)); color: #6540b8; }
+.sector-hub__sector--books .sector-hub__sector-icon { background: color-mix(in srgb, #54bc96 12%, var(--pc-surface)); color: #4bad89; }
 .sector-hub__sector--services .sector-hub__sector-icon { background: color-mix(in srgb, #53617a 12%, var(--pc-surface)); color: #53617a; }
 .sector-hub__sector--butchers .sector-hub__sector-icon { background: color-mix(in srgb, #d63b3b 12%, var(--pc-surface)); color: #c2372f; }
 .sector-hub__sector--food .sector-hub__sector-icon { background: color-mix(in srgb, #ef7f1a 13%, var(--pc-surface)); color: #c2650f; }
@@ -210,7 +210,7 @@
 
 html[data-theme="dark"] .sector-hub__sector--pharmacies .sector-hub__sector-icon { color: #67d8df; }
 html[data-theme="dark"] .sector-hub__sector--bakery .sector-hub__sector-icon { color: #ffc477; }
-html[data-theme="dark"] .sector-hub__sector--books .sector-hub__sector-icon { color: #c7b1ff; }
+html[data-theme="dark"] .sector-hub__sector--books .sector-hub__sector-icon { color: #bdf3df; }
 html[data-theme="dark"] .sector-hub__sector--services .sector-hub__sector-icon { color: #b6c1d7; }
 html[data-theme="dark"] .sector-hub__sector--butchers .sector-hub__sector-icon { color: #ff8a80; }
 html[data-theme="dark"] .sector-hub__sector--food .sector-hub__sector-icon { color: #ffb066; }

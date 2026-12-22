@@ -52,12 +52,12 @@ html:root body :is(.search26-price strong,.store-pro-grid>a footer b,.sector-pro
 html:root body .ref-header{background:color-mix(in srgb,var(--mk-surface) 92%,transparent) !important;
   backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
   border-bottom:1px solid var(--mk-line) !important;box-shadow:none !important}
-html:root body .ref-header .ref-nav a{border-radius:var(--mk-r-sm);font-weight:650;color:var(--mk-muted);
+html:root body .ref-header.ref-header .ref-nav a{border-radius:var(--mk-r-sm);font-weight:650;color:var(--mk-muted);
   transition:color .15s var(--mk-ease),background-color .15s var(--mk-ease)}
-html:root body .ref-header .ref-nav a:hover{color:var(--mk-ink);background:var(--brand-soft)}
-html:root body .ref-header .ref-nav a.is-active,html:root body .ref-header .ref-nav a[aria-current="page"]{
+html:root body .ref-header.ref-header .ref-nav a:hover{color:var(--mk-ink);background:var(--brand-soft)}
+html:root body .ref-header.ref-header .ref-nav a.is-active,html:root body .ref-header.ref-header .ref-nav a[aria-current="page"]{
   color:var(--mk-green-ink) !important;background:var(--mk-green-soft) !important;border-color:transparent !important}
-html:root body .ref-header .ref-nav a.is-active::after{background:var(--mk-green) !important}
+html:root body .ref-header.ref-header .ref-nav a.is-active::after{background:var(--mk-green) !important}
 html:root body .ref-signin{background:var(--mk-green) !important;color:#fff !important;border-color:var(--mk-green) !important;border-radius:var(--mk-r-sm) !important}
 html[data-theme="dark"] body .ref-signin{color:#04150e !important}
 
@@ -152,3 +152,73 @@ html:root body .ref-footer :is(p,small,li){color:#b9cdc3 !important}
   html:root body *,html:root body *::before,html:root body *::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important}
   html:root body :is(.search26-card,.store-pro-grid>a,.sector-product-card,.pcx-product,.ref-product-card):hover{transform:none}
 }
+
+/* ==========================================================================
+   Cara de supermercado: barra da marca em verde, preço como protagonista.
+   ========================================================================== */
+:root{--mk-bar:#0a5c42;--mk-bar-2:#0b6e4f}
+html[data-theme="dark"]{--mk-bar:#0b241b;--mk-bar-2:#0f2e23}
+
+/* Barra superior verde (páginas internas e início) */
+html:root body :is(.ref-header.ref-header,.pcx-header__bar.pcx-header__bar){
+  background:linear-gradient(180deg,var(--mk-bar-2),var(--mk-bar)) !important;
+  border-bottom:3px solid var(--mk-tag) !important;color:#fff !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;box-shadow:0 2px 10px rgb(6 32 26 / 18%) !important}
+html:root body :is(.ref-header.ref-header,.pcx-header__bar.pcx-header__bar) :is(.ref-brand,.pcx-header__brand,.ref-header__app-brand,.ref-header__context-title,.ref-header__context){color:#fff !important}
+html:root body :is(.ref-header.ref-header,.pcx-header__bar.pcx-header__bar) :is(.ref-brand,.pcx-header__brand) :is(strong,span,small,b,p){color:#fff !important}
+html:root body :is(.ref-header.ref-header,.pcx-header__bar.pcx-header__bar) :is(.ref-brand,.pcx-header__brand) small{color:#cfe7dc !important}
+/* Logo claro sobre o verde */
+html:root body .ref-header.ref-header .ref-brand__dark{display:none !important}
+html:root body .ref-header.ref-header .ref-brand__light,html:root body .ref-header.ref-header .ref-brand__inverse{display:inline-flex !important}
+/* Links do menu */
+html:root body :is(.ref-header .ref-nav a,.pcx-header__bar nav a,.pcx-header__bar nav button){color:#e3f3ec !important;background:transparent !important}
+html:root body :is(.ref-header .ref-nav a,.pcx-header__bar nav a):hover{color:#fff !important;background:rgb(255 255 255 / 10%) !important}
+html:root body .ref-header.ref-header .ref-nav a:is(.is-active,[aria-current="page"]){color:#fff !important;background:rgb(255 255 255 / 14%) !important;box-shadow:inset 0 -3px 0 var(--mk-tag) !important}
+html:root body .ref-header.ref-header .ref-nav a.is-active::after{display:none !important}
+/* Ícones e localização */
+html:root body :is(.ref-header.ref-header,.pcx-header__bar.pcx-header__bar) :is(.ref-theme,.ref-menu,.pcx-header__icon,.pcx-header__menu,.ref-header__home,.ref-header__back,.ref-location,.ref-header__utility>a,.ref-header__utility>button,.ref-header__actions>a:not(.ref-signin),.ref-header__actions>button){
+  background:rgb(255 255 255 / 12%) !important;border-color:rgb(255 255 255 / 22%) !important;color:#fff !important}
+html:root body :is(.ref-header.ref-header,.pcx-header__bar.pcx-header__bar) :is(.ref-location) :is(span,strong,b,small){color:#fff !important}
+html:root body :is(.ref-header.ref-header,.pcx-header__bar.pcx-header__bar) svg{color:currentColor}
+/* Entrar / Criar conta: amarelo de etiqueta */
+html:root body :is(.ref-signin,.pcx-header__login,.pcx-header__nav-login){background:var(--mk-tag) !important;border-color:var(--mk-tag) !important;color:var(--mk-tag-ink) !important;font-weight:800 !important}
+html:root body :is(.ref-signin,.pcx-header__login,.pcx-header__nav-login):hover{background:#ffd666 !important}
+html:root body .pcx-header__bar :is(a,button)[class*="cta"],html:root body .pcx-header__bar a[href*="cadastro"]{background:var(--mk-tag) !important;color:var(--mk-tag-ink) !important;border-color:var(--mk-tag) !important}
+/* Busca dentro da barra (início) */
+html:root body .pcx-header__search :is(input,button){border-color:transparent !important}
+
+/* Preço como protagonista nos cartões */
+html:root body :is(.search26-price strong,.pcx-product__price,.pcx-product__price strong){font-size:clamp(19px,2.2vw,23px) !important;line-height:1.05}
+html:root body .store-pro-grid>a footer b{font-size:19px !important}
+html:root body .sector-product-card__price b{font-size:19px !important}
+html:root body :is(.search26-card,.store-pro-grid>a,.sector-product-card,.pcx-product) :is(img){object-fit:contain}
+/* Selo de desconto (-56%) e "Economize": vermelho/amarelo de oferta */
+html:root body :is(.pcx-product__discount,.pcx-product__badge,[class*="discount-badge"]){background:var(--mk-up) !important;color:#fff !important;border-radius:6px !important;font-weight:800 !important}
+
+/* Variáveis do cabeçalho web antigo apontando para a barra verde */
+html:root body .ref-header.ref-header{--hd-canvas:var(--mk-bar);--hd-ink:#fff;--hd-muted:#d5ebe1;--hd-line:transparent;
+  --hd-soft:rgb(255 255 255 / 12%);--hd-accent:var(--mk-tag);--hd-accent-ink:var(--mk-tag-ink);--hd-on-accent:var(--mk-tag-ink)}
+/* Início: a faixa inteira verde, não só a caixa central */
+html:root body .pcx-header{background:var(--mk-bar) !important;border-bottom:3px solid var(--mk-tag) !important}
+html:root body .pcx-header__bar.pcx-header__bar{border-bottom:0 !important;box-shadow:none !important;background:transparent !important}
+
+/* Menu do celular: botão fechar abaixo do relógio/entalhe (área segura do iPhone e Android) */
+@media (max-width:899px){
+  html:root body :is(.ref-mobile-menu__head,.pcx-header__menu-head){
+    padding-top:calc(env(safe-area-inset-top, 0px) + 12px) !important;box-sizing:border-box}
+  html:root body :is(.ref-mobile-menu__close,.pcx-header__menu-close){
+    min-width:44px !important;min-height:44px !important;display:grid !important;place-items:center !important;
+    border-radius:12px !important;background:var(--brand-soft) !important;color:var(--mk-ink) !important;
+    border:1px solid var(--mk-line) !important;position:relative !important;top:auto !important}
+  html:root body :is(.ref-header.ref-header,.pcx-header){padding-top:env(safe-area-inset-top, 0px) !important}
+}
+
+/* Busca: produto sem foto mostra o ícone da categoria em tamanho visível (antes virava um ponto) */
+html:root body .search26-thumb :is(.pthumb,.pthumb__fallback,.pc-cat-ph){width:100% !important;height:100% !important;min-height:inherit;display:grid !important;place-items:center}
+html:root body .search26-thumb .pc-cat-ph__icon{width:52px !important;height:52px !important;min-width:52px;aspect-ratio:auto}
+html:root body .search26-grid:is([data-view="compact"],[data-view="list"]) .search26-thumb .pc-cat-ph__icon{width:30px !important;height:30px !important;min-width:30px}
+html:root body .search26-grid:not([data-view="compact"]):not([data-view="list"]) .search26-thumb .pc-cat-ph>small{display:block !important}
+/* Faixa sobre a foto do topo da busca: texto legível */
+html:root body :is(.search26-hero,.search26-page) figure :is(figcaption,div)[class*="badge"],
+html:root body .search26-page [class*="hero"] [class*="stat"]{background:rgb(6 32 26 / 78%) !important;color:#fff !important}
+html:root body .search26-page [class*="hero"] [class*="stat"] :is(strong,b,span,small,p){color:#fff !important}
