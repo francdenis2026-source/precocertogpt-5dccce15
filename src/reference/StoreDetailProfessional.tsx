@@ -1,4 +1,4 @@
-import marketsHeroPhoto from "../assets/sectors-2026/sector-markets-v3.jpg";
+import marketsHeroPhoto from "../assets/sectors-2026/store-aisle.webp";
 import butchersHeroPhoto from "../assets/sectors-2026/sector-butchers-v3.jpg";
 import bakeryHeroPhoto from "../assets/sectors-2026/sector-bakery-v3.jpg";
 import foodHeroPhoto from "../assets/sectors-2026/sector-food-v3.jpg";
@@ -6,52 +6,41 @@ import pharmacyHeroPhoto from "../assets/sectors-2026/sector-pharmacies-v3.jpg";
 import booksHeroPhoto from "../assets/sectors-2026/sector-books-v3.jpg";
 import servicesHeroPhoto from "../assets/sectors-2026/sector-services-v3.jpg";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useGSAP, gsap, ScrollTrigger } from "../lib/lightMotion";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { AlertTriangle, ArrowRight, BadgeCheck, ChevronLeft, ChevronRight, Clock3, Heart, Home, Info, MapPin, MessageCircle, PackageSearch, Search, ShieldCheck, SlidersHorizontal, Sparkles, Store, UserPlus } from "lucide-react";
+import { AlertTriangle, ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Clock3, Heart, Home, LayoutGrid, Lock, MapPin, MessageCircle, PackageSearch, Search, ShieldCheck, Store, X } from "lucide-react";
+import { categoryVisual } from "../components/catalog/CategoryPlaceholder";
+import { hasProfessionalProductPhoto } from "../data/productImageResolver";
 import { fetchCatalog } from "../data/remoteCatalog";
 import type { CatalogPayload, Product } from "../data/catalog";
 import { useIsGuest } from "../shop/useIsGuest";
 import { getStoreLogoUrl } from "../data/storeLogos";
 import { groupForStore } from "../data/businessTaxonomy";
 import { marketplaceSectors } from "./MarketplaceSectors";
-import { AppDock, PublicFooter, PublicHeader } from "./PublicChrome";
+import { AppDock, PublicFooter } from "./PublicChrome";
 import { shopSearch } from "../lib/shopSearch";
-import { ProductCard } from "../shop/ProductCard";
+import { ProductCard, ProductCardSkeleton } from "../shop/ProductCard";
+import { ProductPhoto } from "../shop/ProductPhoto";
+import { ShopHeader } from "../shop/ShopHeader";
 import { useStoreFavorites } from "../features/favorites/StoreFavoritesProvider";
-import { StoreUpdateBadge } from "../components/catalog/PriceChangeBadge";
 import { priceChange, priceKept } from "../lib/priceChange";
-import { buildStoreUpdates, isRecentUpdate } from "../lib/storeUpdates";
 import { CatalogViewToggle, useCatalogView } from "../components/catalog/CatalogViewToggle";
 import { humanizeCategory, properCaseIfShouting, whatsappHref } from "./storeDisplayFormat";
 import { categoryKey, dedupeCategories, formatCategoryLabel } from "../lib/categoryLabels";
-import "./StoreDetailProfessional.css";
-import "./StoreExperienceAcai2026.css";
-import "./StoreSectorHero.css";
-
-gsap.registerPlugin(ScrollTrigger);
+import "../shop/home.css";
+import "../shop/results.css";
+import "../shop/motion.css";
+import "../shop/store.css";
 
 // Ordem "atualização": alterados, depois mantidos, depois o resto.
 const updateRank = (product: { minPrice: number; previousPrice?: number; capturedAt: string }) =>
   priceChange(product.minPrice, product.previousPrice, product.capturedAt) ? 0 : priceKept(product.minPrice, product.previousPrice, product.capturedAt) ? 1 : 2;
 
-const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+const integer = new Intl.NumberFormat("pt-BR");
 const FREE_PREVIEW_LIMIT = 4;
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 24;
+const SHELF_SIZE = 12;
+const SHELVES = 8;
 
-
-// "/supermercado-hero.jpg" e "/hero-feijo-mercado-claro-2026.webp" saíram da
-// rotação: não são fotografias profissionais consistentes com as demais e
-// faziam lojas vizinhas (hash próximo) repetirem a mesma imagem destoante.
-const STORE_BACKDROPS = [marketsHeroPhoto];
-
-// Escolha estavel: a mesma loja recebe sempre a mesma imagem, e lojas
-// diferentes tendem a receber imagens diferentes.
-function storeBackdrop(key: string) {
-  let hash = 0;
-  for (let index = 0; index < key.length; index += 1) hash = (hash * 31 + key.charCodeAt(index)) >>> 0;
-  return STORE_BACKDROPS[hash % STORE_BACKDROPS.length];
-}
 
 // Cada setor recebe um hero próprio: mercados mantêm a fotografia real do
 // comércio, e os demais (farmácia, padaria, cultura, serviços) — sem fotos
@@ -62,7 +51,6 @@ function storeBackdrop(key: string) {
 // ("Açougue do João", "Panificadora Central"). Antes, qualquer tipo não
 // reconhecido virava "mercado" por padrão — e era por isso que açougue,
 // padaria e lanchonete apareciam com a foto e o rótulo de supermercado.
-const marketSectorId = "markets";
 function sectorForStore(store: { kind?: string | null; name?: string | null }) {
   const group = groupForStore(store);
   return marketplaceSectors.find(sector => sector.id === group.id) || marketplaceSectors[0];
@@ -76,6 +64,7 @@ function sectorForStore(store: { kind?: string | null; name?: string | null }) {
 // baixo). Além disso açougue e lanchonete não tinham entrada nenhuma neste
 // mapa, então caíam sem nenhum hero.
 const SECTOR_BACKDROPS: Record<string, string> = {
+  markets: marketsHeroPhoto,
   pharmacies: pharmacyHeroPhoto,
   bakery: bakeryHeroPhoto,
   books: booksHeroPhoto,
@@ -85,26 +74,10 @@ const SECTOR_BACKDROPS: Record<string, string> = {
   other: servicesHeroPhoto,
 };
 
-const SECTOR_TAGLINES: Record<string, string> = {
-  markets: "Consulte produtos, marcas e preços organizados para comparar antes de comprar.",
-  butchers: "Cortes, carnes e pescados deste açougue, com o preço à vista antes de você ir até lá.",
-  pharmacies: "Medicamentos, higiene e cuidados pessoais organizados por este estabelecimento de saúde.",
-  bakery: "Pães, bolos, salgados e doces desta casa, organizados para consulta antes de ir até lá.",
-  food: "Cardápio completo com preço aberto, para escolher o pedido antes de chamar no WhatsApp.",
-  books: "Obras, autoria e projeto cultural deste perfil, sem mistura com catálogo de supermercado.",
-  services: "Especialidade, contato e área de atendimento deste prestador de serviço local.",
-  other: "Produtos e informações deste comércio local, organizados para consulta.",
-};
-
 function normalize(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR").trim();
 }
 
-function cleanBrand(value?: string | null) {
-  const brand = (value || "").trim();
-  if (!brand || brand === "-" || brand === "—" || normalize(brand) === "nao identificada") return "Marca não informada";
-  return brand;
-}
 
 
 export function StoreDetailProfessional() {
@@ -116,25 +89,11 @@ export function StoreDetailProfessional() {
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Todos");
-  const [sort, setSort] = useState<"name" | "price-asc" | "price-desc" | "changed">("name");
+  const [sort, setSort] = useState<"name" | "price-asc" | "price-desc" | "changed">("price-asc");
+  const [browseAll, setBrowseAll] = useState(false);
   const [page, setPage] = useState(1);
   const [logoFailed, setLogoFailed] = useState(false);
-  const pageRef = useRef<HTMLDivElement>(null);
-
-  // Entrada suave da hero e revelação dos blocos abaixo dela ao rolar.
-  // O catálogo carrega de forma assíncrona, então a dependência em
-  // `loading` garante que a animação só rode depois que a hero de verdade
-  // existe no DOM (na primeira renderização, com loading=true, a página
-  // mostra só o spinner). Sem essa dependência o useGSAP rodaria uma vez no
-  // mount, antes do conteúdo aparecer, e nunca animaria nada.
-  useGSAP(() => {
-    if (loading || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.from(".store-pro-logo, .store-pro-copy > *", { y: 18, opacity: 0, duration: .6, stagger: .06, ease: "power3.out" });
-    gsap.utils.toArray<HTMLElement>(".store-pro-notice, .store-pro-summary").forEach((el, index) => {
-      gsap.from(el, { y: 14, opacity: 0, duration: .5, delay: .1 + index * .05, ease: "power2.out" });
-    });
-    gsap.from(".store-pro-catalog", { scrollTrigger: { trigger: ".store-pro-catalog", start: "top 88%", once: true }, y: 22, opacity: 0, duration: .55, ease: "power2.out" });
-  }, { scope: pageRef, dependencies: [loading] });
+  const catalogRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     let active = true;
@@ -203,25 +162,31 @@ export function StoreDetailProfessional() {
     const stamps = allProducts.map(product => product.capturedAt).filter(Boolean) as string[];
     const latest = stamps.length ? stamps.reduce((max, value) => value > max ? value : max) : catalog?.updatedAt;
     const date = latest ? new Date(latest) : null;
-    return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }) : null;
+    return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString("pt-BR", { day: "numeric", month: "long", timeZone: "America/Rio_Branco" }) : null;
   }, [allProducts, catalog]);
 
-  // Destaque da loja quando recebeu preços nos últimos dias.
-  const storeUpdate = useMemo(() => {
-    if (!store) return undefined;
-    const update = buildStoreUpdates(allProducts.map(product => ({ ...product, offers: undefined, establishmentId: store.id }))).get(String(store.id));
-    return isRecentUpdate(update) ? update : undefined;
-  }, [allProducts, store]);
   const changedCount = useMemo(() => allProducts.filter(product => priceChange(product.minPrice, product.previousPrice, product.capturedAt)).length, [allProducts]);
   const keptCount = useMemo(() => allProducts.filter(product => priceKept(product.minPrice, product.previousPrice, product.capturedAt)).length, [allProducts]);
 
-  const specialties = useMemo(() => {
-    const counts = new Map<string, number>();
+  // Corredores: cada categoria com a contagem, a foto de um item e, na
+  // vitrine, os produtos conferidos por último, do menor para o maior preço.
+  const aisles = useMemo(() => {
+    const groups = new Map<string, { key: string; label: string; products: Product[] }>();
     for (const product of allProducts) {
       const key = categoryKey(product.category);
-      if (key) counts.set(formatCategoryLabel(product.category), (counts.get(formatCategoryLabel(product.category)) || 0) + 1);
+      if (!key) continue;
+      const group = groups.get(key) ?? { key, label: humanizeCategory(formatCategoryLabel(product.category)), products: [] };
+      group.products.push(product);
+      groups.set(key, group);
     }
-    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const other = (key: string) => (key === "outros" ? 1 : 0);
+    return [...groups.values()]
+      .sort((a, b) => other(a.key) - other(b.key) || b.products.length - a.products.length)
+      .map(group => {
+        const ranked = [...group.products].sort((a, b) =>
+          Number(hasProfessionalProductPhoto(b)) - Number(hasProfessionalProductPhoto(a)) || (Date.parse(b.capturedAt) || 0) - (Date.parse(a.capturedAt) || 0));
+        return { ...group, cover: ranked.find(hasProfessionalProductPhoto), shelf: ranked.slice(0, SHELF_SIZE).sort((a, b) => a.minPrice - b.minPrice) };
+      });
   }, [allProducts]);
 
   const [catalogView, setCatalogView] = useCatalogView();
@@ -262,186 +227,169 @@ export function StoreDetailProfessional() {
   const signupHref = `/cadastro?redirect=${encodeURIComponent(`${location.pathname}${location.search}`)}`;
   const loginHref = `/login?redirect=${encodeURIComponent(`${location.pathname}${location.search}`)}`;
 
-  // Enquanto o catálogo carrega (raro agora que a página reaproveita o
-  // cache, mas ainda acontece na primeira visita ao site), mostra um
-  // esqueleto com a mesma "forma" da página real sobre um fundo com a
-  // identidade visual da marca, em vez de uma tela em branco com spinner —
-  // assim a transição parece parte do design, não uma falha de carregamento.
+  const pickCategory = (value: string) => {
+    setCategory(value);
+    setQuery("");
+    setBrowseAll(false);
+    catalogRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  };
+  const goToPage = (value: number) => {
+    setPage(value);
+    catalogRef.current?.scrollIntoView({ block: "start" });
+  };
+
   if (loading) return (
-    <main className="store-pro-skeleton" role="status" aria-live="polite">
-      <span className="store-pro-skeleton__sr">Carregando estabelecimento…</span>
-      <div className="store-pro-skeleton__hero">
-        <span className="store-pro-skeleton__logo" />
-        <div className="store-pro-skeleton__lines">
-          <span className="store-pro-skeleton__bar store-pro-skeleton__bar--kicker" />
-          <span className="store-pro-skeleton__bar store-pro-skeleton__bar--title" />
-          <span className="store-pro-skeleton__bar store-pro-skeleton__bar--text" />
-        </div>
-      </div>
-      <div className="store-pro-skeleton__grid">
-        {Array.from({ length: 8 }).map((_, index) => <span className="store-pro-skeleton__card" key={index} />)}
-      </div>
-    </main>
+    <div className="pcs-page pcs-shop">
+      <ShopHeader back />
+      <main id="conteudo-principal" role="status" aria-live="polite">
+        <span className="pcs-shop__sr">Carregando estabelecimento…</span>
+        <div className="pcs-shop__head" />
+        <div className="pcs-wrap pcs-shop__loading"><div className="pcs-grid" data-view="compact">{Array.from({ length: 12 }, (_, index) => <ProductCardSkeleton key={index} />)}</div></div>
+      </main>
+    </div>
   );
-  if (!store || !catalog) return <div className="ref-page store-pro-page pc-noheader-page">
-    <PublicHeader backOnly />
-    <main className="store-pro-state">
-      <Store aria-hidden="true" />
-      <h1>Estabelecimento não encontrado</h1>
-      <p>Este endereço não corresponde a uma loja ativa no catálogo.</p>
-      <div className="store-pro-state__actions">
-        <Link to="/estabelecimentos"><Home aria-hidden="true" /> Voltar aos estabelecimentos</Link>
-        <Link to="/buscar" className="store-pro-state__ghost"><Search aria-hidden="true" /> Buscar produtos e lojas</Link>
-      </div>
-    </main>
-  </div>;
+  if (!store || !catalog) return (
+    <div className="pcs-page pcs-shop">
+      <ShopHeader back />
+      <main id="conteudo-principal" className="pcs-wrap pcs-nothing">
+        <Store aria-hidden="true" />
+        <h2>Estabelecimento não encontrado</h2>
+        <p>Este endereço não corresponde a uma loja ativa no catálogo.</p>
+        <Link className="pcs-btn" to="/estabelecimentos"><Home aria-hidden="true" /> Ver todas as lojas</Link>
+      </main>
+      <PublicFooter />
+      <AppDock current="stores" />
+    </div>
+  );
 
   const startResult = filteredProducts.length ? (safePage - 1) * PAGE_SIZE + 1 : 0;
   const endResult = Math.min(safePage * PAGE_SIZE, filteredProducts.length);
   const logoUrl = getStoreLogoUrl(store.name);
-  const isBonsAmigos = normalize(store.name).includes("bons amigos");
-  const sector = sectorForStore(store);
-  const isMarketSector = sector.id === marketSectorId;
-  const backdrop = isMarketSector ? storeBackdrop(store.slug || String(store.id)) : SECTOR_BACKDROPS[sector.id];
   const showLogo = logoUrl && !logoFailed;
+  const sector = sectorForStore(store);
   const SectorIcon = sector.icon;
+  const backdrop = SECTOR_BACKDROPS[sector.id] || marketsHeroPhoto;
+  const neighborhood = store.neighborhood && store.neighborhood !== "—" ? store.neighborhood : "";
   // Todos os estabelecimentos são de Feijó-AC, CEP 69960-000: incluir isso
   // sempre na busca do mapa evita que o Google Maps resolva o nome da loja
-  // para outro lugar do Brasil (ou não encontre nada) quando o nome sozinho
-  // é ambíguo ou pouco conhecido fora da cidade.
-  // O endereço cadastrado, quando existe, é mais preciso que nome + bairro
-  // para o Google Maps resolver o lugar certo em nomes ambíguos.
+  // para outro lugar do Brasil. O endereço cadastrado, quando existe, é mais
+  // preciso que nome + bairro.
   const mapsQuery = encodeURIComponent(store.address
     ? `${store.address}, Feijó - AC, 69960-000, Brasil`
-    : `${store.name}, ${store.neighborhood && store.neighborhood !== "—" ? `${store.neighborhood}, ` : ""}Feijó - AC, 69960-000, Brasil`);
+    : `${store.name}, ${neighborhood ? `${neighborhood}, ` : ""}Feijó - AC, 69960-000, Brasil`);
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
   const hasWhatsapp = Boolean(store.whatsapp && store.whatsapp.replace(/\D/g, "").length >= 10);
   const displayName = properCaseIfShouting(store.name);
+  const favorite = isStoreFavorite(store.id);
+  const filtering = Boolean(query.trim()) || category !== "Todos";
+  // Loja pequena não precisa de prateleiras: mostra a lista inteira de uma vez.
+  const showShelves = !filtering && !browseAll && aisles.length > 2 && allProducts.length > PAGE_SIZE;
+  const activeAisle = category === "Todos" ? "" : categoryKey(category);
+  const listTitle = query.trim() ? `Resultados para “${query.trim()}”` : category === "Todos" ? "Todos os produtos" : humanizeCategory(category);
 
-  return <div className={`ref-page store-pro-page pc-noheader-page${isBonsAmigos ? " store-pro-page--bons-amigos" : ""}`} ref={pageRef}>
-    <PublicHeader backOnly />
-    <main id="conteudo-principal" className="store-pro-shell">
-      {/* A linha de topo com o endereço só existe quando não há um endereço
-          cadastrado: quando há, o card "Endereço" logo abaixo já mostra o
-          mesmo texto — mostrar os dois duplicava a informação na tela. */}
-      {!store.address && <div className="store-pro-topline store-pro-topline--location-only">
-        <a href={mapsHref} target="_blank" rel="noreferrer"><MapPin aria-hidden="true" /> {store.neighborhood && store.neighborhood !== "—" ? `${store.neighborhood}, ` : ""}Feijó · Acre · CEP 69960-000</a>
-      </div>}
-
-      <section
-        className={`store-pro-hero${isBonsAmigos ? " store-pro-hero--bons-amigos" : ""}${isMarketSector ? "" : ` store-pro-hero--sector store-pro-hero--${sector.id}`}`}
-        aria-labelledby="store-title"
-        style={backdrop && sector.id !== "pharmacies" ? { backgroundImage: `url('${backdrop}')` } : undefined}
-      >
-        {sector.id !== "pharmacies" && <div className="store-pro-hero__overlay" />}
-        {/* Havia aqui uma arte exclusiva do Bons Amigos apontando para
-            /branding/bons-amigos-hero.jpg, que nunca existiu no repositorio: a
-            loja abria com uma imagem quebrada e sem o fundo do setor, porque a
-            excecao tambem desligava o backdrop. Agora a loja usa o mesmo hero
-            das outras; as classes de marca continuam disponiveis para estilo. */}
-        {!isMarketSector && sector.id !== "pharmacies" && <SectorIcon className="store-pro-hero__watermark" aria-hidden="true" />}
-        {/* Favoritar vira um botão-ícone fixo no canto do cartão, fora do
-            fluxo do conteúdo: antes disputava uma linha inteira própria com
-            o selo de "catálogo verificado", empilhando dois blocos quase
-            idênticos (mesmo fundo de vidro escuro, mesmo formato de pílula)
-            um embaixo do outro — a repetição visual era o que mais pesava
-            na leitura da hero. */}
-        <button
-          type="button"
-          className={`store-pro-favorite${isStoreFavorite(store.id) ? " is-active" : ""}`}
-          onClick={() => void toggleStoreFavorite(store.id, `${location.pathname}${location.search}`)}
-          aria-pressed={isStoreFavorite(store.id)}
-          aria-label={isStoreFavorite(store.id) ? `Remover ${store.name} dos favoritos` : `Favoritar ${store.name}`}
-        >
-          <Heart aria-hidden="true" fill={isStoreFavorite(store.id) ? "currentColor" : "none"} />
-        </button>
-        <div className="store-pro-hero__content">
-          <div className={`store-pro-logo${showLogo ? " has-image" : ""}`} style={!showLogo ? { background: store.color } : undefined}>
+  return <div className="pcs-page pcs-shop">
+    <ShopHeader back />
+    <main id="conteudo-principal">
+      <section className="pcs-shop__head" aria-labelledby="store-title">
+        <img className="pcs-shop__photo" src={backdrop} alt="" fetchPriority="high" decoding="async" />
+        <div className="pcs-wrap">
+          <span className="pcs-shop__logo">
             {showLogo
               ? <img src={logoUrl} alt={`Logomarca ${store.name}`} width="92" height="92" onError={() => setLogoFailed(true)} />
-              : <Store />}
-          </div>
-          <div className="store-pro-copy">
-            <span><SectorIcon aria-hidden="true" /> {sector.shortLabel.toLocaleUpperCase("pt-BR")} · FEIJÓ, ACRE</span>
+              : <SectorIcon aria-hidden="true" />}
+          </span>
+          <div className="pcs-shop__id">
             <h1 id="store-title">{displayName}</h1>
-            {specialties.length > 0 && <ul className="store-pro-specialties" aria-label="Especialidades do estabelecimento">
-              {specialties.map(([label, count]) => <li key={label}>{humanizeCategory(label)}<b>{count}</b></li>)}
-            </ul>}
-            <p>{SECTOR_TAGLINES[sector.id] || SECTOR_TAGLINES[marketSectorId]}</p>
+            <p><strong>{integer.format(allProducts.length || store.products)} produtos</strong>{lastUpdatedLabel && <>, preços de {lastUpdatedLabel}</>}</p>
+            <p className="pcs-shop__place"><MapPin aria-hidden="true" /> {store.address || `${neighborhood ? `${neighborhood}, ` : ""}Feijó, Acre`}</p>
+            {store.openingHours && <p className="pcs-shop__place"><Clock3 aria-hidden="true" /> {store.openingHours}</p>}
           </div>
-          {/* Selo único de confiança: antes existiam dois blocos separados
-              (a linha "N produtos · informações organizadas" e o cartão
-              "catálogo verificado") repetindo a mesma ideia — confiabilidade
-              do catálogo — em lugares e formatos diferentes. Um só bloco,
-              com os dois dados reais (contagem e data) na legenda. */}
-          <div className="store-pro-status">
-            <BadgeCheck aria-hidden="true" />
-            <span>
-              <strong>Catálogo verificado</strong>
-              <small>{allProducts.length || store.products} produtos · {lastUpdatedLabel ? `atualizado em ${lastUpdatedLabel}` : "dados locais organizados"}</small>
-            </span>
+          <div className="pcs-shop__actions">
+            {hasWhatsapp && <a className="pcs-btn" href={whatsappHref(store.whatsapp as string, `Olá! Vi o catálogo de ${store.name} no PreçoCerto e queria falar sobre um produto.`)} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" /> WhatsApp</a>}
+            <a className="pcs-btn pcs-btn--quiet" href={mapsHref} target="_blank" rel="noreferrer"><MapPin aria-hidden="true" /> Como chegar</a>
+            <button type="button" className={`pcs-shop__fav${favorite ? " is-on" : ""}`} onClick={() => void toggleStoreFavorite(store.id, `${location.pathname}${location.search}`)}
+              aria-pressed={favorite} aria-label={favorite ? `Remover ${store.name} dos favoritos` : `Favoritar ${store.name}`}>
+              <Heart aria-hidden="true" fill={favorite ? "currentColor" : "none"} />
+            </button>
           </div>
-          {storeUpdate && <button type="button" className="store-pro-updated" onClick={() => { setSort("changed"); document.getElementById("store-catalog-title")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} disabled={!storeUpdate.changed && !storeUpdate.kept} aria-label={storeUpdate.changed || storeUpdate.kept ? "Ver produtos da última atualização" : undefined}>
-            <StoreUpdateBadge update={storeUpdate} />
-          </button>}
         </div>
-        {sector.id === "pharmacies" && <figure className="store-pro-pharmacy-photo">
-          <img src={pharmacyHeroPhoto} alt="" width="1280" height="720" fetchPriority="high" />
-        </figure>}
       </section>
 
-      {/* Contato direto: endereço, WhatsApp e horário existem no cadastro mas
-          não apareciam em nenhum lugar do perfil (só nos cards da listagem).
-          Fica logo abaixo da hero — mesmo cartão único de divisórias já
-          usado no resumo (.store-pro-summary), em vez de pílulas soltas com
-          bordas e sombras próprias flutuando acima da foto, desconectadas
-          de tudo. Fica visível também no mobile. */}
-      {(store.address || hasWhatsapp || store.openingHours) && <section className="store-pro-contact" aria-label="Contato e localização do estabelecimento">
-        {store.address && <a href={mapsHref} target="_blank" rel="noreferrer" className="store-pro-contact__item"><MapPin aria-hidden="true" /><span><b>Endereço</b>{store.address}</span></a>}
-        {store.openingHours && <span className="store-pro-contact__item"><Clock3 aria-hidden="true" /><span><b>Horário</b>{store.openingHours}</span></span>}
-        {hasWhatsapp && <a href={whatsappHref(store.whatsapp as string, `Olá! Vi o catálogo de ${store.name} no PreçoCerto e queria falar sobre um produto.`)} target="_blank" rel="noreferrer" className="store-pro-contact__item store-pro-contact__whatsapp"><MessageCircle aria-hidden="true" /><span><b>WhatsApp</b>Falar com a loja</span></a>}
-      </section>}
+      {sector.id === "pharmacies" && <p className="pcs-wrap pcs-shop__alert"><AlertTriangle aria-hidden="true" /> <span>Preços e disponibilidade são informativos. Medicamentos exigem orientação farmacêutica e, quando indicado por lei, receita.</span></p>}
 
-      <div className="store-pro-notice"><Info aria-hidden="true" /><span><strong>Catálogo informativo</strong><small>O PreçoCerto exibe informações de produtos e preços. Este espaço ainda não representa venda direta ou canal oficial do estabelecimento.</small></span></div>
-
-      {sector.id === "pharmacies" && <div className="store-pro-notice store-pro-notice--warning"><AlertTriangle aria-hidden="true" /><span><strong>Aviso sanitário</strong><small>Preços e disponibilidade são informativos. Medicamentos exigem orientação farmacêutica e, quando indicado por lei, apresentação de receita — consulte a farmácia antes de comprar.</small></span></div>}
-
-      <section className="store-pro-summary" aria-label="Resumo do estabelecimento">
-        <article><strong>{allProducts.length}</strong><span>produtos encontrados</span></article>
-        <article><strong>{Math.max(1, categories.length - 1)}</strong><span>categorias disponíveis</span></article>
-        <article><ShieldCheck /><span><b>Compare com clareza</b><small>Marca, embalagem e preço visíveis</small></span></article>
-      </section>
-
-      <section className="store-pro-catalog" aria-labelledby="store-catalog-title">
-        <header className="store-pro-catalog-head">
-          <div><span>CATÁLOGO</span><h2 id="store-catalog-title">Produtos deste estabelecimento</h2><p>{filteredProducts.length} {filteredProducts.length === 1 ? "resultado" : "resultados"}{query || category !== "Todos" ? " com os filtros atuais" : " disponíveis"}</p></div>
-          <span className="store-pro-catalog-hint"><Search /> Pesquise por nome, marca ou categoria</span>
-        </header>
-
-        <div className="store-pro-toolbar">
-          <label className="store-pro-search"><Search /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Ex.: refresco, Brassuk, leite em pó…" aria-label="Buscar no catálogo do estabelecimento" /></label>
-          <label className="store-pro-select"><SlidersHorizontal /><select value={category} onChange={event => setCategory(event.target.value)} aria-label="Filtrar por categoria">{categories.map(item => <option key={item} value={item}>{item === "Todos" ? item : humanizeCategory(item)}</option>)}</select></label>
-          <label className="store-pro-select"><select value={sort} onChange={event => setSort(event.target.value as typeof sort)} aria-label="Ordenar produtos"><option value="name">Ordenar: A-Z</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option>{(changedCount > 0 || keptCount > 0) && <option value="changed">Última atualização primeiro ({changedCount} alterados · {keptCount} mantidos)</option>}</select></label>
-          <CatalogViewToggle value={catalogView} onChange={setCatalogView} className="store-pro-view" />
-        </div>
-
-        {visibleProducts.length ? <div className="pcs-grid" data-view={catalogView}>
-          {shownProducts.map((product, index) => <ProductCard key={product.id} product={product} atStore={store.id} eager={index < 6} />)}
-          {teaserProducts.map(product => <ProductCard key={product.id} product={product} atStore={store.id} lockedTo={signupHref} />)}
-        </div> : <div className="store-pro-empty"><PackageSearch /><h3>Nenhum produto encontrado</h3><p>Tente outro nome ou remova algum filtro.</p><button type="button" className="pc-btn pc-btn--ghost" onClick={() => { setQuery(""); setCategory("Todos"); }}>Limpar filtros</button></div>}
-
-        {isGuest && lockedTotal > 0 ? <div className="store-pro-gate"><div className="store-pro-gate__icon"><Sparkles aria-hidden="true" /></div><div className="store-pro-gate__copy"><h3>Veja os outros {lockedTotal} {lockedTotal === 1 ? "produto" : "produtos"} deste catálogo</h3><p>Visitantes veem uma prévia. Crie uma conta gratuita para comparar 100% dos preços deste e de outros estabelecimentos de Feijó.</p></div><div className="store-pro-gate__actions"><Link className="pc-btn pc-btn--primary" to={signupHref}><UserPlus aria-hidden="true" /> Criar conta grátis</Link><Link className="store-pro-gate__login" to={loginHref}>Já tenho conta</Link></div></div> : pageCount > 1 && <nav className="store-pro-pagination" aria-label="Paginação do catálogo">
-          <span>Mostrando {startResult}-{endResult} de {filteredProducts.length}</span>
-          <div><button type="button" disabled={safePage === 1} onClick={() => setPage(value => Math.max(1, value - 1))} aria-label="Página anterior"><ChevronLeft /></button>{Array.from({ length: pageCount }, (_, index) => index + 1).filter(number => number === 1 || number === pageCount || Math.abs(number - safePage) <= 1).map((number, index, list) => <span key={number}>{index > 0 && number - list[index - 1] > 1 && <i>…</i>}<button type="button" className={number === safePage ? "is-active" : ""} aria-current={number === safePage ? "page" : undefined} onClick={() => setPage(number)}>{number}</button></span>)}<button type="button" disabled={safePage === pageCount} onClick={() => setPage(value => Math.min(pageCount, value + 1))} aria-label="Próxima página"><ChevronRight /></button></div>
+      <div className="pcs-wrap pcs-shop__body">
+        {aisles.length > 1 && <nav className="pcs-aisles" aria-label="Categorias da loja">
+          <h2>Categorias</h2>
+          <ul>
+            <li><button type="button" aria-pressed={!activeAisle} onClick={() => pickCategory("Todos")}>
+              <span className="pcs-photo pcs-aisles__all"><LayoutGrid aria-hidden="true" /></span><span>Todas</span><small>{integer.format(allProducts.length)}</small>
+            </button></li>
+            {aisles.map(aisle => {
+              const { Icon } = categoryVisual(aisle.products[0].category);
+              return <li key={aisle.key}><button type="button" aria-pressed={activeAisle === aisle.key} onClick={() => pickCategory(aisle.products[0].category)}>
+                {aisle.cover ? <ProductPhoto product={aisle.cover} /> : <span className="pcs-photo"><span className="pcs-photo__none"><Icon aria-hidden="true" /></span></span>}
+                <span>{aisle.label}</span><small>{integer.format(aisle.products.length)}</small>
+              </button></li>;
+            })}
+          </ul>
         </nav>}
-      </section>
 
-      <aside className="store-pro-bottom-note">
-        <ShieldCheck aria-hidden="true" /><strong>Informação para comparação</strong><span>Confirme estoque, disponibilidade e condições diretamente no estabelecimento.</span>
-        {hasWhatsapp
-          ? <a className="pc-btn pc-btn--ghost" href={whatsappHref(store.whatsapp as string, `Olá! Vi o catálogo de ${store.name} no PreçoCerto e queria confirmar um produto.`)} target="_blank" rel="noreferrer">Falar com a loja <ArrowRight aria-hidden="true" /></a>
-          : <a className="pc-btn pc-btn--ghost" href={mapsHref} target="_blank" rel="noreferrer">Ver no mapa <ArrowRight aria-hidden="true" /></a>}
-      </aside>
+        <section className="pcs-shop__catalog" ref={catalogRef} aria-label="Produtos da loja">
+          <div className="pcs-shop__tools">
+            <label className="pcs-shop__search">
+              <Search aria-hidden="true" />
+              <input value={query} onChange={event => setQuery(event.target.value)} placeholder={`Buscar em ${displayName}`} aria-label={`Buscar produtos em ${displayName}`} enterKeyHint="search" />
+              {query && <button type="button" onClick={() => setQuery("")} aria-label="Limpar busca"><X aria-hidden="true" /></button>}
+            </label>
+            {!showShelves && <label className="pcs-sort">
+              <select value={sort} onChange={event => setSort(event.target.value as typeof sort)} aria-label="Ordenar produtos">
+                <option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome, de A a Z</option>
+                {(changedCount > 0 || keptCount > 0) && <option value="changed">Preços atualizados</option>}
+              </select><ChevronDown aria-hidden="true" />
+            </label>}
+            {!showShelves && <CatalogViewToggle value={catalogView} onChange={setCatalogView} />}
+          </div>
+
+          {showShelves ? <>
+            {aisles.slice(0, SHELVES).map(aisle => <section className="pcs-section" key={aisle.key} aria-labelledby={`aisle-${aisle.key}`}>
+              <header>
+                <h2 id={`aisle-${aisle.key}`}>{aisle.label}</h2>
+                <button type="button" onClick={() => pickCategory(aisle.products[0].category)}>Ver {aisle.products.length > SHELF_SIZE ? `os ${integer.format(aisle.products.length)}` : "todos"} <ArrowRight aria-hidden="true" /></button>
+              </header>
+              <div className="pcs-shelf">
+                {aisle.shelf.map((product, index) => <ProductCard key={product.id} product={product} atStore={store.id} lockedTo={isGuest && index >= FREE_PREVIEW_LIMIT ? signupHref : undefined} />)}
+              </div>
+            </section>)}
+            <button type="button" className="pcs-btn pcs-shop__more" onClick={() => { setBrowseAll(true); catalogRef.current?.scrollIntoView({ block: "start" }); }}>Ver todos os {integer.format(allProducts.length)} produtos</button>
+          </> : <>
+            <header className="pcs-shop__list">
+              <h2>{listTitle}</h2>
+              <p role="status">{integer.format(filteredProducts.length)} {filteredProducts.length === 1 ? "produto" : "produtos"}</p>
+              {(filtering || browseAll) && aisles.length > 1 && <button type="button" onClick={() => { setQuery(""); pickCategory("Todos"); }}>Voltar às categorias</button>}
+            </header>
+            {visibleProducts.length ? <div className="pcs-grid" data-view={catalogView}>
+              {shownProducts.map((product, index) => <ProductCard key={product.id} product={product} atStore={store.id} eager={index < 6} />)}
+              {teaserProducts.map(product => <ProductCard key={product.id} product={product} atStore={store.id} lockedTo={signupHref} />)}
+            </div> : <div className="pcs-nothing"><PackageSearch aria-hidden="true" /><h2>Nenhum produto encontrado</h2><p>Tente outro nome ou veja todas as categorias da loja.</p><button type="button" className="pcs-btn" onClick={() => { setQuery(""); setCategory("Todos"); }}>Ver todos os produtos</button></div>}
+          </>}
+
+          {isGuest && lockedTotal > 0
+            ? <p className="pcs-gate"><Lock aria-hidden="true" /> <span>Crie sua conta grátis para ver todos os preços desta loja.</span> <Link className="pcs-btn" to={signupHref}>Criar conta grátis</Link> <Link to={loginHref}>Já tenho conta</Link></p>
+            : !showShelves && pageCount > 1 && <nav className="pcs-pages" aria-label="Páginas do catálogo">
+              <span>{startResult} a {endResult} de {integer.format(filteredProducts.length)}</span>
+              <div>
+                <button type="button" disabled={safePage === 1} onClick={() => goToPage(safePage - 1)} aria-label="Página anterior"><ChevronLeft aria-hidden="true" /></button>
+                {Array.from({ length: pageCount }, (_, index) => index + 1).filter(number => number === 1 || number === pageCount || Math.abs(number - safePage) <= 1).map((number, index, list) => [
+                  index > 0 && number - list[index - 1] > 1 ? <i key={`gap-${number}`}>…</i> : null,
+                  <button type="button" key={number} aria-current={number === safePage ? "page" : undefined} onClick={() => goToPage(number)}>{number}</button>,
+                ])}
+                <button type="button" disabled={safePage === pageCount} onClick={() => goToPage(safePage + 1)} aria-label="Próxima página"><ChevronRight aria-hidden="true" /></button>
+              </div>
+            </nav>}
+
+          <p className="pcs-shop__note"><ShieldCheck aria-hidden="true" /> <span>Preços informativos, sem venda direta. Este não é um canal oficial da loja: confirme estoque e valor no estabelecimento.</span></p>
+        </section>
+      </div>
     </main>
     <PublicFooter />
     <AppDock current="stores" />

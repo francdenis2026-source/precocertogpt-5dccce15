@@ -62,6 +62,9 @@ confirmado, amarelo só na logomarca e em alertas de preço.
   também no tema escuro, produto inteiro (`contain`). Sem foto: ícone da categoria e "Sem foto".
 - Estilos em `shop.css` (compartilhado), `home.css` e `results.css`.
 
+Página de loja (`src/reference/StoreDetailProfessional.tsx` + `src/shop/store.css`): capa curta com foto,
+categorias na lateral (círculos no celular), prateleiras por categoria e lista completa com filtro.
+
 ## Primitives (Fase 1)
 
 `DesignSystem2.css` also defines reusable primitive classes so new pages mostly need JSX, not
