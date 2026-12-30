@@ -78,7 +78,7 @@
 
 html[data-theme="dark"] .est-page{--est-bg:#393e48;--est-paper:#3d434e;--est-ink:#f7f9fb;--est-muted:#c6acc7;--est-line:rgba(210,216,226,.14);--est-blue:#b9d3fc;--est-blue-strong:#d3e0f4}
 html[data-theme="dark"] .est-brand img{filter:none}
-html[data-theme="dark"] :is(.est-header__cta,.est-filter.is-active,.est-action--primary){background:#5c98f8;color:#fff}
+html[data-theme="dark"] :is(.est-header__cta,.est-filter.is-active,.est-action--primary){background:var(--pc-fill);color:#fff}
 html[data-theme="dark"] :is(.est-badge--verified,.est-badge--online){background:#204336;color:#bbeddb}
 html[data-theme="dark"] .est-badge--premium{background:#392d16;color:#ffd47a}
 

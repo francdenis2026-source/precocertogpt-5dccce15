@@ -4,11 +4,11 @@
 .pia h2 { margin: 0 0 6px; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.25; text-wrap: balance; }
 .pia__copy > p:not(.pia__eyebrow):not(.pia__done) { margin: 0; max-width: 62ch; font-size: 15px; line-height: 1.5; color: var(--ph-muted, #5a6a78); text-wrap: pretty; }
 .pia__copy b { color: var(--ph-ink, #0f1d2a); font-weight: 700; }
-.pia__cta { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 14px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--mk-green); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.pia__cta { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 14px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--pc-fill); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
 .pia__cta svg { width: 18px; height: 18px; }
 .pia__steps { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 0; padding: 0; list-style: none; counter-reset: pia; }
 .pia__steps li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ph-ink, #0f1d2a); }
-.pia__steps li::before { counter-increment: pia; content: counter(pia); display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--mk-green); color: #fff; font-size: 12px; font-weight: 800; }
+.pia__steps li::before { counter-increment: pia; content: counter(pia); display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--pc-fill); color: #fff; font-size: 12px; font-weight: 800; }
 .pia__steps svg { width: 18px; height: 18px; color: var(--mk-green-ink); }
 .pia__done { display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 0; font-weight: 700; color: var(--mk-green-ink); }
 .pia__done svg { width: 18px; height: 18px; }

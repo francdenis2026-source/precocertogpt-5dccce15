@@ -241,7 +241,7 @@
   gap: 9px;
   padding: 0 18px;
   border-radius: 999px;
-  background: var(--pc-gold, #88b4fa);
+  background: var(--pc-gold, var(--pc-fill));
   /* --pc-gold resolve para o azul da marca hoje, não o dourado que a
      tinta escura deste comentário foi escolhida pra combinar. */
   color: #fff;
@@ -271,7 +271,7 @@
 }
 .pc-about__cta-ghost svg { width: 15px; height: 15px; }
 @media (hover: hover) and (pointer: fine) {
-  .pc-about__cta-primary:hover { background: var(--pc-gold-strong, #81affa); }
+  .pc-about__cta-primary:hover { background: var(--pc-gold-strong, var(--pc-fill)); }
   .pc-about__cta-ghost:hover { background: var(--pc-surface-2); }
 }
 

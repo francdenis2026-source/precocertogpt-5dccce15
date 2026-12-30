@@ -121,8 +121,8 @@
   padding: 0 18px;
   border: 0;
   border-radius: 12px;
-  background: var(--px-brand, #0853ca);
-  color: var(--px-brand-ink, #fff);
+  background: var(--pc-fill);
+  color: #fff;
   font-size: 0.98rem;
   font-weight: 700;
   cursor: pointer;

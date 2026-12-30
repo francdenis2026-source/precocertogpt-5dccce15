@@ -193,7 +193,7 @@ html[data-theme="dark"] .ph-thumb--empty { background: var(--ph-surface-2); }
 /* Botões */
 .ph-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 12px; font-size: 15px; font-weight: 800; transition: transform .16s ease-out, background-color .16s ease-out, box-shadow .16s ease-out; }
 .ph-btn svg { width: 18px; height: 18px; }
-.ph-btn--primary { background: var(--mk-green); color: #fff !important; box-shadow: 0 6px 16px -8px rgba(11, 138, 85, .7); }
+.ph-btn--primary { background: var(--pc-fill); color: #fff !important; box-shadow: 0 6px 16px -8px rgba(11, 138, 85, .7); }
 .ph-btn--light { background: #fff; color: var(--ph-band) !important; }
 .ph-btn--ghost { border: 1px solid rgba(234, 243, 249, .35); color: var(--ph-band-ink) !important; }
 

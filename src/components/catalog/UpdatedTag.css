@@ -1,6 +1,6 @@
 .pc-upd{display:inline-flex;align-items:center;gap:5px;color:#7a7390;font-size:11px;font-weight:600;font-style:normal;line-height:1.2;letter-spacing:0;text-transform:none;white-space:nowrap}
 .pc-upd i{flex:none;width:6px;height:6px;border-radius:50%;background:#9a94a8}
-.pc-upd--fresh i{background:#4e8ff8;box-shadow:0 0 0 2px rgb(78 143 248 / 18%)}
+.pc-upd--fresh i{background:var(--pc-fill);box-shadow:0 0 0 2px rgb(78 143 248 / 18%)}
 .pc-upd--aging i{background:#e0a21b;box-shadow:0 0 0 2px rgb(224 162 27 / 18%)}
 .pc-upd--expired{color:#8d8799}
 html[data-theme="dark"] .pc-upd{color:#a9a2bb}

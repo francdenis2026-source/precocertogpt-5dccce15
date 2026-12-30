@@ -28,8 +28,8 @@
   background: var(--px-surface-soft); color: var(--px-ink); font-size: 0.9rem;
 }
 .adm-lic__gen-row button {
-  min-width: 130px; min-height: 42px; border: 0; border-radius: 10px; background: var(--px-brand);
-  color: var(--px-brand-ink); font-weight: 700; font-size: 0.85rem; cursor: pointer;
+  min-width: 130px; min-height: 42px; border: 0; border-radius: 10px; background: var(--pc-fill);
+  color: #fff; font-weight: 700; font-size: 0.85rem; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
 }
 .adm-lic__gen-row button:disabled { opacity: 0.6; cursor: default; }

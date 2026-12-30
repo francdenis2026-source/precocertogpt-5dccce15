@@ -29,7 +29,7 @@
 }
 .pc-view-toggle button svg { width: 16px; height: 16px; }
 .pc-view-toggle button[aria-pressed="true"] {
-  background: var(--brand-primary, var(--pc-green, #0955d1));
+  background: var(--brand-primary, var(--pc-fill));
   color: #fff;
 }
 .pc-view-toggle button:focus-visible {

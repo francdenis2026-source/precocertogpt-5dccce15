@@ -115,8 +115,8 @@
   transition: transform 0.16s ease, opacity 0.16s ease;
 }
 .pc-gate__cta {
-  background: var(--px-brand);
-  color: var(--px-brand-ink);
+  background: var(--pc-fill);
+  color: #fff;
 }
 .pc-gate__cta svg,
 .pc-gate__ghost svg {

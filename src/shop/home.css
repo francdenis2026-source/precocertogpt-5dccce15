@@ -1,9 +1,5 @@
 /* Página inicial. */
 html:root body{
-  .pcs-sync{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 24px;background:var(--mk-tag-soft);color:var(--mk-ink);font-size:14px}
-  .pcs-sync svg{width:18px;height:18px;flex:none}
-  .pcs-sync span{flex:1 1 220px}
-  .pcs-sync button{min-height:40px;padding:0 10px;border:0;background:none;color:inherit;font:700 14px/1 var(--mk-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
   /* Faixa de abertura: placa de mercado, texto direto e a etiqueta amarela. */
   .pcs-lead{background:#12408a;color:#fff}

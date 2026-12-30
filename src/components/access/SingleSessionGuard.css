@@ -69,9 +69,9 @@
 }
 .pc-session-kick__primary {
   border: 0;
-  background: var(--pc-gold, #88b4fa);
+  background: var(--pc-gold, var(--pc-fill));
   /* Preenchimento dourado só aceita tinta escura. */
-  color: #10161d;
+  color: #fff;
 }
 .pc-session-kick__primary svg { width: 17px; height: 17px; }
 .pc-session-kick__ghost {

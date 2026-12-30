@@ -77,7 +77,7 @@
     font-size:.72rem!important;font-weight:800!important;letter-spacing:0!important;
     white-space:nowrap!important;
   }
-  html[data-theme="dark"] .pc26-header__search .pc26-live-search__submit{background:#88b4fa!important;color:#0f1114!important}
+  html[data-theme="dark"] .pc26-header__search .pc26-live-search__submit{background:var(--pc-fill)!important;color:#fff!important}
   .pc26-header__search .pc26-live-search__submit svg{width:14px!important;height:14px!important}
 
   .pc26-header__search .pc26-search:focus-within{

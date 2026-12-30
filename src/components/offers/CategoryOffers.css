@@ -105,8 +105,8 @@
   font-size: 0.72rem;
   font-weight: 700;
   font-style: normal;
-  background: var(--px-brand);
-  color: var(--px-brand-ink);
+  background: var(--pc-fill);
+  color: #fff;
 }
 .pc-offers__body {
   display: flex;

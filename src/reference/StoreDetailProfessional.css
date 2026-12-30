@@ -179,7 +179,7 @@ html:root body .store-pro-hero:not(.store-pro-hero--pharmacies) .store-pro-copy 
    com folga, marca a seleção com muito mais clareza. --pc-green hoje
    resolve para o azul da marca (não mais o dourado original desta
    página), então o texto precisa ser branco, não tinta escura. */
-.store-pro-pagination button.is-active{border-color:transparent;background:var(--pc-green);color:#fff;font-weight:900}
+.store-pro-pagination button.is-active{border-color:transparent;background:var(--pc-fill);color:#fff;font-weight:900}
 .store-pro-pagination button:active:not(:disabled){transform:scale(.96)}
 .store-pro-pagination button:disabled{opacity:.35;cursor:not-allowed}
 
@@ -198,7 +198,7 @@ html:root body .store-pro-hero:not(.store-pro-hero--pharmacies) .store-pro-copy 
 /* --pc-green resolve para o azul da marca hoje (o comentário original
    aqui era de quando essa variável ainda era o dourado da página — tinta
    escura já não passa mais em cima do azul, ~3.4:1). */
-.store-pro-state__actions>a{min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:9px;background:var(--pc-green);color:#fff;font-weight:850;text-decoration:none}
+.store-pro-state__actions>a{min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:9px;background:var(--pc-fill);color:#fff;font-weight:850;text-decoration:none}
 .store-pro-state__actions>a.store-pro-state__ghost{background:var(--pc-surface);color:var(--pc-ink);border:1px solid var(--pc-border-strong)}
 .store-pro-loader{width:34px;height:34px;border:3px solid var(--pc-border);border-top-color:var(--pc-green);border-radius:50%;animation:store-pro-spin .8s linear infinite}
 @keyframes store-pro-spin{to{transform:rotate(1turn)}}

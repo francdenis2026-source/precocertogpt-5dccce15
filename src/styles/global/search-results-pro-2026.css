@@ -84,7 +84,7 @@ html:root body .search26-page .search26-hero__copy > span { color: var(--sr-acce
 html:root body .search26-page .search26-search input { color: var(--sr-ink); }
 html:root body .search26-page .search26-search input::placeholder { color: var(--sr-muted); }
 html:root body .search26-page .search26-search button:not(.search26-clear) {
-  background: var(--sr-accent) !important; color: var(--sr-on-accent) !important;
+  background: var(--pc-fill) !important; color: #fff !important;
 }
 html:root body .search26-page .search26-search:focus-within {
   border-color: var(--sr-accent) !important;
@@ -96,7 +96,7 @@ html:root body .search26-page .search26-filterbar > button:first-child.is-active
   color: var(--sr-accent-ink) !important;
 }
 html:root body .search26-page .search26-filterbar > button:first-child b {
-  background: var(--sr-accent) !important; color: var(--sr-on-accent) !important;
+  background: var(--pc-fill) !important; color: #fff !important;
 }
 html:root body .search26-page .search26-quick select { color: var(--sr-ink); }
 html:root body .search26-page .search26-reset { color: var(--sr-muted); }
@@ -112,7 +112,7 @@ html:root body .search26-page .pc-view-toggle button {
   color: var(--sr-muted) !important; font-size: 13.5px;
 }
 html:root body .search26-page .pc-view-toggle button[aria-pressed="true"] {
-  background: var(--sr-accent) !important; color: var(--sr-on-accent) !important;
+  background: var(--pc-fill) !important; color: #fff !important;
 }
 html:root body .search26-page .pc-view-toggle button[aria-pressed="true"] * { color: var(--sr-on-accent) !important; }
 
@@ -336,7 +336,7 @@ html:root body .search26-page .search26-featured-card .search26-thumb {
 html:root body .search26-page .search26-featured-card > span strong { color: var(--sr-ink) !important; }
 html:root body .search26-page .search26-featured-card > b { color: var(--sr-accent-ink) !important; }
 html:root body .search26-page .search26-empty button {
-  background: var(--sr-accent) !important; color: var(--sr-on-accent) !important;
+  background: var(--pc-fill) !important; color: #fff !important;
   min-height: 46px; padding: 0 18px; border-radius: 12px;
 }
 html:root body .search26-page .search26-gate {
@@ -348,7 +348,7 @@ html:root body .search26-page .store-pro-pagination button {
   min-width: 42px; min-height: 42px; border-radius: 11px;
 }
 html:root body .search26-page .store-pro-pagination button.is-active {
-  background: var(--sr-accent); border-color: var(--sr-accent); color: var(--sr-on-accent);
+  background: var(--pc-fill); border-color: var(--sr-accent); color: #fff;
 }
 
 /* ── Mobile: escala profissional, 2 colunas ── */

@@ -64,9 +64,9 @@
     width: min(1400px, calc(100% - 48px));
     margin-inline: auto;
   }
-  html body .pcx-header__signup { background: var(--wp-accent); color: #fff; box-shadow: none; }
+  html body .pcx-header__signup { background: var(--pc-fill); color: #fff; box-shadow: none; }
   html[data-theme="dark"] body .pcx-header__signup { color: #272b32; }
-  html body .pcx-header .pc-radio__control { background: var(--wp-accent); }
+  html body .pcx-header .pc-radio__control { background: var(--pc-fill); }
   html[data-theme="dark"] body .pcx-header .pc-radio__control { color: #272b32; }
   html body .pcx-header .ref-online__signal { color: var(--wp-save); }
 

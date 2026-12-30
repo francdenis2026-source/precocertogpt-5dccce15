@@ -53,7 +53,7 @@
   display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%;
   background: var(--px-surface-soft, #f7f8fa); color: var(--px-muted, #5f6b78); font-size: 12px; font-weight: 800; flex: 0 0 auto;
 }
-.mo-steps > div.active b { background: var(--px-brand, #0957d6); color: var(--px-brand-ink, #fff); }
+.mo-steps > div.active b { background: var(--pc-fill); color: #fff; }
 .mo-steps > div.done b { background: var(--px-ink, #14181d); color: var(--px-surface, #fff); }
 .mo-steps span { display: grid; min-width: 0; }
 .mo-steps strong { font-size: 12.5px; color: var(--px-ink, #14181d); }
@@ -85,7 +85,7 @@
 .mo-grid.three { grid-template-columns: 0.65fr 1fr 1fr; }
 
 .mo-card button, .mo-status button {
-  border: 0; border-radius: 10px; background: var(--px-brand, #0957d6); color: var(--px-brand-ink, #fff);
+  border: 0; border-radius: 10px; background: var(--pc-fill); color: #fff;
   padding: 12px 18px; font-weight: 800; font-size: 13.5px; cursor: pointer; transition: opacity .15s ease, transform .15s ease;
 }
 @media (hover:hover) and (pointer:fine) { .mo-card button:not(:disabled):hover, .mo-status button:hover { opacity: .92; transform: translateY(-1px); } }

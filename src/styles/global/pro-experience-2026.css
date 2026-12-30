@@ -181,8 +181,8 @@ html[data-theme="dark"],
   padding: 0 18px !important;
   border: 0 !important;
   border-radius: var(--px-radius-sm) !important;
-  background: var(--px-brand) !important;
-  color: var(--px-brand-ink) !important;
+  background: var(--pc-fill) !important;
+  color: #fff !important;
   font-size: 0.82rem !important;
   font-weight: 800 !important;
   letter-spacing: -0.01em;
@@ -407,8 +407,8 @@ html[data-theme="dark"],
   height: 40px;
   padding: 0 15px;
   border-radius: 11px;
-  background: var(--px-brand);
-  color: var(--px-brand-ink) !important;
+  background: var(--pc-fill);
+  color: #fff !important;
   font-size: 0.82rem;
   font-weight: 800;
   text-decoration: none;

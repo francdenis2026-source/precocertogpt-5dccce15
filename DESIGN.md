@@ -49,7 +49,7 @@ loaded for older page-specific rules while those surfaces migrate to the shared 
 ### Vitrine de compras (`pcs-`, `src/shop/`)
 
 O padrão atual do site público (dez/2026). Substitui a antiga home `pc26`. Referência: aplicativo
-de compras. Fundo cinza-claro neutro, superfícies brancas, azul da marca (`#0957d6`; no escuro `#88b4fa` sobre grafite `#121316`) para ação e preço
+de compras. Fundo cinza-claro neutro, superfícies brancas, azul da marca (`#0957d6`; botões sempre `--pc-fill` com texto branco; no escuro `#1f6feb`, textos `#88b4fa`, sobre grafite `#121316`) para ação e preço
 confirmado, amarelo só na logomarca e em alertas de preço.
 
 - `ShopHeader.tsx`: o único cabeçalho público (`PublicHeader` o renderiza). Busca sempre visível,

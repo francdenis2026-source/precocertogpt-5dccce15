@@ -6,7 +6,7 @@
 
   /* Navegação: indicador linear e contraste, sem mover o elemento. */
   .nx-header nav a{position:relative}
-  .nx-header nav a::before{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:2px;border-radius:99px;background:linear-gradient(90deg,#8eb7fa,#5392f8);opacity:0;transition:opacity .16s ease}
+  .nx-header nav a::before{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:2px;border-radius:99px;background:linear-gradient(90deg,var(--pc-fill),var(--pc-fill));opacity:0;transition:opacity .16s ease}
   .nx-header nav a:hover{color:#fff!important}
   .nx-header nav a:hover::before{opacity:1}
 

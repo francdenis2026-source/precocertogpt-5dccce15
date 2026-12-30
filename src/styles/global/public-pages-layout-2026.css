@@ -86,7 +86,7 @@ html:root body .mo-steps > div.active { background:var(--brand-primarySoft)!impo
 html:root body .mo-steps :is(strong,b) { color:var(--brand-ink)!important; }
 html:root body .mo-steps b { background:var(--brand-soft)!important; }
 html:root body .mo-page :is(.mo-steps small,.mo-steps > p,.mo-submit p,.mo-login,.mo-status p) { color:var(--brand-muted)!important; }
-html:root body .mo-card button,html:root body .mo-status button { min-height:44px!important; background:var(--brand-primary)!important; color:var(--brand-onPrimary)!important; }
+html:root body .mo-card button,html:root body .mo-status button { min-height:44px!important; background:var(--pc-fill)!important; color:#fff!important; }
 html:root body .mo-card :is(input,select,textarea,button):focus-visible { outline:3px solid var(--brand-primary)!important; outline-offset:2px; }
 html:root body .ref-footer { position:relative!important; margin-top:auto; background:var(--brand-surface)!important; color:var(--brand-muted)!important; border-top:1px solid var(--brand-line)!important; }
 html:root body .ref-footer :is(strong,small,span,a) { color:var(--brand-muted)!important; -webkit-text-fill-color:var(--brand-muted)!important; text-shadow:none!important; }

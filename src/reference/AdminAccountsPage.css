@@ -7,7 +7,7 @@
 .adm-acc__filters { display: flex; flex-wrap: wrap; gap: 6px; }
 .adm-acc__filters button { min-height: 36px; padding: 0 12px; border: 1px solid var(--px-line); border-radius: 999px; background: var(--px-surface); color: var(--px-ink); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
 .adm-acc__filters button span { margin-left: 4px; color: var(--px-muted); }
-.adm-acc__filters button[aria-pressed="true"] { background: var(--px-brand); border-color: var(--px-brand); color: #fff; }
+.adm-acc__filters button[aria-pressed="true"] { background: var(--pc-fill); border-color: var(--px-brand); color: #fff; }
 .adm-acc__filters button[aria-pressed="true"] span { color: inherit; opacity: 0.85; }
 .adm-acc__filters button:focus-visible, .adm-acc__actions button:focus-visible { outline: 2px solid var(--px-brand); outline-offset: 2px; }
 

@@ -129,8 +129,8 @@ html:root body .ref-nav a.is-active {
 
 html:root body :is(.ref-signin, .pcx-header__signup) {
   border-radius: 11px;
-  background: var(--brand-primary);
-  color: var(--brand-onPrimary);
+  background: var(--pc-fill);
+  color: #fff;
 }
 
 html:root body :is(.ref-theme, .pcx-header__theme, .pcx-header__icon) {
@@ -231,8 +231,8 @@ html:root body :is(
 ) {
   border-color: transparent;
   border-radius: 12px;
-  background: var(--brand-primary);
-  color: var(--brand-onPrimary);
+  background: var(--pc-fill);
+  color: #fff;
   font-weight: 800;
   box-shadow: 0 7px 18px color-mix(in srgb, var(--brand-primary) 18%, transparent);
 }
@@ -242,7 +242,7 @@ html:root body :is(
     .pc-btn--primary, .pdl-actions__primary, .pc-lists-new-btn,
     .pc-lists-share__enable, .mo-submit, .adm-gate-primary
   ):hover {
-    background: var(--brand-primaryText);
+    background: var(--pc-fill);
     transform: translateY(-1px);
     box-shadow: 0 10px 24px color-mix(in srgb, var(--brand-primary) 24%, transparent);
   }
@@ -608,8 +608,8 @@ html:root body .ref-auth__submit {
   min-height: 48px;
   border: 0;
   border-radius: 12px;
-  background: var(--brand-primary);
-  color: var(--brand-onPrimary);
+  background: var(--pc-fill);
+  color: #fff;
   font-family: var(--pc-font-body);
   font-weight: 800;
   box-shadow: 0 8px 20px color-mix(in srgb, var(--brand-primary) 20%, transparent);
@@ -630,7 +630,7 @@ html:root body .ref-auth__safe {
 
 @media (hover: hover) and (pointer: fine) {
   html:root body .ref-auth__submit:hover {
-    background: var(--brand-primaryText);
+    background: var(--pc-fill);
   }
 }
 
@@ -1067,8 +1067,8 @@ html:root body .pc-account-state {
 
 html:root body .pc-account-state > a {
   border-radius: 11px;
-  background: var(--brand-primary);
-  color: var(--brand-onPrimary);
+  background: var(--pc-fill);
+  color: #fff;
 }
 
 
@@ -1099,7 +1099,7 @@ html:root body .acc-bars i {
 }
 
 html:root body .acc-bars i b {
-  background: var(--brand-primary) !important;
+  background: var(--pc-fill) !important;
 }
 
 html:root body .acc-kpis > a {
@@ -1121,8 +1121,8 @@ html:root body :is(.acc-table button, .acc-application-grid button) {
 
 html:root body :is(.acw-section-head > button, .acw-gap-list button, .acw-modal footer button) {
   border-radius: 10px;
-  background: var(--brand-primary) !important;
-  color: var(--brand-onPrimary) !important;
+  background: var(--pc-fill) !important;
+  color: #fff !important;
   box-shadow: 0 6px 16px color-mix(in srgb, var(--brand-primary) 18%, transparent);
 }
 
@@ -1605,8 +1605,8 @@ html:root body .acc-sidebar nav a.active {
 }
 
 html:root body .acc-sidebar nav a b {
-  background: var(--brand-primary) !important;
-  color: var(--brand-onPrimary) !important;
+  background: var(--pc-fill) !important;
+  color: #fff !important;
 }
 
 html:root body .acc-sidebar footer {
@@ -1636,7 +1636,7 @@ html:root body .acc-price-gate__toggle-track {
 }
 
 html:root body .acc-price-gate__toggle[aria-checked="true"] .acc-price-gate__toggle-track {
-  background: var(--brand-primary) !important;
+  background: var(--pc-fill) !important;
 }
 
 html:root body .acc-price-gate__hint,
@@ -1786,8 +1786,8 @@ html:root body .adm-acc__filters button {
 
 html:root body .adm-acc__filters button[aria-pressed="true"] {
   border-color: var(--brand-primary) !important;
-  background: var(--brand-primary) !important;
-  color: var(--brand-onPrimary) !important;
+  background: var(--pc-fill) !important;
+  color: #fff !important;
 }
 
 html:root body .adm-acc__notice {
@@ -1871,8 +1871,8 @@ html:root body .avs-render-actions button {
 }
 
 html:root body .avs-render-actions button.primary {
-  background: var(--brand-primary);
-  color: var(--brand-onPrimary);
+  background: var(--pc-fill);
+  color: #fff;
 }
 
 @media (max-width: 720px) {
@@ -2172,8 +2172,8 @@ html:root body .pharmacy-directory-page .sector-product-gate {
 
 html:root body .pharmacy-directory-page .sector-product-gate .pc-btn--primary {
   border-color: transparent;
-  background: var(--brand-primary);
-  color: var(--brand-onPrimary);
+  background: var(--pc-fill);
+  color: #fff;
 }
 
 html:root body .pharmacy-directory-page .sector-product-gate__login {
@@ -2241,8 +2241,8 @@ html:root body .pc-offers__prices b {
 }
 
 html:root body .pc-offers__badge {
-  background: var(--brand-primary);
-  color: var(--brand-onPrimary);
+  background: var(--pc-fill);
+  color: #fff;
 }
 
 html:root body .pc-offers__link:focus-visible {
@@ -2287,7 +2287,7 @@ html:root body .pcx-header :is(.pcx-header__icon, .pcx-header__theme, .pcx-heade
 }
 
 html:root body .pcx-header__nav a[aria-current="page"]::after {
-  background: var(--brand-primary);
+  background: var(--pc-fill);
 }
 
 html:root body .pcx-header__login:hover {
@@ -2296,12 +2296,12 @@ html:root body .pcx-header__login:hover {
 }
 
 html:root body .pcx-header__signup {
-  background: var(--brand-primary);
-  color: var(--brand-onPrimary);
+  background: var(--pc-fill);
+  color: #fff;
 }
 
 html:root body .pcx-header__signup:hover {
-  background: var(--brand-primaryText);
+  background: var(--pc-fill);
 }
 
 
@@ -2366,8 +2366,8 @@ html:root body .ref-info > a {
   padding: 0 18px;
   border: 1px solid transparent;
   border-radius: 12px;
-  background: var(--brand-primary);
-  color: var(--brand-onPrimary);
+  background: var(--pc-fill);
+  color: #fff;
   font-size: 13px;
   font-weight: 850;
   box-shadow: 0 8px 20px color-mix(in srgb, var(--brand-primary) 20%, transparent);
@@ -2381,7 +2381,7 @@ html:root body .ref-info > a svg {
 
 html:root body .ref-info > a:hover {
   transform: translateY(-1px);
-  background: var(--brand-primaryText);
+  background: var(--pc-fill);
   box-shadow: 0 12px 26px color-mix(in srgb, var(--brand-primary) 24%, transparent);
 }
 

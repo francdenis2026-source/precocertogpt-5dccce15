@@ -46,7 +46,7 @@
   .ref-stores-page .ref-store-card>footer>a{font-size:12px!important}
   .ref-stores-page .ref-store-card>footer>a svg{width:14px!important;height:14px!important}
 }
-.ref-stores-page .sector-nav>a.is-active{border-color:var(--pc-green);background:var(--pc-green);color:#fff}.ref-stores-page .sector-nav>a.is-active>svg{color:#fff}
+.ref-stores-page .sector-nav>a.is-active{border-color:var(--pc-green);background:var(--pc-fill);color:#fff}.ref-stores-page .sector-nav>a.is-active>svg{color:#fff}
 
 .ref-stores-page .ref-stores-toolbar{min-height:46px;margin:8px 0 14px;padding:0 14px;border-radius:11px;background:var(--pc-surface)}
 .ref-stores-page .ref-stores-toolbar input{height:44px;font-size:13px}.ref-stores-page .ref-stores-toolbar>span{padding-left:12px;border-left:1px solid var(--pc-border);font-size:10px}
@@ -109,7 +109,7 @@
   .ref-stores-page .ref-store-cards::-webkit-scrollbar{width:8px}
   .ref-stores-page .ref-store-cards::-webkit-scrollbar-track{background:transparent}
   .ref-stores-page .ref-store-cards::-webkit-scrollbar-thumb{border-radius:999px;background:color-mix(in srgb,var(--pc-green) 55%,transparent)}
-  .ref-stores-page .ref-store-cards::-webkit-scrollbar-thumb:hover{background:var(--pc-green)}
+  .ref-stores-page .ref-store-cards::-webkit-scrollbar-thumb:hover{background:var(--pc-fill)}
   .ref-stores-page .ref-store-cards>header{position:sticky;top:0;z-index:2;background:var(--pc-canvas);padding-top:3px;padding-bottom:2px}
 }
 

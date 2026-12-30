@@ -46,7 +46,7 @@ html[data-theme="dark"] .ref-brand img.ref-brand__dark{display:block}
 }
 @media(hover:hover) and (pointer:fine){.ref-nav a:hover{background:var(--pc-surface-2);color:var(--pc-ink)}}
 .ref-nav a.is-active{background:var(--pc-green-soft);color:var(--pc-green-strong)}
-.ref-nav a b{margin-left:2px;min-width:18px;height:18px;padding:0 5px;display:inline-grid;place-items:center;border-radius:999px;background:var(--pc-green);color:#fff;font-size:12px;font-weight:700}
+.ref-nav a b{margin-left:2px;min-width:18px;height:18px;padding:0 5px;display:inline-grid;place-items:center;border-radius:999px;background:var(--pc-fill);color:#fff;font-size:12px;font-weight:700}
 
 .ref-header__utility{display:flex;align-items:center;justify-content:flex-end;gap:14px;color:var(--pc-muted)}
 .ref-location{display:inline-flex;align-items:center;gap:8px;font-size:var(--pc-text-xs)}
@@ -79,7 +79,7 @@ html[data-theme="dark"] .ref-brand img.ref-brand__dark{display:block}
   background:var(--pc-green-strong);color:#fff;text-decoration:none;font-size:var(--pc-text-sm);font-weight:var(--pc-weight-medium);
   transition:background var(--pc-duration-fast) var(--pc-ease);
 }
-@media(hover:hover) and (pointer:fine){.ref-signin:hover{background:var(--pc-green)}}
+@media(hover:hover) and (pointer:fine){.ref-signin:hover{background:var(--pc-fill)}}
 .ref-menu{display:none}
 
 .ref-mobile-menu{

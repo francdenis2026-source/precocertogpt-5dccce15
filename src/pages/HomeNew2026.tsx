@@ -1,4 +1,4 @@
-import { ArrowRight, BadgeCheck, ListChecks, Lock, Sparkles, Store as StoreIcon, WifiOff, X } from "lucide-react";
+import { ArrowRight, BadgeCheck, ListChecks, Lock, Sparkles, Store as StoreIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { categoryVisual } from "../components/catalog/CategoryPlaceholder";
@@ -66,20 +66,17 @@ export function HomeNew2026() {
   const [snapshot] = useState(getCachedSectorCatalog);
   const [catalog, setCatalog] = useState<CatalogPayload>(() => snapshot ?? { ...initialCatalog, metrics: verifiedDatasetMetrics });
   const [loading, setLoading] = useState(!snapshot);
-  // Uma atualização que falha mantém o último catálogo visível, com aviso.
-  const [syncFailed, setSyncFailed] = useState(false);
-  const [syncNoticeDismissed, setSyncNoticeDismissed] = useState(false);
+  // Uma atualização que falha mantém o último catálogo visível.
   const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
     const load = async () => {
-      setSyncFailed(false);
       try {
         const value = await fetchSectorCatalog(loadAttempt > 0);
-        if (active) { setCatalog(value); setSyncFailed(Boolean(value.stale)); }
+        if (active) { setCatalog(value); }
       } catch {
-        if (active) setSyncFailed(true);
+        // Sem conexão com o banco: segue com o catálogo salvo.
       } finally {
         if (active) setLoading(false);
       }
@@ -128,14 +125,6 @@ export function HomeNew2026() {
     <div className="pcs-page pcs-home">
       <SiteIntro />
       <ShopHeader />
-      {syncFailed && !syncNoticeDismissed && (
-        <div className="pcs-sync" role="status" aria-live="polite">
-          <WifiOff aria-hidden="true" />
-          <span>Não foi possível confirmar preços mais recentes agora. Mostrando o último catálogo salvo.</span>
-          <button type="button" onClick={() => setLoadAttempt(value => value + 1)}>Tentar novamente</button>
-          <button type="button" onClick={() => setSyncNoticeDismissed(true)} aria-label="Dispensar aviso"><X aria-hidden="true" /></button>
-        </div>
-      )}
 
       <main id="conteudo-principal">
         <section className="pcs-lead" aria-labelledby="pcs-lead-title">

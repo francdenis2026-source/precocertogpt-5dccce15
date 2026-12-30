@@ -31,12 +31,12 @@
   .pca-btn { transition-duration: 0.01ms !important; }
   .pca-btn:hover, .pca-btn:active { transform: none !important; }
 }
- .pca-btn--buy { background: var(--brand-primary, #0957d6); border-color: var(--brand-primary, #0957d6); color: var(--brand-onPrimary, #fff); text-decoration: none; }
-.pca-btn--buy:hover { background: var(--brand-primaryText, #0748af); border-color: var(--brand-primaryText, #0748af); }
+ .pca-btn--buy { background: var(--pc-fill); border-color: var(--brand-primary, #0957d6); color: #fff; text-decoration: none; }
+.pca-btn--buy:hover { background: var(--pc-fill); border-color: var(--brand-primaryText, #0748af); }
 
 html[data-theme="dark"] .pca-btn { background: rgba(23, 29, 35, 0.9); border-color: rgba(241, 244, 247, 0.14); color: #f1f4f7; }
 html[data-theme="dark"] .pca-btn.is-favorite { background: #3a1a28; border-color: #7f1d3a; color: #fda4af; }
-html[data-theme="dark"] .pca-btn.is-added { background: #8ab5fa; border-color: #8ab5fa; color: #121316; }
+html[data-theme="dark"] .pca-btn.is-added { background: var(--pc-fill); border-color: #8ab5fa; color: #fff; }
 
 /* Overlay: encaixa no canto de um card com imagem, como no e-commerce comum. */
 .pca-row--overlay {
@@ -98,12 +98,12 @@ html[data-theme="dark"] .pca-btn:hover:not(.pca-btn--buy):not(.is-active) {
 }
 
 html[data-theme="dark"] .pca-btn--buy {
-  background: var(--brand-primary, #88b4fa);
+  background: var(--pc-fill);
   border-color: var(--brand-primary, #88b4fa);
-  color: var(--brand-onPrimary, #121316);
+  color: #fff;
 }
 
 html[data-theme="dark"] .pca-btn--buy:hover {
-  background: var(--brand-primaryText, #afcdfc);
+  background: var(--pc-fill);
   border-color: var(--brand-primaryText, #afcdfc);
 }

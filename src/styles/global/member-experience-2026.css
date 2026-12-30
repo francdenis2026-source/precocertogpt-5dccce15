@@ -126,8 +126,8 @@ footer[data-footer-hidden="true"] {
   box-shadow: var(--px-shadow-lg) !important;
 }
 .pc-gate__cta {
-  background: var(--px-brand) !important;
-  color: var(--px-brand-ink) !important;
+  background: var(--pc-fill) !important;
+  color: #fff !important;
   border: 1px solid var(--px-brand) !important;
   text-decoration: none !important;
 }

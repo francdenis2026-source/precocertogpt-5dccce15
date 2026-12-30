@@ -99,7 +99,7 @@
 }
 .ref-page .ref-nav a:hover { background: var(--h-surface-2) !important; color: var(--h-ink) !important; }
 .ref-page .ref-nav a.is-active { color: var(--h-primary-dark) !important; background: var(--h-primary-soft) !important; }
-.ref-page .ref-nav a b { background: var(--h-primary) !important; color: var(--h-on-primary) !important; border-radius: 999px; }
+.ref-page .ref-nav a b { background: var(--pc-fill) !important; color: #fff !important; border-radius: 999px; }
 
 .ref-page .ref-header__utility { display: flex; align-items: center; gap: 0.75rem; }
 .ref-page .ref-location { display: flex !important; align-items: center; gap: 0.35rem; color: var(--h-muted) !important; font-size: 0.78rem; }
@@ -168,13 +168,13 @@
 .ref-page .pc-radio__control {
   display: flex; align-items: center; justify-content: center;
   width: 24px; height: 24px; border-radius: 50%;
-  background: var(--h-primary) !important; color: var(--h-on-primary) !important; flex-shrink: 0;
+  background: var(--pc-fill) !important; color: #fff !important; flex-shrink: 0;
 }
 .ref-page .pc-radio__control svg { width: 12px; height: 12px; }
 .ref-page .pc-radio__copy { display: grid; gap: 0.02rem; text-align: left; overflow: hidden; }
 .ref-page .pc-radio__copy small { display: flex; align-items: center; gap: 0.25rem; font-size: 0.58rem; font-weight: 800; color: var(--h-subtle) !important; }
 .ref-page .pc-radio__copy small i { width: 4px; height: 4px; border-radius: 50%; background: var(--h-subtle); }
-.ref-page .pc-radio.is-playing .pc-radio__copy small i { background: var(--h-primary); }
+.ref-page .pc-radio.is-playing .pc-radio__copy small i { background: var(--pc-fill); }
 .ref-page .pc-radio__copy strong { font-size: 0.72rem; font-weight: 700; color: var(--h-ink) !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 120px; display: block; }
 .ref-page .pc-radio__signal, .ref-page .pc-radio__track, .ref-page .pc-radio__announcement { display: none; }
 
@@ -323,7 +323,7 @@ footer.ref-footer .ref-footer__grid { display: none !important; }
 .ref-page .ref-info a {
   display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem;
   padding: 0.7rem 1.2rem; border-radius: var(--h-radius-md);
-  background: var(--h-primary) !important; color: var(--h-on-primary) !important;
+  background: var(--pc-fill) !important; color: #fff !important;
   font-weight: 700; text-decoration: none;
 }
 .ref-page .ref-info a:hover { background: var(--h-primary-dark) !important; }
@@ -337,7 +337,7 @@ footer.ref-footer .ref-footer__grid { display: none !important; }
 .ref-page .ref-dock a { color: var(--h-subtle) !important; }
 .ref-page .ref-dock a.is-active { color: var(--h-primary-dark) !important; }
 .ref-page .ref-dock a svg { width: 20px; height: 20px; }
-.ref-page .ref-dock__badge { background: var(--h-primary) !important; color: var(--h-on-primary) !important; }
+.ref-page .ref-dock__badge { background: var(--pc-fill) !important; color: #fff !important; }
 
 /* ─────────────────────────────────────────────────────────────────────────
    Rodape do site: uma barra so, igual em todas as paginas e nos dois temas.
@@ -687,7 +687,7 @@ footer.ref-footer .ref-footer__legal svg { width: 13px !important; height: 13px 
   width: 7px !important;
   height: 7px !important;
   border-radius: 50%;
-  background: var(--pc26-store-accent, #5392f8) !important;
+  background: var(--pc26-store-accent, var(--pc-fill)) !important;
   flex: 0 0 auto;
 }
 [data-theme="dark"] .ref-page .pcx-search-panel__copy em {

@@ -160,8 +160,8 @@
 html[data-theme="light"] .pcx-home :is(.pc26-search button, .pc26-hero-search button, .pc26-button),
 html[data-theme="dark"] .pcx-home :is(.pc26-search button, .pc26-hero-search button, .pc26-button),
 .pcx-home :is(.pc26-search button, .pc26-hero-search button, .pc26-button) {
-  background: var(--h-primary) !important;
-  color: var(--h-on-primary) !important;
+  background: var(--pc-fill) !important;
+  color: #fff !important;
 }
 html[data-theme="light"] .pcx-home :is(.pc26-search button, .pc26-hero-search button, .pc26-button):hover,
 html[data-theme="dark"] .pcx-home :is(.pc26-search button, .pc26-hero-search button, .pc26-button):hover,
@@ -186,8 +186,8 @@ html[data-theme="dark"] .pcx-home :is(.pc26-search button, .pc26-hero-search but
 }
 .pcx-btn svg { width: 18px; height: 18px; }
 .pcx-btn--primary {
-  background: var(--h-primary);
-  color: var(--h-on-primary);
+  background: var(--pc-fill);
+  color: #fff;
   box-shadow: var(--h-shadow-sm);
 }
 /* Os botões são <a>, e o reset genérico `.pcx-home a { color: inherit }`
@@ -359,8 +359,8 @@ html[data-theme="dark"] .pcx-home :is(.pc26-search button, .pc26-hero-search but
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--h-primary);
-  color: var(--h-on-primary);
+  background: var(--pc-fill);
+  color: #fff;
   flex-shrink: 0;
 }
 .pcx-header .pc-radio__control svg { width: 13px; height: 13px; }
@@ -376,7 +376,7 @@ html[data-theme="dark"] .pcx-home :is(.pc26-search button, .pc26-hero-search but
 .pcx-header .pc-radio.is-playing .pc-radio__copy small i {
   /* Rádio ao vivo: indicador decorativo. Mesma lógica do pcx-pulse acima —
      limitamos os ciclos em vez de rodar infinito sem controle de pausa. */
-  background: var(--h-primary); animation: pcx-pulse 1.6s ease-in-out 3;
+  background: var(--pc-fill); animation: pcx-pulse 1.6s ease-in-out 3;
 }
 .pcx-header .pc-radio__copy strong {
   font-size: 0.76rem; font-weight: 700; color: var(--h-ink);
@@ -1243,7 +1243,7 @@ html[data-theme="light"] .pcx-hero::before {
 .pcx-hero .pc26-live-search__submit {
   display: inline-flex !important; align-items: center; gap: 0.4rem;
   padding: 0 1.25rem !important; height: 46px; border: none; border-radius: var(--h-radius-md) !important;
-  background: var(--h-primary) !important; color: var(--h-on-primary) !important;
+  background: var(--pc-fill) !important; color: #fff !important;
   font-weight: 700 !important; font-size: 0.88rem !important; cursor: pointer;
 }
 .pcx-hero .pc26-live-search__submit svg { width: 16px; height: 16px; }
@@ -1333,7 +1333,7 @@ html[data-theme="light"] .pcx-hero::before {
   display: inline-flex; align-items: center; gap: 0.3rem; font-style: normal;
   font-size: 0.75rem; color: var(--h-subtle); margin-top: 0.1rem;
 }
-.pcx-hero .pc26-live-results__copy em i { width: 6px; height: 6px; border-radius: 50%; background: var(--pc26-store-accent, var(--h-primary)); }
+.pcx-hero .pc26-live-results__copy em i { width: 6px; height: 6px; border-radius: 50%; background: var(--pc26-store-accent, var(--pc-fill)); }
 .pcx-hero .pc26-live-results__price { display: grid; justify-items: end; gap: 0.1rem; }
 .pcx-hero .pc26-live-results__price small { font-size: 0.8rem; color: var(--h-subtle); }
 .pcx-hero .pc26-live-results__price strong { font-size: 0.95rem; font-weight: 800; color: var(--h-primary-dark); }
@@ -1424,7 +1424,7 @@ html[data-theme="light"] .pcx-hero::before {
   position: absolute; bottom: 0.4rem; left: 0.4rem;
   display: inline-flex; align-items: center; gap: 0.25rem;
   padding: 0.2rem 0.4rem; border-radius: 999px;
-  background: var(--h-primary); color: var(--h-on-primary);
+  background: var(--pc-fill); color: #fff;
   font-size: 0.75rem; font-weight: 800;
   max-width: calc(100% - 0.8rem);
   overflow: hidden;
@@ -1463,7 +1463,7 @@ html[data-theme="light"] .pcx-hero::before {
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
-.pc-price-badge--solid { background: var(--h-primary); color: var(--h-on-primary); }
+.pc-price-badge--solid { background: var(--pc-fill); color: #fff; }
 .pc-price-badge--soft { background: var(--h-primary-soft); color: var(--h-primary-dark); }
 
 /* flex-wrap:wrap: "Menor preço" + preço riscado + preço final não cabiam
@@ -2092,7 +2092,7 @@ a.pcx-store-hero::after {
   border-radius: 10px; flex-shrink: 0; overflow: hidden;
 }
 .pcx-store-row i {
-  background: var(--store-accent, var(--h-primary)); color: #fff;
+  background: var(--store-accent, var(--pc-fill)); color: #fff;
 }
 .pcx-store-row i svg { width: 16px; height: 16px; }
 .pcx-store-row__mark {
@@ -2161,7 +2161,7 @@ div.pcx-skeleton.pcx-store-row { aspect-ratio: auto; height: 4.4rem; }
   transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 .pcx-footer__cta svg { width: 14px; height: 14px; }
-.pcx-footer__cta:hover { background: var(--h-primary); color: var(--h-on-primary); }
+.pcx-footer__cta:hover { background: var(--pc-fill); color: #fff; }
 .pcx-footer__cta:active { transform: scale(0.96); transition-duration: 90ms; }
 .pcx-footer__meta {
   border-top: 1px solid var(--h-border);

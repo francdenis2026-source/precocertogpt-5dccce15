@@ -105,8 +105,8 @@
   border: 1px solid transparent;
 }
 .aom__primary {
-  background: var(--px-brand);
-  color: var(--px-brand-ink);
+  background: var(--pc-fill);
+  color: #fff;
 }
 .aom__primary[disabled] {
   opacity: 0.6;
