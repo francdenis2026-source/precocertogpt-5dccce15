@@ -2,11 +2,14 @@
 html:root body{
 
   /* Faixa de abertura: placa de mercado, texto direto e a etiqueta amarela. */
-  .pcs-lead{background:#12408a;color:#fff}
-  .pcs-lead .pcs-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px 48px;min-height:128px;padding-block:22px}
-  .pcs-lead h1{margin:0;font-size:46px;color:#fff;letter-spacing:-.025em;white-space:nowrap}
+  .pcs-lead{position:relative;isolation:isolate;overflow:hidden;background:#0c2a5e;color:#fff}
+  .pcs-lead__photo{position:absolute;z-index:-1;inset:0 0 0 auto;display:block;width:min(100%,1180px)}
+  .pcs-lead__photo img{display:block;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;object-position:50% 26%;border-radius:0;filter:none}
+  .pcs-lead__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c2a5e 0%,rgb(12 42 94 / 90%) 26%,rgb(12 42 94 / 48%) 52%,rgb(12 42 94 / 6%) 78%)}
+  .pcs-lead .pcs-wrap{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;min-height:300px;padding-block:32px}
+  .pcs-lead h1{max-width:11em;margin:0;font-size:54px;line-height:1.06;color:#fff;letter-spacing:-.025em;text-wrap:balance}
   .pcs-lead mark{display:inline-block;padding:.02em .22em .06em;border-radius:6px;background:#ffc83d;color:#2a2100;transform:rotate(-2deg)}
-  .pcs-lead p{max-width:44ch;margin:0;font-size:17px;line-height:1.5;color:#dfe4ea}
+  .pcs-lead p{max-width:40ch;margin:0;font-size:17px;line-height:1.5;color:#eaf0f8}
   .pcs-lead p strong{color:#fff;font-weight:750}
 
   .pcs-cats{padding-top:24px}
@@ -93,9 +96,12 @@ html:root body{
     .pcs-cats ul::-webkit-scrollbar{display:none}
   }
   @media (max-width:767px){
-    .pcs-lead .pcs-wrap{display:block;min-height:0;padding-block:18px 20px}
-    .pcs-lead h1{font-size:clamp(21px,6.7vw,38px)}
-    .pcs-lead p{margin-top:9px;font-size:15px;line-height:1.45}
+    .pcs-lead .pcs-wrap{gap:9px;min-height:212px;padding-block:20px}
+    .pcs-lead__photo{width:78%}
+    .pcs-lead__photo img{object-position:52% 20%}
+    .pcs-lead__photo::after{background:linear-gradient(90deg,#0c2a5e 0%,rgb(12 42 94 / 84%) 36%,rgb(12 42 94 / 30%) 72%,rgb(12 42 94 / 12%) 100%)}
+    .pcs-lead h1{max-width:7.4em;font-size:clamp(25px,7.6vw,42px)}
+    .pcs-lead p{max-width:25ch;font-size:15px;line-height:1.45}
     .pcs-cats{width:100%;padding-top:18px}
     .pcs-cats ul{grid-auto-columns:76px;gap:10px;padding-inline:16px;scroll-padding-inline:16px}
     .pcs-cats a{font-size:13px;gap:7px}

@@ -129,6 +129,10 @@ export function HomeNew2026() {
 
       <main id="conteudo-principal">
         <section className="pcs-lead" aria-labelledby="pcs-lead-title">
+          <picture className="pcs-lead__photo">
+            <source media="(max-width:767px)" srcSet="/home-editorial-2026/topo-supermercado-720.webp" />
+            <img src="/home-editorial-2026/topo-supermercado-1280.webp" alt="" width="1280" height="661" fetchPriority="high" decoding="async" />
+          </picture>
           <div className="pcs-wrap">
             <h1 id="pcs-lead-title">Quanto custa em Feijó <mark>hoje?</mark></h1>
             <p>
