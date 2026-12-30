@@ -1,26 +1,26 @@
 /* Abertura: nota de mercado impressa + etiqueta de menor preço + marca. */
 .pci{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:24px;
-  background:radial-gradient(120% 90% at 50% 0%,#11543f 0%,#0a2e23 55%,#06201a 100%);color:#eef5f1;
+  background:radial-gradient(120% 90% at 50% 0%,#1d488e 0%,#152847 55%,#191c20 100%);color:#f2f3f6;
   font-family:"Manrope Variable",system-ui,sans-serif;overflow:hidden;pointer-events:none;
   transition:opacity .42s cubic-bezier(.2,.7,.2,1),transform .42s cubic-bezier(.2,.7,.2,1)}
 .pci.is-leaving{opacity:0;transform:scale(1.02)}
 .pci__stage{display:grid;justify-items:center;gap:22px;width:min(360px,100%)}
 
 /* Nota: papel térmico que desce como se saísse da impressora */
-.pci__receipt{position:relative;width:100%;padding:18px 18px 22px;background:#fbfcfb;color:#13201b;
+.pci__receipt{position:relative;width:100%;padding:18px 18px 22px;background:#fbfcfb;color:#1b1e22;
   border-radius:4px 4px 0 0;box-shadow:0 24px 50px rgb(0 0 0 / 35%);
   clip-path:inset(0 0 100% 0);animation:pci-print .9s steps(9,end) .15s forwards;
   -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,
     radial-gradient(circle 6px at 9px 100%,transparent 6px,#000 6.5px) bottom/18px 8px repeat-x;
           mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,
     radial-gradient(circle 6px at 9px 100%,transparent 6px,#000 6.5px) bottom/18px 8px repeat-x}
-.pci__rhead{margin:0 0 10px;padding-bottom:10px;border-bottom:1px dashed #b9c6bf;
+.pci__rhead{margin:0 0 10px;padding-bottom:10px;border-bottom:1px dashed #c0c3c8;
   font-family:"Archivo Variable","Manrope Variable",sans-serif;font-stretch:85%;font-weight:750;font-size:15px;letter-spacing:-.01em}
 .pci__rows{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:13.5px}
-.pci__rows li{display:flex;justify-content:space-between;gap:12px;color:#55645d}
-.pci__rows b{font-family:"Archivo Variable",sans-serif;font-stretch:85%;font-variant-numeric:tabular-nums;font-weight:800;color:#13201b}
-.pci__rows li.is-best{color:#13201b;font-weight:700}
-.pci__rows li.is-best b{color:#075a40;position:relative}
+.pci__rows li{display:flex;justify-content:space-between;gap:12px;color:#5e6166}
+.pci__rows b{font-family:"Archivo Variable",sans-serif;font-stretch:85%;font-variant-numeric:tabular-nums;font-weight:800;color:#1b1e22}
+.pci__rows li.is-best{color:#1b1e22;font-weight:700}
+.pci__rows li.is-best b{color:#0748af;position:relative}
 .pci__rows li.is-best b::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-2px;height:3px;border-radius:2px;
   background:#ffc83d;transform:scaleX(0);transform-origin:left;animation:pci-underline .35s cubic-bezier(.2,.7,.2,1) 1.25s forwards}
 .pci__tag{position:absolute;right:-10px;top:46%;padding:5px 12px 5px 18px;background:#ffc83d;color:#2a2100;
@@ -28,14 +28,14 @@
   clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%);box-shadow:0 6px 14px rgb(0 0 0 / 25%);
   transform:rotate(-6deg) scale(.4);opacity:0;animation:pci-stamp .38s cubic-bezier(.3,1.6,.5,1) 1.15s forwards}
 .pci__tag::before{content:"";position:absolute;left:7px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#2a2100}
-.pci__save{margin:12px 0 0;font-size:12px;color:#1e8e5a;font-weight:700;opacity:0;animation:pci-fade .4s ease 1.55s forwards}
+.pci__save{margin:12px 0 0;font-size:12px;color:#2877f6;font-weight:700;opacity:0;animation:pci-fade .4s ease 1.55s forwards}
 
 /* Marca */
 .pci__brandline{display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);
   animation:pci-rise .5s cubic-bezier(.2,.7,.2,1) 1.8s forwards}
 .pci__mark{width:44px;height:44px;border-radius:10px}
 .pci__brand{margin:0;font-family:"Archivo Variable",sans-serif;font-stretch:80%;font-weight:850;font-size:34px;letter-spacing:-.02em;color:#fff}
-.pci__line{margin:-10px 0 0;font-size:14px;color:#b9cdc3;text-align:center;opacity:0;animation:pci-fade .5s ease 2.05s forwards}
+.pci__line{margin:-10px 0 0;font-size:14px;color:#c4c9d0;text-align:center;opacity:0;animation:pci-fade .5s ease 2.05s forwards}
 
 .pci__bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#ffc83d;transform-origin:left;transform:scaleX(0);
   animation:pci-bar 3s linear forwards}

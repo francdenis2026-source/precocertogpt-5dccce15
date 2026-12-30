@@ -72,7 +72,7 @@
   background: linear-gradient(100deg, rgb(6 10 14 / 90%) 0%, rgb(6 10 14 / 80%) 30%, rgb(6 10 14 / 42%) 52%, rgb(6 10 14 / 14%) 76%, rgb(6 10 14 / 4%) 100%);
 }
 .pc-about__hero-copy { max-width: 56ch; }
-.pc-about__hero .pc-about__eyebrow { color: var(--pc-gold, #28cc70); }
+.pc-about__hero .pc-about__eyebrow { color: var(--pc-gold, #88b4fa); }
 .pc-about__hero h1 {
   margin: 10px 0 8px;
   font-size: clamp(1.8rem, 4vw, 2.9rem);
@@ -241,7 +241,7 @@
   gap: 9px;
   padding: 0 18px;
   border-radius: 999px;
-  background: var(--pc-gold, #28cc70);
+  background: var(--pc-gold, #88b4fa);
   /* --pc-gold resolve para o azul da marca hoje, não o dourado que a
      tinta escura deste comentário foi escolhida pra combinar. */
   color: #fff;
@@ -271,7 +271,7 @@
 }
 .pc-about__cta-ghost svg { width: 15px; height: 15px; }
 @media (hover: hover) and (pointer: fine) {
-  .pc-about__cta-primary:hover { background: var(--pc-gold-strong, #21c768); }
+  .pc-about__cta-primary:hover { background: var(--pc-gold-strong, #81affa); }
   .pc-about__cta-ghost:hover { background: var(--pc-surface-2); }
 }
 
@@ -343,7 +343,7 @@ html[data-theme="dark"] .pc-about-page .pc-about__hero p {
 }
 html:not([data-theme="dark"]) .pc-about-page .pc-about__hero .pc-about__eyebrow,
 html[data-theme="dark"] .pc-about-page .pc-about__hero .pc-about__eyebrow {
-  color: var(--pc-gold, #28cc70) !important;
+  color: var(--pc-gold, #88b4fa) !important;
 }
 /* --pc-gold (o fundo deste botão) resolve para o azul da marca hoje, não
    o dourado que esta tinta escura foi escolhida pra combinar. */

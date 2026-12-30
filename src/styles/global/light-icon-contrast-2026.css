@@ -157,7 +157,7 @@ html:not([data-theme="dark"]) .mh26-page .ref-dock a svg{
   opacity:1!important;
 }
 html:not([data-theme="dark"]) .mh26-page .ref-dock a.is-active{
-  color:#087a45!important;
+  color:#0a60eb!important;
 }
 
 /* Elementos SVG genéricos que ficavam claros demais em superfícies brancas. */

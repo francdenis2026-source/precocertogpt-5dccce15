@@ -72,8 +72,8 @@ html[data-theme="dark"] .ref-brand img.ref-brand__dark{display:block}
    para escuro — reforça a seleção além do formato do ícone. */
 .ref-theme[data-active-theme="light"]{background:#fff6df;border-color:#e7b64e;color:#92660c}
 @media(hover:hover) and (pointer:fine){.ref-theme[data-active-theme="light"]:hover{background:#fdedc4;border-color:#d9a53a;color:#92660c}}
-.ref-theme[data-active-theme="dark"]{background:#16233f;border-color:#67cba6;color:#bff4e0}
-@media(hover:hover) and (pointer:fine){.ref-theme[data-active-theme="dark"]:hover{background:#1c2b4d;border-color:#84e0be;color:#bff4e0}}
+.ref-theme[data-active-theme="dark"]{background:#16233f;border-color:#92bafa;color:#dfe9fa}
+@media(hover:hover) and (pointer:fine){.ref-theme[data-active-theme="dark"]:hover{background:#1c2b4d;border-color:#b5d0fc;color:#dfe9fa}}
 .ref-signin{
   display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:var(--pc-radius-control);
   background:var(--pc-green-strong);color:#fff;text-decoration:none;font-size:var(--pc-text-sm);font-weight:var(--pc-weight-medium);
@@ -113,7 +113,7 @@ html[data-theme="dark"] .ref-brand img.ref-brand__dark{display:block}
 /* ---------------------------------------------------------------------
    Footer
    --------------------------------------------------------------------- */
-.ref-footer{background:var(--pc-forest-950,#022C20);color:rgba(255,255,255,.86);margin-top:auto}
+.ref-footer{background:var(--pc-forest-950,#132643);color:rgba(255,255,255,.86);margin-top:auto}
 .ref-footer__inner{display:grid;grid-template-columns:1.1fr 2fr;gap:clamp(28px,5vw,64px);padding-block:clamp(40px,6vw,72px) 28px}
 .ref-footer__identity{display:flex;flex-direction:column;gap:14px;max-width:280px}
 .ref-footer__identity .ref-brand{color:#fff}
@@ -176,10 +176,10 @@ html[data-theme="dark"] .ref-brand img.ref-brand__dark{display:block}
    Só o ícone muda de cor — o rótulo continua neutro, e vira o tom da aba
    só quando ativa, com uma pílula suave atrás pra marcar a seleção. No
    escuro mantém o cinza neutro + verde no ativo. */
-html[data-theme="light"] .ref-dock a:nth-child(1) { --dock-color: #1AA362; } /* Início */
-html[data-theme="light"] .ref-dock a:nth-child(2) { --dock-color: #0b6e4f; } /* Buscar */
+html[data-theme="light"] .ref-dock a:nth-child(1) { --dock-color: #4b8df7; } /* Início */
+html[data-theme="light"] .ref-dock a:nth-child(2) { --dock-color: #0957d6; } /* Buscar */
 html[data-theme="light"] .ref-dock a:nth-child(3) { --dock-color: #D97706; } /* Cesta */
-html[data-theme="light"] .ref-dock a:nth-child(4) { --dock-color: #0b6e4f; } /* Lojas */
+html[data-theme="light"] .ref-dock a:nth-child(4) { --dock-color: #0957d6; } /* Lojas */
 html[data-theme="light"] .ref-dock a:nth-child(5) { --dock-color: #DB2777; } /* Favoritos */
 html[data-theme="light"] .ref-dock a svg { color: var(--dock-color, var(--pc-muted)); }
 html[data-theme="light"] .ref-dock a.is-active {

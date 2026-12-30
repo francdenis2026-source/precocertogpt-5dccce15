@@ -21,15 +21,15 @@
   border: 1px solid var(--px-line, #e2e7ec);
   border-radius: 999px;
   background: var(--px-surface, #fff);
-  color: var(--px-ink, #10201c);
+  color: var(--px-ink, #1a1d22);
   font-size: 0.86rem;
   font-weight: 600;
   text-decoration: none;
 }
 
 .city-back a:hover {
-  border-color: var(--px-brand, #0fa958);
-  color: var(--px-brand, #0fa958);
+  border-color: var(--px-brand, #5392f8);
+  color: var(--px-brand, #5392f8);
 }
 
 .city-back svg,
@@ -48,7 +48,7 @@
   border: 1px solid var(--px-line, #e2e7ec);
   border-radius: 20px;
   background: var(--px-surface, #fff);
-  box-shadow: var(--px-shadow-lg, 0 20px 48px -34px rgba(15, 32, 28, 0.3));
+  box-shadow: var(--px-shadow-lg, 0 20px 48px -34px rgba(26, 29, 34, 0.3));
 }
 
 .city-kicker {
@@ -58,9 +58,9 @@
   justify-self: start;
   padding: 5px 12px;
   border-radius: 999px;
-  border: 1px solid var(--px-brand-soft, rgba(11, 103, 87, 0.18));
-  background: var(--px-brand-soft, rgba(11, 103, 87, 0.08));
-  color: var(--px-brand, #0fa958);
+  border: 1px solid var(--px-brand-soft, rgba(8, 83, 202, 0.18));
+  background: var(--px-brand-soft, rgba(8, 83, 202, 0.08));
+  color: var(--px-brand, #5392f8);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -71,7 +71,7 @@
   margin: 0;
   font-size: clamp(1.4rem, 4.2vw, 2rem);
   line-height: 1.15;
-  color: var(--px-ink, #10201c);
+  color: var(--px-ink, #1a1d22);
 }
 
 .city-hero p,
@@ -98,7 +98,7 @@
 }
 
 .city-hero-metrics strong {
-  color: var(--px-ink, #10201c);
+  color: var(--px-ink, #1a1d22);
 }
 
 .city-grid {
@@ -120,11 +120,11 @@
 
 .city-card:hover {
   transform: translateY(-2px);
-  border-color: var(--px-brand, #0fa958);
+  border-color: var(--px-brand, #5392f8);
 }
 
 .city-card strong {
-  color: var(--px-ink, #10201c);
+  color: var(--px-ink, #1a1d22);
   font-size: 1.02rem;
 }
 
@@ -138,7 +138,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--px-brand, #0fa958);
+  color: var(--px-brand, #5392f8);
   font-size: 0.82rem;
   font-style: normal;
   font-weight: 600;
@@ -155,7 +155,7 @@
   gap: 8px;
   margin: 0;
   font-size: clamp(1.05rem, 3vw, 1.25rem);
-  color: var(--px-ink, #10201c);
+  color: var(--px-ink, #1a1d22);
 }
 
 .city-empty {
@@ -191,7 +191,7 @@
 }
 
 .city-store-list a:hover {
-  border-color: var(--px-brand, #0fa958);
+  border-color: var(--px-brand, #5392f8);
 }
 
 .city-store-dot {
@@ -201,7 +201,7 @@
 }
 
 .city-store-list strong {
-  color: var(--px-ink, #10201c);
+  color: var(--px-ink, #1a1d22);
   font-size: 0.98rem;
 }
 
@@ -213,7 +213,7 @@
 
 .city-store-list em,
 .city-product-grid em {
-  color: var(--px-brand, #0fa958);
+  color: var(--px-brand, #5392f8);
   font-size: 0.78rem;
   font-style: normal;
   font-weight: 600;
@@ -235,7 +235,7 @@
 }
 
 .city-product-grid a:hover {
-  border-color: var(--px-brand, #0fa958);
+  border-color: var(--px-brand, #5392f8);
 }
 
 .city-product-grid img,
@@ -254,7 +254,7 @@
 }
 
 .city-product-grid strong {
-  color: var(--px-ink, #10201c);
+  color: var(--px-ink, #1a1d22);
   font-size: 0.9rem;
   line-height: 1.3;
   display: -webkit-box;
@@ -264,7 +264,7 @@
 }
 
 .city-product-grid b {
-  color: var(--px-brand, #0fa958);
+  color: var(--px-brand, #5392f8);
   font-size: 1.02rem;
 }
 
@@ -291,7 +291,7 @@
 .city-store-list li,.city-store-list li>a{height:100%}
 .city-store-list li>a{display:flex;flex-direction:column;gap:.25rem}
 .city-store-list li>a em{margin-top:auto}
-.city-store-photo--fallback{display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--store-color,#0b6e4f),rgba(0,0,0,.45))}
+.city-store-photo--fallback{display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--store-color,#0957d6),rgba(0,0,0,.45))}
 
 .city-hero--editorial{position:relative;isolation:isolate;overflow:hidden;min-height:300px;align-content:center;padding:clamp(34px,6vw,72px)!important;background:#0b2037!important;color:#fff!important;border:0!important}
 .city-hero--editorial>*:not(.city-hero-backdrop){position:relative;z-index:1}

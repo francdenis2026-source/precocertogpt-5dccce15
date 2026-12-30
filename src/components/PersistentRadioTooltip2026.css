@@ -19,7 +19,7 @@
   border: 1px solid color-mix(in srgb, var(--ra) 22%, var(--pc-border, #d8dce6));
   border-radius: 12px;
   background: color-mix(in srgb, var(--pc-surface, #fff) 96%, transparent);
-  box-shadow: 0 14px 34px rgb(15 28 23 / 14%);
+  box-shadow: 0 14px 34px rgb(23 26 30 / 14%);
   color: var(--pc-ink, #17212b);
   opacity: 0;
   visibility: hidden;
@@ -95,9 +95,9 @@
 
 html[data-theme="light"] .pc-radio__track {
   background: rgb(252 255 253 / 97%);
-  border-color: #abd3c1;
-  color: #123b2d;
-  box-shadow: 0 16px 34px rgb(8 72 51 / 16%);
+  border-color: #b7cced;
+  color: #183360;
+  box-shadow: 0 16px 34px rgb(15 59 132 / 16%);
 }
 
 html[data-theme="dark"] .pc-radio__track {

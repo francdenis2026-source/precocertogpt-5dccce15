@@ -4,7 +4,7 @@
 .pc-change-ribbon{position:absolute;left:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 6px;border-radius:999px;font-size:.72rem;font-weight:800;line-height:1.2;white-space:nowrap;box-shadow:0 2px 6px rgb(0 0 0 / .18);pointer-events:none}
 .pc-change-ribbon svg{width:13px;height:13px;flex:none}
 .pc-change-ribbon.is-up{background:#b42318;color:#fff}
-.pc-change-ribbon.is-down{background:#146c3a;color:#fff}
+.pc-change-ribbon.is-down{background:#0955d1;color:#fff}
 
 /* Cartão de produto com preço alterado: contorno na cor da alteração. */
 .has-price-up{outline:2px solid #f04438;outline-offset:-2px}

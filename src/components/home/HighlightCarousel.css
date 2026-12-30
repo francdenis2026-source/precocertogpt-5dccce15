@@ -6,7 +6,7 @@
   margin: 28px auto 0;
   border-radius: 20px;
   overflow: hidden;
-  background: #0a2e23;
+  background: #152847;
   box-shadow: var(--ph-shadow, 0 1px 2px rgba(15, 29, 42, .06), 0 8px 24px -12px rgba(15, 29, 42, .18));
 }
 
@@ -42,8 +42,8 @@
   margin: 0 0 10px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(52, 201, 138, .18);
-  color: #7ff0bd;
+  background: rgba(135, 179, 250, .18);
+  color: #c8dcfd;
   font-size: 12.5px;
   font-weight: 800;
   letter-spacing: .04em;
@@ -60,7 +60,7 @@
   margin-top: 20px;
   padding: 0 22px;
   border-radius: 12px;
-  background: #0fab68;
+  background: #5795f8;
   color: #fff;
   font-size: 15px;
   font-weight: 800;
@@ -122,7 +122,7 @@
   background: rgba(255, 255, 255, .45);
   transition: background-color .16s ease-out, width .16s ease-out;
 }
-.phc__dots button.is-current::before { width: 34px; background: #4fd39a; }
+.phc__dots button.is-current::before { width: 34px; background: #99befb; }
 
 .phc__play {
   display: grid;
@@ -137,10 +137,10 @@
 }
 .phc__play svg { width: 16px; height: 16px; }
 
-.phc :focus-visible { outline: 3px solid #4fd39a; outline-offset: 2px; border-radius: 10px; }
+.phc :focus-visible { outline: 3px solid #99befb; outline-offset: 2px; border-radius: 10px; }
 
 @media (hover: hover) {
-  .phc__cta:hover { background: #0c9459; transform: translateY(-1px); }
+  .phc__cta:hover { background: #317df6; transform: translateY(-1px); }
   .phc__arrow:hover { background: rgba(8, 20, 30, .8); }
   .phc__play:hover { color: #fff; }
 }

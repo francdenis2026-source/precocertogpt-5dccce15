@@ -21,10 +21,10 @@ type Profile = { merchant?: Merchant | null; books?: unknown };
 // autora tem só quatro títulos; cada um merece apresentação própria, não
 // uma linha genérica de catálogo.
 const BOOK_NOTES: Record<string, { mood: string; tone: string }> = {
-  "uma-viagem-ao-mundo-da-imaginacao": { mood: "Para ler com a imaginação aberta.", tone: "#417f68" },
+  "uma-viagem-ao-mundo-da-imaginacao": { mood: "Para ler com a imaginação aberta.", tone: "#3972cd" },
   "mente-perversa": { mood: "Para quem não se incomoda com tensão.", tone: "#2c2430" },
   "uma-historia-de-superacao": { mood: "Para recomeços que precisam de coragem.", tone: "#8a4a26" },
-  "o-despertar-para-o-mundo-literario": { mood: "Para quem está descobrindo a leitura.", tone: "#3d5a45" },
+  "o-despertar-para-o-mundo-literario": { mood: "Para quem está descobrindo a leitura.", tone: "#4d545f" },
 };
 
 // Confirmado direto na busca "DORINHA BARROSO" da Amazon.com.br (loja

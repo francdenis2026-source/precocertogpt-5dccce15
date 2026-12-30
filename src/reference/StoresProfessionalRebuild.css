@@ -8,7 +8,7 @@
 .ref-stores-page .ref-directory__main{width:min(1120px,calc(100% - 32px));flex:1;padding:18px 0 28px}
 
 /* O bloco de regras para .ref-stores-hero que existia aqui (fundo #091b2b,
-   texto verde-menta #62e5ad etc.) mirava uma estrutura antiga (div>span,
+   texto verde-menta #b4d0fc etc.) mirava uma estrutura antiga (div>span,
    div>div, direct child "a") que não bate mais com o JSX atual
    (.ref-stores-hero__bg, __scrim, __copy, __row, __stat, __cta — ver
    StoresDirectoryRedesign2026.css, a folha que hoje define essa hero de
@@ -67,10 +67,10 @@
    das que já têm logo. */
 .ref-stores-page .ref-store-card__select>i{
   width:48px;height:48px;border-radius:11px;transition:transform .18s cubic-bezier(.2,.8,.2,1);
-  background:color-mix(in srgb,var(--pc-store-tint,var(--pc-primary,#0b6e4f)) 14%,var(--pc-surface,#fff))!important;
-  border:1px solid color-mix(in srgb,var(--pc-store-tint,var(--pc-primary,#0b6e4f)) 26%,var(--pc-border,#e2e8f0));
+  background:color-mix(in srgb,var(--pc-store-tint,var(--pc-primary,#0957d6)) 14%,var(--pc-surface,#fff))!important;
+  border:1px solid color-mix(in srgb,var(--pc-store-tint,var(--pc-primary,#0957d6)) 26%,var(--pc-border,#e2e8f0));
 }
-.ref-stores-page .ref-store-card__select>i>svg{width:21px!important;height:21px!important;color:var(--pc-store-tint,var(--pc-primary,#0b6e4f))!important;background:none!important}
+.ref-stores-page .ref-store-card__select>i>svg{width:21px!important;height:21px!important;color:var(--pc-store-tint,var(--pc-primary,#0957d6))!important;background:none!important}
 /* 4 lojas (Kelly Burgueria, Comércio Bons Amigos, Panificadora Bandeira,
    Recanto da Carne) têm o arquivo de logo desenhado pequeno, dentro de um
    selo/crachá circular com bastante margem transparente ao redor — ao lado
@@ -80,10 +80,10 @@
 /* Mesmo tratamento na lista de lojas favoritas — o card é o mesmo
    componente, reaproveitado de /estabelecimentos. */
 .pc-favorites-page .ref-store-card__select>i{
-  background:color-mix(in srgb,var(--pc-store-tint,var(--pc-primary,#0b6e4f)) 14%,var(--pc-surface,#fff))!important;
-  border:1px solid color-mix(in srgb,var(--pc-store-tint,var(--pc-primary,#0b6e4f)) 26%,var(--pc-border,#e2e8f0));
+  background:color-mix(in srgb,var(--pc-store-tint,var(--pc-primary,#0957d6)) 14%,var(--pc-surface,#fff))!important;
+  border:1px solid color-mix(in srgb,var(--pc-store-tint,var(--pc-primary,#0957d6)) 26%,var(--pc-border,#e2e8f0));
 }
-.pc-favorites-page .ref-store-card__select>i>svg{color:var(--pc-store-tint,var(--pc-primary,#0b6e4f))!important;background:none!important}
+.pc-favorites-page .ref-store-card__select>i>svg{color:var(--pc-store-tint,var(--pc-primary,#0957d6))!important;background:none!important}
 .pc-favorites-page .ref-store-card__select>i>img.ref-store-logo--tight{transform:scale(1.32)}
 .ref-stores-page .ref-store-card__select>span{gap:3px}
 .ref-stores-page .ref-store-card__select small{color:var(--pc-green-strong);font-size:9px;font-weight:800;letter-spacing:.07em}
@@ -93,7 +93,7 @@
 .ref-stores-page .ref-store-card>footer>button{display:none}
 .ref-stores-page .ref-store-card>footer>a{min-height:34px;justify-content:space-between;padding:0 12px;border-right:0;background:var(--pc-surface-2);font-size:10px;transition:background-color .15s ease,color .15s ease,gap .15s ease}
 .ref-stores-page .ref-store-card>footer>a svg{width:13px;transition:transform .15s ease}
-.ref-stores-page .ref-store-card:hover{transform:translateY(-3px)!important;border-color:var(--pc-green)!important;box-shadow:0 14px 30px rgb(15 42 32/12%)!important}
+.ref-stores-page .ref-store-card:hover{transform:translateY(-3px)!important;border-color:var(--pc-green)!important;box-shadow:0 14px 30px rgb(34 37 43/12%)!important}
 .ref-stores-page .ref-store-card:hover .ref-store-card__select>i{transform:scale(1.06)!important}
 .ref-stores-page .ref-store-card>footer>a:hover{background:var(--pc-green-soft,var(--pc-surface-2))!important;color:var(--pc-green-strong)!important}
 .ref-stores-page .ref-store-card>footer>a:hover svg{transform:translateX(2px)!important}
@@ -113,14 +113,14 @@
   .ref-stores-page .ref-store-cards>header{position:sticky;top:0;z-index:2;background:var(--pc-canvas);padding-top:3px;padding-bottom:2px}
 }
 
-.ref-stores-page>.ref-footer{margin-top:auto;padding:0;background:var(--pc-forest-950,#022C20);border-top:1px solid rgb(255 255 255/10%)}
+.ref-stores-page>.ref-footer{margin-top:auto;padding:0;background:var(--pc-forest-950,#132643);border-top:1px solid rgb(255 255 255/10%)}
 .ref-stores-page>.ref-footer .ref-footer__grid{display:none}
 .ref-stores-page>.ref-footer .ref-footer__legal{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0;color:rgb(255 255 255/65%)}
 .ref-stores-page>.ref-footer .ref-footer__legal small,.ref-stores-page>.ref-footer .ref-footer__legal span{font-size:11.5px}
 .ref-stores-page>.ref-dock{display:none!important}
 
 html[data-theme="dark"] .ref-stores-page .sector-nav>a{background:#0b2430}
-/* Havia aqui um "background:#10744a" fixo para o chip de setor ativo no
+/* Havia aqui um "background:#095ce1" fixo para o chip de setor ativo no
    escuro — um verde-floresta literal, de antes da marca migrar pra azul.
    var(--pc-green) já resolve pro mesmo azul da regra base (.sector-nav>a.is-active
    duas linhas acima) nos dois temas; este seletor só existia pra reescrever

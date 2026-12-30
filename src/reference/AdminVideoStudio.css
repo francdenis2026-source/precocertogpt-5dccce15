@@ -43,7 +43,7 @@
 
 .avs-block--preview{align-items:center}
 .avs-block--preview>header{align-self:flex-start}
-.avs-phone{position:relative;flex:1;min-height:0;width:100%;max-width:210px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,var(--pc-navy-2,#152a24),var(--pc-navy));box-shadow:0 16px 34px rgba(0,0,0,.28);border:1px solid var(--pc-border)}
+.avs-phone{position:relative;flex:1;min-height:0;width:100%;max-width:210px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,var(--pc-navy-2,#23262c),var(--pc-navy));box-shadow:0 16px 34px rgba(0,0,0,.28);border:1px solid var(--pc-border)}
 .avs-video{position:absolute;inset:0;display:flex;flex-direction:column;padding:14px 12px}
 .avs-brand{font-size:.7rem;font-weight:900;letter-spacing:.04em;color:#fff}
 .avs-brand strong{color:var(--pc-green)}

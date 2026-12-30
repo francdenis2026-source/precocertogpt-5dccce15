@@ -3,45 +3,45 @@
 :root {
   --brand-canvas: #f4f6f5;
   --brand-surface: #ffffff;
-  --brand-soft: #eaf2ee;
-  --brand-ink: #13201b;
-  --brand-muted: #55645d;
-  --brand-line: #dce3df;
-  --brand-lineStrong: #b9c6bf;
-  --brand-primary: #0b6e4f;
-  --brand-primaryText: #075a40;
-  --brand-primarySoft: #e3f3ec;
+  --brand-soft: #eef0f3;
+  --brand-ink: #1b1e22;
+  --brand-muted: #5e6166;
+  --brand-line: #e0e1e4;
+  --brand-lineStrong: #c0c3c8;
+  --brand-primary: #0957d6;
+  --brand-primaryText: #0748af;
+  --brand-primarySoft: #ecf0f4;
   --brand-onPrimary: #ffffff;
-  --brand-navy: #0a2e23;
+  --brand-navy: #152847;
 }
 html[data-theme="dark"] {
-  --brand-canvas: #0c1512;
-  --brand-surface: #13201b;
-  --brand-soft: #182a23;
-  --brand-ink: #eef5f1;
-  --brand-muted: #a3b5ac;
-  --brand-line: #26392f;
-  --brand-lineStrong: #3b5247;
-  --brand-primary: #4cc79a;
-  --brand-primaryText: #7fddb8;
-  --brand-primarySoft: #173a2d;
-  --brand-onPrimary: #04150e;
-  --brand-navy: #07120e;
+  --brand-canvas: #121316;
+  --brand-surface: #1b1e22;
+  --brand-soft: #23272d;
+  --brand-ink: #f2f3f6;
+  --brand-muted: #adb1b8;
+  --brand-line: #31353d;
+  --brand-lineStrong: #484d56;
+  --brand-primary: #88b4fa;
+  --brand-primaryText: #afcdfc;
+  --brand-primarySoft: #18335f;
+  --brand-onPrimary: #101215;
+  --brand-navy: #0e1012;
 }
 @media (prefers-color-scheme: dark) {
 html:not([data-theme="light"]) {
-  --brand-canvas: #0c1512;
-  --brand-surface: #13201b;
-  --brand-soft: #182a23;
-  --brand-ink: #eef5f1;
-  --brand-muted: #a3b5ac;
-  --brand-line: #26392f;
-  --brand-lineStrong: #3b5247;
-  --brand-primary: #4cc79a;
-  --brand-primaryText: #7fddb8;
-  --brand-primarySoft: #173a2d;
-  --brand-onPrimary: #04150e;
-  --brand-navy: #07120e;
+  --brand-canvas: #121316;
+  --brand-surface: #1b1e22;
+  --brand-soft: #23272d;
+  --brand-ink: #f2f3f6;
+  --brand-muted: #adb1b8;
+  --brand-line: #31353d;
+  --brand-lineStrong: #484d56;
+  --brand-primary: #88b4fa;
+  --brand-primaryText: #afcdfc;
+  --brand-primarySoft: #18335f;
+  --brand-onPrimary: #101215;
+  --brand-navy: #0e1012;
 }
 }
 html:root, html:root body, html:root body :is(.pcx-home,.ref-page,.ref-auth,.search26-page,.msearch26-page,.sector26-page,.smart-basket-page,.pro-basket-page,.store-pro-page,.product-pro-page,.pharmacy-directory-page) {
@@ -110,19 +110,19 @@ html:root, html:root body, html:root body :is(.pcx-home,.ref-page,.ref-auth,.sea
   --pc-light-accent-strong: var(--brand-primaryText) !important;
   --pc-light-accent-soft: var(--brand-primarySoft) !important;
   /* Botões cheios legados têm rótulo branco: roxo açaí com AA nos dois temas. */
-  --pc-primary: #0b6e4f !important;
-  --pc-green: #0b6e4f !important;
-  --ref-green: #0b6e4f !important;
-  --ref-gold: #0b6e4f !important;
-  --pc-gold: #0b6e4f !important;
-  --accent: #0b6e4f !important;
+  --pc-primary: #0957d6 !important;
+  --pc-green: #0957d6 !important;
+  --ref-green: #0957d6 !important;
+  --ref-gold: #0957d6 !important;
+  --pc-gold: #0957d6 !important;
+  --accent: #0957d6 !important;
   --pc-forest-950: var(--brand-navy) !important;
-  --pc-forest-900: #1b4838 !important;
-  --pc-forest-850: #265745 !important;
-  --pc-forest-800: #075a40 !important;
-  --pc-green-600: #0b6e4f !important;
-  --pc-green-500: #0b6e4f !important;
-  --pc-green-400: #4cc79a !important;
+  --pc-forest-900: #1d3f76 !important;
+  --pc-forest-850: #244d8f !important;
+  --pc-forest-800: #0748af !important;
+  --pc-green-600: #0957d6 !important;
+  --pc-green-500: #0957d6 !important;
+  --pc-green-400: #88b4fa !important;
   --pc-off-white: var(--brand-canvas) !important;
   --pc-surface-soft: var(--brand-soft) !important;
   --pc-graphite: var(--brand-ink) !important;
@@ -156,9 +156,9 @@ html:root body .ref-header .ref-theme[data-active-theme="light"] {
   background:#fff6df !important; color:#92660c !important; border-color:#e7b64e !important;
 }
 html:root body .ref-header .ref-theme[data-active-theme="dark"] {
-  background:#16233f !important; color:#bff4e0 !important; border-color:#67cba6 !important;
+  background:#16233f !important; color:#dfe9fa !important; border-color:#92bafa !important;
 }
-html:root body .ref-header .ref-signin { background:#0b6e4f !important; color:#fff !important; }
+html:root body .ref-header .ref-signin { background:#0957d6 !important; color:#fff !important; }
 html:root body .ref-dock a { color:var(--brand-muted) !important; }
 html:root body .ref-dock a.is-active, html:root body .ref-nav a.is-active {
   background:var(--brand-primarySoft) !important; color:var(--brand-primaryText) !important;
@@ -167,7 +167,7 @@ html:root body .ref-header__home { color:var(--brand-primaryText) !important; }
 html:root body .ref-footer { background:var(--brand-navy) !important; color:#f4f6f5 !important; }
 html:root body .ref-footer :is(a,p,small) { color:#c4d1e2 !important; }
 html:root body :is(.search26-search,.ref-directory-search) button[type="submit"] {
-  background:#0b6e4f !important; color:#fff !important;
+  background:#0957d6 !important; color:#fff !important;
 }
 html .pcx-home .pcx-product { border:1px solid var(--h-border) !important; box-shadow:none !important; }
 html .pcx-home .pcx-product:hover { border-color:var(--h-border-strong) !important; }
@@ -193,7 +193,7 @@ html:root .pcx-search-panel__list > button {
   border-radius:0; text-align:left; font-family:var(--h-font); cursor:pointer; box-shadow:none;
 }
 html:root .pcx-search-panel__list > button:is(:hover,:focus-visible,.is-active) { background:var(--h-primary-soft); border-radius:8px; }
-.pcx-search-panel__thumb { width:48px; height:48px; border:1px solid var(--h-border); border-radius:10px; display:grid; place-items:center; background:#fff; color:#55645d; }
+.pcx-search-panel__thumb { width:48px; height:48px; border:1px solid var(--h-border); border-radius:10px; display:grid; place-items:center; background:#fff; color:#5e6166; }
 .pcx-search-panel__thumb img { width:42px; height:42px; object-fit:contain; }
 .pcx-search-panel__copy { min-width:0; display:grid; gap:3px; }
 .pcx-search-panel__copy strong { font-size:14px; font-weight:600; line-height:1.4; overflow-wrap:anywhere; }

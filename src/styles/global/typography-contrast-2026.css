@@ -156,7 +156,7 @@ html:not([data-theme="dark"]) .store-pro-status strong{
   color:#fff!important;
 }
 html:not([data-theme="dark"]) .store-pro-status small{
-  color:#B8D6C6!important;
+  color:#c9d0da!important;
   opacity:1!important;
 }
 
@@ -198,7 +198,7 @@ html:not([data-theme="dark"]) textarea::placeholder{
 
 /* ---------------- DARK ---------------- */
 html[data-theme="dark"]{
-  --pc-text-strong-dark:#f5fbf7;
+  --pc-text-strong-dark:#f8fafb;
   --pc-text-body-dark:#e9e2da;
   --pc-text-muted-dark:#c7bdb2;
   --pc-text-subtle-dark:#b9aea3;
@@ -266,7 +266,7 @@ html[data-theme="dark"] .pharmacy-directory-page small{
   opacity:1!important;
 }
 html[data-theme="dark"] .pharmacy-directory-page .sector-product-card small{
-  color:#7fddb8!important;
+  color:#afcdfc!important;
 }
 
 html[data-theme="dark"] .nx-category-strip strong,

@@ -33,7 +33,7 @@ const PROJECTS: Project[] = [
     href: "https://www.nextvita.life/",
     host: "nextvita.life",
     image: projetoNextvita,
-    accent: "#1fb98a",
+    accent: "#6fa4f9",
   },
 ];
 

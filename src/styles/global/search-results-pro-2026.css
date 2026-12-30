@@ -21,51 +21,51 @@ html:root body .search26-page {
   --sr-canvas: #f6f4f1;
   --sr-surface: #ffffff;
   --sr-surface-2: #f1ede9;
-  --sr-ink: #1e2e28;
+  --sr-ink: #272b31;
   --sr-muted: #6d6379;
   --sr-line: #e4dde8;
-  --sr-line-strong: #c5d8d1;
-  --sr-accent: #388d6e;
-  --sr-accent-ink: #2c745a;
-  --sr-accent-soft: #e8f5f0;
+  --sr-line-strong: #d0d4db;
+  --sr-accent: #2c7af6;
+  --sr-accent-ink: #0a5ee6;
+  --sr-accent-soft: #f0f2f6;
   --sr-on-accent: #ffffff;
   --sr-thumb: #fbf9fc;
-  --sr-save: #0b8a55;
-  --sr-shadow: 0 1px 2px rgb(30 46 40 / 5%), 0 12px 28px -20px rgb(30 46 40 / 25%);
+  --sr-save: #2072f6;
+  --sr-shadow: 0 1px 2px rgb(39 43 49 / 5%), 0 12px 28px -20px rgb(39 43 49 / 25%);
   background: var(--sr-canvas) !important;
   color: var(--sr-ink);
 }
 html[data-theme="dark"] body .search26-page {
-  --sr-canvas: #131c19;
-  --sr-surface: #1b2823;
-  --sr-surface-2: #24342e;
-  --sr-ink: #f1f6f4;
+  --sr-canvas: #181a1e;
+  --sr-surface: #22252b;
+  --sr-surface-2: #2d3137;
+  --sr-ink: #f4f5f7;
   --sr-muted: #b3a9bf;
   --sr-line: #362d42;
   --sr-line-strong: #4c3f5c;
-  --sr-accent: #8bd8bc;
-  --sr-accent-ink: #c1f0df;
-  --sr-accent-soft: #243d34;
-  --sr-on-accent: #153026;
-  --sr-thumb: #f2f7f5;
-  --sr-save: #3ecf8e;
+  --sr-accent: #accafc;
+  --sr-accent-ink: #dde7f7;
+  --sr-accent-soft: #333841;
+  --sr-on-accent: #272b32;
+  --sr-thumb: #f5f6f8;
+  --sr-save: #90b9fa;
   --sr-shadow: 0 1px 2px rgb(0 0 0 / 35%), 0 14px 30px -20px rgb(0 0 0 / 65%);
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) body .search26-page {
-    --sr-canvas: #131c19;
-    --sr-surface: #1b2823;
-    --sr-surface-2: #24342e;
-    --sr-ink: #f1f6f4;
+    --sr-canvas: #181a1e;
+    --sr-surface: #22252b;
+    --sr-surface-2: #2d3137;
+    --sr-ink: #f4f5f7;
     --sr-muted: #b3a9bf;
     --sr-line: #362d42;
     --sr-line-strong: #4c3f5c;
-    --sr-accent: #8bd8bc;
-    --sr-accent-ink: #c1f0df;
-    --sr-accent-soft: #243d34;
-    --sr-on-accent: #153026;
-    --sr-thumb: #f2f7f5;
-    --sr-save: #3ecf8e;
+    --sr-accent: #accafc;
+    --sr-accent-ink: #dde7f7;
+    --sr-accent-soft: #333841;
+    --sr-on-accent: #272b32;
+    --sr-thumb: #f5f6f8;
+    --sr-save: #90b9fa;
     --sr-shadow: 0 1px 2px rgb(0 0 0 / 35%), 0 14px 30px -20px rgb(0 0 0 / 65%);
   }
 }
@@ -118,9 +118,9 @@ html:root body .search26-page .pc-view-toggle button[aria-pressed="true"] * { co
 
 /* Ações rápidas: açaí sóbrio, sem competir com os resultados */
 html:root body:has(.search26-page) .pc-qa-fab {
-  background: #327c61 !important;
+  background: #0c65f5 !important;
   color: #fff !important;
-  box-shadow: 0 10px 26px -12px rgb(30 46 40 / 55%) !important;
+  box-shadow: 0 10px 26px -12px rgb(39 43 49 / 55%) !important;
 }
 
 /* ── Card vertical novo ── */
@@ -191,7 +191,7 @@ html:root body .search26-page .search26-card .pca-row--overlay .pca-btn {
   background: var(--sr-surface) !important;
   border: 1px solid var(--sr-line) !important;
   color: var(--sr-accent-ink) !important;
-  box-shadow: 0 4px 12px -6px rgb(30 46 40 / 40%);
+  box-shadow: 0 4px 12px -6px rgb(39 43 49 / 40%);
 }
 /* Texto: categoria, nome em 2 linhas, loja e bairro em linhas próprias */
 html:root body .search26-page .search26-grid:is([data-view="grid"], [data-view="compact"]) .search26-copy {
@@ -340,7 +340,7 @@ html:root body .search26-page .search26-empty button {
   min-height: 46px; padding: 0 18px; border-radius: 12px;
 }
 html:root body .search26-page .search26-gate {
-  background: linear-gradient(120deg, #1a352b, #244d3e 60%, #2c745a) !important;
+  background: linear-gradient(120deg, #2c3038, #20447f 60%, #0a5ee6) !important;
   border-radius: 18px;
 }
 html:root body .search26-page .store-pro-pagination button {

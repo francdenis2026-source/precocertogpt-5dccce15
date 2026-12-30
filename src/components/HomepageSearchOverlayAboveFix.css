@@ -51,14 +51,14 @@
   outline: 0;
   background: transparent;
   color: #462f46;
-  caret-color: #245b47;
+  caret-color: #255095;
   -webkit-text-fill-color: #462f46;
   font: inherit;
   font-size: 1rem;
 }
 
 .pc-search-overlay__floating-search input::placeholder {
-  color: #7a8782;
+  color: #81848a;
   opacity: 1;
 }
 
@@ -77,8 +77,8 @@
 }
 
 @media(hover:hover) and (pointer:fine){.pc-search-overlay__clear:hover {
-  background: #e7eeeb;
-  color: #204638;
+  background: #ebecef;
+  color: #1d3e74;
 }}
 
 .pc-search-overlay__clear:active { transform: scale(.95); }

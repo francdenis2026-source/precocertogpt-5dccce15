@@ -14,7 +14,7 @@
   border: 1px solid var(--px-line, #e2e7ec);
   border-radius: 20px;
   background: var(--px-surface, #fff);
-  box-shadow: var(--px-shadow-lg, 0 24px 60px -32px rgba(15, 32, 28, 0.35));
+  box-shadow: var(--px-shadow-lg, 0 24px 60px -32px rgba(26, 29, 34, 0.35));
   text-align: left;
 }
 
@@ -25,9 +25,9 @@
   justify-self: start;
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid var(--px-brand-soft, rgba(11, 103, 87, 0.18));
-  background: var(--px-brand-soft, rgba(11, 103, 87, 0.08));
-  color: var(--px-brand, #0b6757);
+  border: 1px solid var(--px-brand-soft, rgba(8, 83, 202, 0.18));
+  background: var(--px-brand-soft, rgba(8, 83, 202, 0.08));
+  color: var(--px-brand, #0853ca);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -45,7 +45,7 @@
   margin: 0;
   font-size: clamp(1.25rem, 3.4vw, 1.6rem);
   line-height: 1.2;
-  color: var(--px-ink, #10201c);
+  color: var(--px-ink, #1a1d22);
 }
 
 .adm-gate-card > p {
@@ -64,7 +64,7 @@
 .adm-gate-form label {
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--px-ink, #10201c);
+  color: var(--px-ink, #1a1d22);
 }
 
 .adm-gate-form input {
@@ -74,7 +74,7 @@
   border-radius: 12px;
   border: 1px solid var(--px-line, #e2e7ec);
   background: var(--px-surface, #fff);
-  color: var(--px-ink, #10201c);
+  color: var(--px-ink, #1a1d22);
   font-size: 1rem;
 }
 
@@ -83,7 +83,7 @@
 .adm-gate-primary:focus-visible,
 .adm-gate-ghost:focus-visible,
 .adm-gate-foot a:focus-visible {
-  outline: 2px solid var(--px-brand, #0b6757);
+  outline: 2px solid var(--px-brand, #0853ca);
   outline-offset: 2px;
 }
 
@@ -121,7 +121,7 @@
   padding: 0 18px;
   border: 0;
   border-radius: 12px;
-  background: var(--px-brand, #0b6757);
+  background: var(--px-brand, #0853ca);
   color: var(--px-brand-ink, #fff);
   font-size: 0.98rem;
   font-weight: 700;
@@ -147,7 +147,7 @@
   padding: 0 16px;
   border: 1px solid var(--px-line, #e2e7ec);
   border-radius: 12px;
-  color: var(--px-ink, #10201c);
+  color: var(--px-ink, #1a1d22);
   font-weight: 600;
   text-decoration: none;
 }
@@ -182,7 +182,7 @@
 }
 
 .adm-gate-foot a:hover {
-  color: var(--px-brand, #0b6757);
+  color: var(--px-brand, #0853ca);
   text-decoration: underline;
 }
 

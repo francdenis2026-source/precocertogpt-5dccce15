@@ -35,7 +35,7 @@ function installStyles() {
     body.pc-establishments-polish .pc-est-explain {
       max-width: 1160px !important;
       border-radius: 18px !important;
-      box-shadow: 0 18px 48px rgba(10,35,25,.08) !important;
+      box-shadow: 0 18px 48px rgba(28,31,36,.08) !important;
     }
 
     body.pc-establishments-polish .pc-est-explain > div {
@@ -70,7 +70,7 @@ function installStyles() {
       border: 1px solid var(--pc-color-border);
       border-radius: 16px;
       backdrop-filter: blur(12px);
-      box-shadow: 0 10px 30px rgba(15,55,35,.05);
+      box-shadow: 0 10px 30px rgba(25,48,85,.05);
     }
 
     body.pc-establishments-polish .pc-est-filters input,
@@ -87,14 +87,14 @@ function installStyles() {
     body.pc-establishments-polish .pc-est-card {
       border-radius: 20px !important;
       border-color: var(--pc-color-border) !important;
-      box-shadow: 0 8px 28px rgba(11,38,24,.055) !important;
+      box-shadow: 0 8px 28px rgba(30,33,39,.055) !important;
       min-height: 370px !important;
       background: var(--pc-color-surface) !important;
     }
 
     body.pc-establishments-polish .pc-est-card:hover {
       transform: translateY(-5px) !important;
-      box-shadow: 0 22px 52px rgba(15,55,35,.11) !important;
+      box-shadow: 0 22px 52px rgba(25,48,85,.11) !important;
       border-color: var(--pc-color-muted) !important;
     }
 
@@ -136,7 +136,7 @@ function installStyles() {
     body.pc-establishments-polish .pc-est-cta {
       max-width: 1160px !important;
       border-radius: 22px !important;
-      box-shadow: 0 18px 50px rgba(10,35,25,.08) !important;
+      box-shadow: 0 18px 50px rgba(28,31,36,.08) !important;
     }
 
     @media (max-width: 900px) {

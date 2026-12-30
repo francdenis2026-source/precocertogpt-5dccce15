@@ -225,7 +225,7 @@ export function PublicOnlineSalesAvailability() {
       }
 
       button.innerHTML = "🛒 Comprar online";
-      Object.assign(button.style, { border:"1px solid var(--pc-color-foreground)", background:"var(--pc-color-foreground)", color:"white", cursor:"pointer", boxShadow:"0 10px 24px rgba(24,61,43,.16)" });
+      Object.assign(button.style, { border:"1px solid var(--pc-color-foreground)", background:"var(--pc-color-foreground)", color:"white", cursor:"pointer", boxShadow:"0 10px 24px rgba(25,53,100,.16)" });
       button.addEventListener("click", () => {
         window.location.href = `/loja/${encodeURIComponent(availability.merchant_id)}`;
       });
@@ -248,7 +248,7 @@ export function PublicOnlineSalesAvailability() {
 }
 
 const styles: Record<string, React.CSSProperties> = {
-  banner:{display:"grid",gridTemplateColumns:"minmax(220px,34%) 1fr",gap:24,alignItems:"center",background:"linear-gradient(135deg,var(--pc-color-surface) 0%,var(--pc-color-surface) 100%)",border:"1px solid var(--pc-color-border)",borderRadius:22,padding:"clamp(18px,3vw,30px)",boxShadow:"0 14px 38px rgba(19,48,34,.06)",overflow:"hidden"},
+  banner:{display:"grid",gridTemplateColumns:"minmax(220px,34%) 1fr",gap:24,alignItems:"center",background:"linear-gradient(135deg,var(--pc-color-surface) 0%,var(--pc-color-surface) 100%)",border:"1px solid var(--pc-color-border)",borderRadius:22,padding:"clamp(18px,3vw,30px)",boxShadow:"0 14px 38px rgba(39,43,50,.06)",overflow:"hidden"},
   bannerVisual:{display:"flex",alignItems:"center",justifyContent:"center",minHeight:170},
   bannerImage:{width:"100%",maxWidth:310,height:"auto",display:"block"},
   bannerContent:{minWidth:0},

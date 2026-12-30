@@ -11,8 +11,8 @@ function installStyles() {
       padding-top: 16px !important;
       padding-bottom: 6px !important;
       min-height: 0 !important;
-      background: #081a14 !important;
-      color: #dce9e2 !important;
+      background: #15171a !important;
+      color: #e3e6eb !important;
     }
 
     body.pc-footer-compact .site-footer a {
@@ -26,7 +26,7 @@ function installStyles() {
     }
 
     body.pc-footer-compact .site-footer p {
-      color: #dce9e2 !important;
+      color: #e3e6eb !important;
       opacity: 0.9 !important;
     }
 

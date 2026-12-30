@@ -42,7 +42,7 @@ function installStyles() {
       border-radius: 12px !important;
     }
     body.pc-plans-merchant-safe :where(.recommended,.featured-plan,[data-featured="true"]) {
-      box-shadow: 0 18px 46px rgba(16,185,129,.16) !important;
+      box-shadow: 0 18px 46px rgba(110,163,249,.16) !important;
     }
     body.pc-plans-merchant-safe :where(.merchant-hero,.pricing-hero,.plans-hero) h1 {
       font-size: clamp(2rem,5vw,3.6rem) !important;

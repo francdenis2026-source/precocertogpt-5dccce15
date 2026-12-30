@@ -24,10 +24,10 @@
   --px-ink: #14181d;
   --px-muted: #5f6b78;
   --px-line: #e2e7ec;
-  --px-brand: #0fa958;
+  --px-brand: #5392f8;
   --px-brand-ink: #ffffff;
-  --px-brand-soft: rgba(15, 169, 88, 0.1);
-  --px-ring: rgba(15, 169, 88, 0.26);
+  --px-brand-soft: rgba(83, 146, 248, 0.1);
+  --px-ring: rgba(83, 146, 248, 0.26);
   --px-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 10px 26px rgba(16, 24, 40, 0.07);
   --px-shadow-lg: 0 18px 44px rgba(16, 24, 40, 0.14);
 }
@@ -39,10 +39,10 @@ html[data-theme="dark"],
   --px-ink: #f3f4f6;
   --px-muted: #a2aab6;
   --px-line: #2c2f36;
-  --px-brand: #28cc70;
-  --px-brand-ink: #09130f;
-  --px-brand-soft: rgba(40, 204, 112, 0.14);
-  --px-ring: rgba(40, 204, 112, 0.32);
+  --px-brand: #88b4fa;
+  --px-brand-ink: #0f1114;
+  --px-brand-soft: rgba(136, 180, 250, 0.14);
+  --px-ring: rgba(136, 180, 250, 0.32);
   --px-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.36);
   --px-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.5);
 }
@@ -811,7 +811,7 @@ html[data-theme="dark"] body .pc26-hero-search {
   border-color: rgba(255, 255, 255, 0.14) !important;
 }
 html[data-theme="dark"] body .pc26-hero-search input::placeholder {
-  color: rgba(236, 240, 240, 0.55) !important;
+  color: rgba(238, 239, 241, 0.55) !important;
 }
 
 /* ── 9. Gutter mestre: mesma margem em header, conteúdo e rodapé ─────────── */
@@ -833,7 +833,7 @@ html body .pc26-user-hero__media {
   display: block !important;
   overflow: hidden !important;
   isolation: isolate;
-  background: #0d1512 !important;
+  background: #121317 !important;
 }
 html body .pc26-user-hero__artwork {
   position: absolute !important;
@@ -851,9 +851,9 @@ html body .pc26-user-hero__media::after {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(8, 24, 20, 0.18) 0%,
-    rgba(8, 24, 20, 0.52) 45%,
-    rgba(6, 18, 15, 0.78) 100%
+    rgba(19, 21, 25, 0.18) 0%,
+    rgba(19, 21, 25, 0.52) 45%,
+    rgba(14, 16, 18, 0.78) 100%
   ) !important;
 }
 
@@ -865,7 +865,7 @@ html[data-theme="dark"] body .pc26-home--recovered .pc26-user-hero__media,
 html body.dark .pc26-home--recovered .pc26-user-hero__media {
   border-radius: 0 !important;
   clip-path: none !important;
-  background: #0d1512 !important;
+  background: #121317 !important;
 }
 
 html[data-theme="dark"] body .pc26-home--recovered .pc26-user-hero__artwork,
@@ -897,7 +897,7 @@ html body .pc26-user-hero__media .pc26-hero-panel__tag {
   backdrop-filter: blur(8px);
 }
 html body .pc26-user-hero__media .pc26-hero-panel__list li {
-  background: rgba(12, 24, 20, 0.42) !important;
+  background: rgba(20, 22, 25, 0.42) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   backdrop-filter: blur(10px);
 }
@@ -907,13 +907,13 @@ html body .pc26-user-hero__media .pc26-hero-panel__metrics strong {
 }
 html body .pc26-user-hero__media .pc26-hero-panel__list li small,
 html body .pc26-user-hero__media .pc26-hero-panel__metrics small {
-  color: rgba(238, 244, 240, 0.78) !important;
+  color: rgba(241, 243, 245, 0.78) !important;
 }
 html body .pc26-user-hero__media .pc26-hero-panel svg {
   color: #ffd166 !important;
 }
 html body .pc26-user-hero__media .pc26-hero-panel__metrics span {
-  background: rgba(12, 24, 20, 0.42) !important;
+  background: rgba(20, 22, 25, 0.42) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
 }
 @media (max-width: 900px) {
@@ -935,10 +935,10 @@ html body .pc26-promo__story::before {
   z-index: 1;
   background: linear-gradient(
     90deg,
-    rgba(7, 26, 22, 0.93) 0%,
-    rgba(7, 26, 22, 0.82) 42%,
-    rgba(7, 26, 22, 0.18) 78%,
-    rgba(7, 26, 22, 0.05) 100%
+    rgba(21, 23, 27, 0.93) 0%,
+    rgba(21, 23, 27, 0.82) 42%,
+    rgba(21, 23, 27, 0.18) 78%,
+    rgba(21, 23, 27, 0.05) 100%
   );
 }
 html body .pc26-promo__story > *:not(img):not(picture) {
@@ -952,24 +952,24 @@ html body .pc26-promo__story p {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 html body .pc26-promo__story p {
-  color: rgba(240, 246, 242, 0.9) !important;
+  color: rgba(243, 245, 247, 0.9) !important;
 }
 html body .pc26-promo__story--sectors::before {
   background: linear-gradient(
     270deg,
-    rgba(7, 26, 22, 0.93) 0%,
-    rgba(7, 26, 22, 0.82) 42%,
-    rgba(7, 26, 22, 0.18) 78%,
-    rgba(7, 26, 22, 0.05) 100%
+    rgba(21, 23, 27, 0.93) 0%,
+    rgba(21, 23, 27, 0.82) 42%,
+    rgba(21, 23, 27, 0.18) 78%,
+    rgba(21, 23, 27, 0.05) 100%
   );
 }
 /* Painel da hero: leitura garantida no topo da fotografia */
 html body .pc26-user-hero__media::after {
   background: linear-gradient(
     180deg,
-    rgba(7, 22, 18, 0.45) 0%,
-    rgba(7, 22, 18, 0.62) 50%,
-    rgba(5, 16, 13, 0.84) 100%
+    rgba(18, 19, 22, 0.45) 0%,
+    rgba(18, 19, 22, 0.62) 50%,
+    rgba(13, 14, 16, 0.84) 100%
   ) !important;
 }
 
@@ -987,8 +987,8 @@ html body .pc26-promo .pc26-promo__copy h3 {
 }
 html body .pc26-promo__copy p,
 html body .pc26-promo .pc26-promo__copy p {
-  color: rgba(238, 245, 241, 0.92) !important;
-  -webkit-text-fill-color: rgba(238, 245, 241, 0.92) !important;
+  color: rgba(242, 243, 246, 0.92) !important;
+  -webkit-text-fill-color: rgba(242, 243, 246, 0.92) !important;
 }
 
 /* ── 12. Card de estabelecimento em destaque: legibilidade sobre a foto ── */
@@ -1003,9 +1003,9 @@ html body .pc26-store-hero__visual::after {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(6, 20, 17, 0.35) 0%,
-    rgba(6, 20, 17, 0.72) 55%,
-    rgba(5, 15, 13, 0.92) 100%
+    rgba(16, 18, 20, 0.35) 0%,
+    rgba(16, 18, 20, 0.72) 55%,
+    rgba(12, 13, 15, 0.92) 100%
   );
 }
 html body .pc26-store-hero__visual {
@@ -1032,8 +1032,8 @@ html body .pc26-store-hero small {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 html body .pc26-store-hero small {
-  color: rgba(233, 241, 237, 0.82) !important;
-  -webkit-text-fill-color: rgba(233, 241, 237, 0.82) !important;
+  color: rgba(237, 239, 242, 0.82) !important;
+  -webkit-text-fill-color: rgba(237, 239, 242, 0.82) !important;
 }
 html body .pc26-store-hero b {
   position: relative;
@@ -1046,7 +1046,7 @@ html body .pc26-sector-hero {
   isolation: isolate;
   overflow: hidden;
   border-radius: 18px;
-  background: rgba(6, 20, 17, 0.9) !important;
+  background: rgba(16, 18, 20, 0.9) !important;
 }
 /* Foto e véu viram duas camadas separadas (antes eram um background-image
    só, foto+gradiente): backdrop-filter no véu borra só a foto atrás dele,
@@ -1071,9 +1071,9 @@ html body .pc26-sector-hero::after {
   background-image:
     linear-gradient(
       100deg,
-      rgba(6, 20, 17, 0.8) 0%,
-      rgba(6, 20, 17, 0.6) 46%,
-      rgba(6, 20, 17, 0.22) 100%
+      rgba(16, 18, 20, 0.8) 0%,
+      rgba(16, 18, 20, 0.6) 46%,
+      rgba(16, 18, 20, 0.22) 100%
     ) !important;
 }
 /* Havia um backdrop-filter:blur(3px) aqui — a intenção (ver comentário
@@ -1089,9 +1089,9 @@ html[data-theme="light"] body .pc26-sector-hero::after {
   background-image:
     linear-gradient(
       100deg,
-      rgba(6, 20, 17, 0.66) 0%,
-      rgba(6, 20, 17, 0.42) 46%,
-      rgba(6, 20, 17, 0.1) 100%
+      rgba(16, 18, 20, 0.66) 0%,
+      rgba(16, 18, 20, 0.42) 46%,
+      rgba(16, 18, 20, 0.1) 100%
     ) !important;
 }
 html body .pc26-sector-hero > * {
@@ -1110,8 +1110,8 @@ html body .pc26-sector-hero .info-item {
 }
 html body .pc26-sector-hero p,
 html body .pc26-sector-hero small {
-  color: rgba(234, 243, 239, 0.9) !important;
-  -webkit-text-fill-color: rgba(234, 243, 239, 0.9) !important;
+  color: rgba(239, 241, 244, 0.9) !important;
+  -webkit-text-fill-color: rgba(239, 241, 244, 0.9) !important;
 }
 html body .pc26-sector-hero svg {
   color: #f4d58a !important;
@@ -1156,9 +1156,9 @@ html body .pc26-user-hero__media::after {
   z-index: 0;
   background: linear-gradient(
     180deg,
-    rgba(6, 20, 17, 0) 22%,
-    rgba(6, 20, 17, 0.55) 52%,
-    rgba(5, 16, 13, 0.93) 100%
+    rgba(16, 18, 20, 0) 22%,
+    rgba(16, 18, 20, 0.55) 52%,
+    rgba(13, 14, 16, 0.93) 100%
   );
 }
 html body .pc26-hero-panel {
@@ -1185,7 +1185,7 @@ html body .pc26-hero-panel__list li {
   gap: 9px !important;
   padding: 7px 10px !important;
   border-radius: 10px !important;
-  background: rgba(4, 14, 11, 0.72) !important;
+  background: rgba(11, 12, 14, 0.72) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   backdrop-filter: blur(6px);
 }
@@ -1194,7 +1194,7 @@ html body .pc26-hero-panel__list strong {
   font-size: 0.86rem !important;
 }
 html body .pc26-hero-panel__list small {
-  color: rgba(226, 238, 233, 0.86) !important;
+  color: rgba(233, 235, 240, 0.86) !important;
   font-size: 0.7rem !important;
 }
 html body .pc26-hero-panel__list svg {
@@ -1212,7 +1212,7 @@ html body .pc26-hero-panel__metrics span {
   gap: 1px !important;
   padding: 7px 9px !important;
   border-radius: 10px !important;
-  background: rgba(4, 14, 11, 0.78) !important;
+  background: rgba(11, 12, 14, 0.78) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 html body .pc26-hero-panel__metrics strong {
@@ -1221,7 +1221,7 @@ html body .pc26-hero-panel__metrics strong {
   line-height: 1.1 !important;
 }
 html body .pc26-hero-panel__metrics small {
-  color: rgba(226, 238, 233, 0.8) !important;
+  color: rgba(233, 235, 240, 0.8) !important;
   font-size: 0.62rem !important;
   letter-spacing: 0.06em !important;
   text-transform: uppercase !important;
@@ -1230,7 +1230,7 @@ html body .pc26-hero-panel__tag {
   align-self: flex-start !important;
   padding: 5px 10px !important;
   border-radius: 999px !important;
-  background: rgba(4, 14, 11, 0.8) !important;
+  background: rgba(11, 12, 14, 0.8) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   color: #ffffff !important;
   font-size: 0.64rem !important;
@@ -1240,18 +1240,18 @@ html body .pc26-hero-panel__tag {
 
 /* ── 16. Reforço final de legibilidade do painel da hero ────────────────── */
 html body .pc26-hero-panel {
-  background: linear-gradient(180deg, rgba(4, 14, 11, 0) 0%, rgba(4, 14, 11, 0.86) 34%, rgba(3, 11, 9, 0.96) 100%) !important;
+  background: linear-gradient(180deg, rgba(11, 12, 14, 0) 0%, rgba(11, 12, 14, 0.86) 34%, rgba(8, 9, 11, 0.96) 100%) !important;
   padding: 26px 16px 16px !important;
 }
 html body .pc26-hero-panel__list li,
 html body .pc26-hero-panel__metrics span,
 html body .pc26-hero-panel__tag {
-  background: rgba(3, 11, 9, 0.9) !important;
+  background: rgba(8, 9, 11, 0.9) !important;
 }
 html body .pc26-hero-panel__metrics small,
 html body .pc26-hero-panel__list small {
-  color: rgba(232, 242, 238, 0.92) !important;
-  -webkit-text-fill-color: rgba(232, 242, 238, 0.92) !important;
+  color: rgba(238, 240, 243, 0.92) !important;
+  -webkit-text-fill-color: rgba(238, 240, 243, 0.92) !important;
 }
 html body .pc26-hero-panel__metrics strong,
 html body .pc26-hero-panel__list strong,
@@ -1262,7 +1262,7 @@ html body .pc26-hero-panel__tag {
 
 /* Contador de estabelecimentos dentro da faixa do setor */
 html body .pharmacy-directory__heading.pc26-sector-hero > p {
-  background: rgba(3, 11, 9, 0.85) !important;
+  background: rgba(8, 9, 11, 0.85) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;

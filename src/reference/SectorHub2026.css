@@ -1,6 +1,6 @@
 /* Explorar — diretório local compacto, editorial e orientado à ação. */
 .sector-hub {
-  --sh-green: var(--pc-green-strong, #0d714d);
+  --sh-green: var(--pc-green-strong, #095adb);
   --sh-blue: var(--sh-green);
   --sh-blue-soft: color-mix(in srgb, var(--sh-blue) 10%, var(--pc-surface));
   --sh-gold: var(--pc-gold, #ee9d21);
@@ -54,7 +54,7 @@
 .sector-hub__hero-actions a:active { transform: scale(.97); }
 
 @media (hover: hover) and (pointer: fine) {
-  .sector-hub__hero-actions a:not(:first-child):hover { background: var(--pc-surface); border-color:var(--pc-gold,#0fa958); }
+  .sector-hub__hero-actions a:not(:first-child):hover { background: var(--pc-surface); border-color:var(--pc-gold,#5392f8); }
   .sector-hub__hero-actions a:first-child:hover { background: color-mix(in srgb, var(--pc-gold, #b77918) 88%, #000); }
 }
 
@@ -82,9 +82,9 @@
 .sector-hub__sector-meta span { min-height: 24px; padding: 0 7px; border-radius: 7px; background: var(--pc-surface-2); color: var(--pc-muted); display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 730; }
 .sector-hub__sector-meta svg { width: 11px; height: 11px; }
 .sector-hub__arrow { width: 15px; color: var(--sh-blue); transition: transform 160ms var(--sh-ease); }
-.sector-hub__sector--pharmacies .sector-hub__sector-icon { background: color-mix(in srgb, #0f9ba6 13%, var(--pc-surface)); color: #087985; }
+.sector-hub__sector--pharmacies .sector-hub__sector-icon { background: color-mix(in srgb, #468af7 13%, var(--pc-surface)); color: #0a63f2; }
 .sector-hub__sector--bakery .sector-hub__sector-icon { background: var(--pc-gold-soft); color: #a65d00; }
-.sector-hub__sector--books .sector-hub__sector-icon { background: color-mix(in srgb, #54bc96 12%, var(--pc-surface)); color: #4bad89; }
+.sector-hub__sector--books .sector-hub__sector-icon { background: color-mix(in srgb, #7aabf9 12%, var(--pc-surface)); color: #629cf8; }
 .sector-hub__sector--services .sector-hub__sector-icon { background: color-mix(in srgb, #53617a 12%, var(--pc-surface)); color: #53617a; }
 .sector-hub__sector--butchers .sector-hub__sector-icon { background: color-mix(in srgb, #d63b3b 12%, var(--pc-surface)); color: #c2372f; }
 .sector-hub__sector--food .sector-hub__sector-icon { background: color-mix(in srgb, #ef7f1a 13%, var(--pc-surface)); color: #c2650f; }
@@ -146,7 +146,7 @@
 /* Ferramentas em uma faixa: painel com foto editorial à esquerda (mesma
    linguagem visual do hero) + grade de atalhos clara à direita — em vez de
    uma faixa azul plana, sem imagem, destoando do resto da página. */
-.sector-hub__tools { margin-top: 18px; border-radius: 16px; overflow: hidden; border: 1px solid var(--pc-border); display: grid; grid-template-columns: minmax(230px, .68fr) minmax(0, 1.32fr); align-items: stretch; box-shadow: 0 10px 28px rgb(13 43 32 / 8%); }
+.sector-hub__tools { margin-top: 18px; border-radius: 16px; overflow: hidden; border: 1px solid var(--pc-border); display: grid; grid-template-columns: minmax(230px, .68fr) minmax(0, 1.32fr); align-items: stretch; box-shadow: 0 10px 28px rgb(35 38 44 / 8%); }
 .sector-hub__tools-copy { position: relative; isolation: isolate; padding: 22px 20px; display: flex; flex-direction: column; justify-content: center; color: #fff; }
 .sector-hub__tools-copy::before { content: ""; position: absolute; z-index: -2; inset: 0; background: url('/compra-inteligente-profissional.webp') 78% center / cover no-repeat; filter: brightness(1.25) saturate(1.15); }
 /* A foto já tem uma vinheta escura própria do lado esquerdo (onde o texto
@@ -155,8 +155,8 @@
    necessário para o texto branco continuar legível. */
 .sector-hub__tools-copy::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(100deg, rgb(10 12 16 / 60%) 0%, rgb(12 15 20 / 42%) 55%, rgb(14 17 22 / 15%) 100%); }
 .sector-hub__tools-copy > span { color: #ffc767; }
-.sector-hub__tools h2 { color: #fff; text-shadow: 0 1px 12px rgb(4 16 11 / 45%); }
-.sector-hub__tools-copy p { max-width: 390px; margin: 7px 0 0; color: #dfe9e2; font-size: 12px; line-height: 1.5; }
+.sector-hub__tools h2 { color: #fff; text-shadow: 0 1px 12px rgb(12 14 16 / 45%); }
+.sector-hub__tools-copy p { max-width: 390px; margin: 7px 0 0; color: #e4e7ea; font-size: 12px; line-height: 1.5; }
 .sector-hub__tool-grid { padding: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; background: var(--pc-surface); }
 .sector-hub__tool-grid > a { min-height: 66px; padding: 10px 11px; border: 1px solid var(--pc-border); border-radius: 11px; background: var(--pc-surface-2); color: var(--pc-ink); display: grid; grid-template-columns: 32px minmax(0, 1fr) 14px; align-items: center; gap: 9px; transition: background-color 160ms ease, transform 160ms var(--sh-ease); }
 .sector-hub__tool-grid > a > svg:first-child { width: 32px; height: 32px; padding: 7px; border-radius: 9px; background: var(--pc-green-soft); color: var(--sh-green); }
@@ -208,9 +208,9 @@
 .sector-hub__how small { color: var(--pc-muted); font-size: 9px; font-weight: 850; letter-spacing: .06em; }
 .sector-hub__how strong { font-size: 11px; }
 
-html[data-theme="dark"] .sector-hub__sector--pharmacies .sector-hub__sector-icon { color: #67d8df; }
+html[data-theme="dark"] .sector-hub__sector--pharmacies .sector-hub__sector-icon { color: #aac9fb; }
 html[data-theme="dark"] .sector-hub__sector--bakery .sector-hub__sector-icon { color: #ffc477; }
-html[data-theme="dark"] .sector-hub__sector--books .sector-hub__sector-icon { color: #bdf3df; }
+html[data-theme="dark"] .sector-hub__sector--books .sector-hub__sector-icon { color: #dee8f9; }
 html[data-theme="dark"] .sector-hub__sector--services .sector-hub__sector-icon { color: #b6c1d7; }
 html[data-theme="dark"] .sector-hub__sector--butchers .sector-hub__sector-icon { color: #ff8a80; }
 html[data-theme="dark"] .sector-hub__sector--food .sector-hub__sector-icon { color: #ffb066; }

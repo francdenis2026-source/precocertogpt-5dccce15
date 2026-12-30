@@ -54,20 +54,20 @@ html:root body .pcx-home .pcx-category__media > i svg { width:16px!important; he
    acompanhar, opaco (não o color-mix translúcido de antes, que é o que
    lavava sobre foto) para manter a legibilidade que a correção anterior
    buscava. */
-html:root body .pcx-home .pcx-category__media > i.pcx-category--green{background:#dff2e6!important}
+html:root body .pcx-home .pcx-category__media > i.pcx-category--green{background:#eaeef3!important}
 html:root body .pcx-home .pcx-category__media > i.pcx-category--red{background:#fbe2de!important}
 html:root body .pcx-home .pcx-category__media > i.pcx-category--amber{background:#faecd2!important}
 html:root body .pcx-home .pcx-category__media > i.pcx-category--orange{background:#fbe6d3!important}
 html:root body .pcx-home .pcx-category__media > i.pcx-category--blue{background:#e1e9fb!important}
-html:root body .pcx-home .pcx-category__media > i.pcx-category--violet{background:#e5f8f1!important}
+html:root body .pcx-home .pcx-category__media > i.pcx-category--violet{background:#f1f4f9!important}
 html:root body .pcx-home .pcx-category__media > i.pcx-category--pink{background:#fbe1ec!important}
 html:root body .pcx-home .pcx-category__media > i.pcx-category--slate{background:#eef1f4!important}
-[data-theme="dark"] html:root body .pcx-home .pcx-category__media > i.pcx-category--green{background:#1c3327!important}
+[data-theme="dark"] html:root body .pcx-home .pcx-category__media > i.pcx-category--green{background:#2a2f36!important}
 [data-theme="dark"] html:root body .pcx-home .pcx-category__media > i.pcx-category--red{background:#3a221d!important}
 [data-theme="dark"] html:root body .pcx-home .pcx-category__media > i.pcx-category--amber{background:#3a2f18!important}
 [data-theme="dark"] html:root body .pcx-home .pcx-category__media > i.pcx-category--orange{background:#3a2a18!important}
 [data-theme="dark"] html:root body .pcx-home .pcx-category__media > i.pcx-category--blue{background:#1c2740!important}
-[data-theme="dark"] html:root body .pcx-home .pcx-category__media > i.pcx-category--violet{background:#243d34!important}
+[data-theme="dark"] html:root body .pcx-home .pcx-category__media > i.pcx-category--violet{background:#333841!important}
 [data-theme="dark"] html:root body .pcx-home .pcx-category__media > i.pcx-category--pink{background:#3a2030!important}
 [data-theme="dark"] html:root body .pcx-home .pcx-category__media > i.pcx-category--slate{background:#242c34!important}
 /* Sem zoom artificial: o scale(1.22) cortava justamente os rostos e o topo
@@ -94,7 +94,7 @@ html:root body .pcx-home .pcx-category--hero .pcx-category__media { height:100%!
 html:root body .pcx-home .pcx-category--hero .pcx-category__media > img { object-position:center 30%; }
 html:root body .pcx-home .pcx-category--hero::after {
   content:""; position:absolute; inset:0; z-index:1; border-radius:inherit;
-  background:linear-gradient(0deg, rgb(8 15 12 / .86) 0%, rgb(8 15 12 / .38) 52%, rgb(8 15 12 / .08) 78%, transparent 100%);
+  background:linear-gradient(0deg, rgb(12 14 16 / .86) 0%, rgb(12 14 16 / .38) 52%, rgb(12 14 16 / .08) 78%, transparent 100%);
 }
 html:root body .pcx-home .pcx-category--hero .pcx-category__text {
   position:absolute; z-index:2; left:0; right:0; bottom:0; padding:14px 16px 15px; text-align:left;
@@ -132,7 +132,7 @@ html:root body .store-pro-hero--pharmacies .store-pro-copy h1 {
   font-size:clamp(24px,3vw,36px)!important; line-height:1.12!important; text-shadow:none!important;
 }
 html:root body .store-pro-hero--pharmacies :is(.store-pro-copy > span,.store-pro-copy p,.store-pro-status small) {
-  color:var(--pc-muted,#55645d)!important; text-shadow:none!important;
+  color:var(--pc-muted,#5e6166)!important; text-shadow:none!important;
 }
 html:root body .store-pro-hero--pharmacies :is(.store-pro-status,.store-pro-favorite,.store-pro-specialties li,.store-pro-specialties b) {
   background:var(--pc-surface-2,#eef3fa)!important; color:var(--pc-ink,#14243b)!important;
@@ -140,7 +140,7 @@ html:root body .store-pro-hero--pharmacies :is(.store-pro-status,.store-pro-favo
 }
 html:root body .store-pro-hero--pharmacies .store-pro-status { margin:0!important; }
 html:root body .store-pro-hero--pharmacies .store-pro-status strong { color:var(--pc-ink,#14243b)!important; }
-html:root body .store-pro-hero--pharmacies .store-pro-status > svg { color:var(--pc-primary,#0b6e4f)!important; background:transparent!important; }
+html:root body .store-pro-hero--pharmacies .store-pro-status > svg { color:var(--pc-primary,#0957d6)!important; background:transparent!important; }
 html:root body .store-pro-hero--pharmacies .store-pro-favorite.is-active { background:#E0503C!important; color:#fff!important; }
 .store-pro-pharmacy-photo { min-width:0; margin:0; }
 html:root body .store-pro-pharmacy-photo img {
@@ -148,7 +148,7 @@ html:root body .store-pro-pharmacy-photo img {
   object-fit:contain!important; object-position:center!important;
   border-radius:16px; filter:none!important; opacity:1!important;
 }
-.store-pro-pharmacy-photo figcaption { margin-top:8px; color:var(--pc-muted,#55645d); font-size:11px; line-height:1.4; }
+.store-pro-pharmacy-photo figcaption { margin-top:8px; color:var(--pc-muted,#5e6166); font-size:11px; line-height:1.4; }
 @media(max-width:760px) {
   html:root body .store-pro-page .store-pro-hero--pharmacies { grid-template-columns:1fr; padding:16px!important; gap:16px; }
   /* Sem rolagem lateral: 2 colunas no celular, cartão de capa em largura cheia. */

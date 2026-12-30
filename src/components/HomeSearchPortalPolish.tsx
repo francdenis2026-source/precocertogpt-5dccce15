@@ -32,8 +32,8 @@ function installStyles() {
     }
 
     body.pc-home-search-portal .hero-actions .search-combo__form:focus-within {
-      border-color: rgba(34,197,94,.72) !important;
-      box-shadow: 0 0 0 4px rgba(34,197,94,.12), 0 22px 54px rgba(2,6,23,.24) !important;
+      border-color: rgba(125,173,250,.72) !important;
+      box-shadow: 0 0 0 4px rgba(125,173,250,.12), 0 22px 54px rgba(2,6,23,.24) !important;
       transform: translateY(-1px);
     }
 
@@ -97,15 +97,15 @@ function installStyles() {
       padding: 0 18px !important;
       border: 0 !important;
       border-radius: 12px !important;
-      background: #22c55e !important;
-      color: #052e16 !important;
+      background: #7dadfa !important;
+      color: #142746 !important;
       font-size: .9rem !important;
       font-weight: 800 !important;
       letter-spacing: -.01em !important;
       box-shadow: none !important;
       transition: background .17s ease, transform .17s ease !important;
     }
-    body.pc-home-search-portal .hero-actions .search-combo__button:hover { background: #4ade80 !important; }
+    body.pc-home-search-portal .hero-actions .search-combo__button:hover { background: #a5c6fb !important; }
     body.pc-home-search-portal .hero-actions .search-combo__button:active { transform: scale(.985) !important; }
 
     body.pc-home-search-portal .hero-actions .search-results-dynamic.pc-search-source-hidden {
@@ -231,7 +231,7 @@ function installStyles() {
     }
     #${OVERLAY_ID} .search-result-item__price {
       display: block !important;
-      color: #15803d !important;
+      color: #0b65f5 !important;
       font-size: 1rem !important;
       font-weight: 850 !important;
       line-height: 1.15 !important;

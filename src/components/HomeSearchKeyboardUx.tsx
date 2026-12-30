@@ -10,15 +10,15 @@ function installStyles() {
   style.id = STYLE_ID;
   style.textContent = `
     #${OVERLAY_ID} .search-result-item.pc-keyboard-active {
-      background: #ecfdf5 !important;
-      box-shadow: inset 3px 0 0 #22c55e !important;
+      background: #f7f9fd !important;
+      box-shadow: inset 3px 0 0 #7dadfa !important;
       outline: none !important;
     }
     #${OVERLAY_ID} .search-result-item.pc-keyboard-active .search-result-item__name {
-      color: #052e16 !important;
+      color: #142746 !important;
     }
     #${OVERLAY_ID} .search-result-item.pc-keyboard-active .search-result-item__price {
-      color: #15803d !important;
+      color: #0b65f5 !important;
     }
     #${OVERLAY_ID}.pc-search-persistent {
       display: block !important;

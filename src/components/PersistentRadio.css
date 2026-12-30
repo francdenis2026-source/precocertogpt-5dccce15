@@ -1,6 +1,6 @@
 .pc-radio {
-  --ra: #237454;
-  --ras: #edf6f1;
+  --ra: #095de4;
+  --ras: #f2f4f7;
   --rl: #c94f3d;
   position: relative;
   height: 42px;
@@ -12,7 +12,7 @@
   border: 1px solid color-mix(in srgb, var(--pc-border, #d8dce6) 86%, var(--ra));
   border-radius: 13px;
   background: var(--pc-surface, #fff);
-  box-shadow: 0 4px 14px rgb(18 32 26/7%);
+  box-shadow: 0 4px 14px rgb(27 29 34/7%);
   color: var(--pc-ink, #17212b);
   font-family: "Manrope Variable", Manrope, system-ui, sans-serif;
   transition:
@@ -136,7 +136,7 @@
 }
 .pc-radio:hover {
   border-color: color-mix(in srgb, var(--ra) 48%, var(--pc-border));
-  box-shadow: 0 8px 20px rgb(18 32 26/10%);
+  box-shadow: 0 8px 20px rgb(27 29 34/10%);
 }
 .pc-radio:focus-within {
   outline: 3px solid color-mix(in srgb, var(--ra) 28%, transparent);
@@ -153,10 +153,10 @@
 .pc-radio.is-playing {
   border-color: color-mix(in srgb, var(--ra) 58%, var(--pc-border));
   background: var(--ras);
-  box-shadow: 0 7px 20px rgb(24 92 67/12%);
+  box-shadow: 0 7px 20px rgb(37 80 148/12%);
 }
 .pc-radio.is-playing .pc-radio__control {
-  background: #1d6248;
+  background: #28559f;
 }
 .pc-radio.is-playing .pc-radio__control::before {
   content: "";
@@ -168,7 +168,7 @@
   animation: rr-control-pulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 .pc-radio.is-playing .pc-radio__copy small {
-  color: #1d6248;
+  color: #28559f;
 }
 .pc-radio.is-playing .pc-radio__copy small i {
   animation: rr-pulse 1.5s ease-in-out infinite;
@@ -207,7 +207,7 @@
   border: 1px solid var(--pc-border);
   border-radius: 12px;
   background: var(--pc-surface);
-  box-shadow: 0 14px 34px rgb(14 26 21/17%);
+  box-shadow: 0 14px 34px rgb(22 24 27/17%);
   color: var(--pc-ink);
   opacity: 0;
   visibility: hidden;
@@ -248,63 +248,63 @@
   white-space: nowrap;
 }
 html[data-theme="light"] .pc-radio {
-  --ra: #087a56;
-  --ras: #e5f5ed;
+  --ra: #0a61ec;
+  --ras: #eef1f6;
   --rl: #e14f3d;
-  border-color: #b8d8ca;
-  background: linear-gradient(145deg, #fff 0%, #f1faf6 100%);
+  border-color: #cad1dc;
+  background: linear-gradient(145deg, #fff 0%, #f6f8fb 100%);
   box-shadow:
-    0 5px 15px rgb(10 93 66/12%),
+    0 5px 15px rgb(8 74 181/12%),
     inset 0 1px 0 #fff;
-  color: #123b2d;
+  color: #183360;
 }
 html[data-theme="light"] .pc-radio__control {
-  background: linear-gradient(145deg, #0d8b63, #056744);
+  background: linear-gradient(145deg, #2374f6, #0852c7);
   box-shadow:
-    0 5px 11px rgb(6 105 72/25%),
+    0 5px 11px rgb(8 83 203/25%),
     inset 0 1px 0 rgb(255 255 255/24%);
 }
 html[data-theme="light"] .pc-radio__copy small {
-  color: #3f6d5d;
+  color: #2e62b7;
 }
 html[data-theme="light"] .pc-radio__copy strong {
-  color: #123b2d;
+  color: #183360;
 }
 html[data-theme="light"] .pc-radio__signal i {
-  background: #7aae9a;
+  background: #80a5df;
 }
 html[data-theme="light"] .pc-radio:hover {
-  border-color: #69a98f;
-  box-shadow: 0 8px 22px rgb(10 93 66/17%);
+  border-color: #769edd;
+  box-shadow: 0 8px 22px rgb(8 74 181/17%);
 }
 html[data-theme="light"] .pc-radio.is-playing {
-  border-color: #29936e;
-  background: linear-gradient(135deg, #d9f2e6 0%, #effaf5 55%, #dff3e9 100%);
+  border-color: #347ff7;
+  background: linear-gradient(135deg, #e8edf4 0%, #f6f8fb 55%, #ebeff4 100%);
   box-shadow:
-    0 7px 20px rgb(8 122 86/20%),
+    0 7px 20px rgb(10 97 236/20%),
     inset 0 0 0 1px rgb(255 255 255/74%);
 }
 html[data-theme="light"] .pc-radio.is-playing .pc-radio__control {
-  background: linear-gradient(145deg, #086b4b, #034c35);
+  background: linear-gradient(145deg, #0955d0, #063c94);
   box-shadow:
-    0 0 0 3px rgb(8 122 86/12%),
-    0 6px 13px rgb(3 76 53/28%);
+    0 0 0 3px rgb(10 97 236/12%),
+    0 6px 13px rgb(6 60 148/28%);
 }
 html[data-theme="light"] .pc-radio.is-playing .pc-radio__copy small {
-  color: #086545;
+  color: #0850c4;
 }
 html[data-theme="light"] .pc-radio.is-playing .pc-radio__copy strong {
-  color: #0a4934;
+  color: #123d82;
 }
 html[data-theme="light"] .pc-radio.is-playing .pc-radio__signal i {
-  background: #087a56;
-  box-shadow: 0 0 5px rgb(8 122 86/24%);
+  background: #0a61ec;
+  box-shadow: 0 0 5px rgb(10 97 236/24%);
 }
 html[data-theme="light"] .pc-radio__track {
-  border-color: #aad6c3;
-  background: linear-gradient(145deg, #fff, #edf9f3);
-  box-shadow: 0 16px 36px rgb(8 72 51/20%);
-  color: #123b2d;
+  border-color: #baceee;
+  background: linear-gradient(145deg, #fff, #f4f6fa);
+  box-shadow: 0 16px 36px rgb(15 59 132/20%);
+  color: #183360;
 }
 html[data-theme="dark"] .pc-radio {
   --ra: #d4ae62;

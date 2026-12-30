@@ -14,7 +14,7 @@
   padding: 11px 12px;
   border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 14px;
-  background: var(--pc-forest-950, #022C20);
+  background: var(--pc-forest-950, #132643);
   color: rgb(255 255 255 / 88%);
   box-shadow: 0 16px 40px rgb(0 0 0 / 32%);
   animation: pc-dup-tab-entra 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -33,7 +33,7 @@
   place-items: center;
   border-radius: 10px;
   background: rgb(255 184 0 / 16%);
-  color: var(--pc-gold, #28cc70);
+  color: var(--pc-gold, #88b4fa);
 }
 .pc-dup-tab__icon svg { width: 17px; height: 17px; }
 .pc-dup-tab p { display: grid; gap: 2px; margin: 0; min-width: 0; }

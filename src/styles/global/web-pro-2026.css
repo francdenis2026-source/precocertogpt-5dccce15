@@ -12,30 +12,30 @@
   :root {
     --wp-canvas: #f4f6f5;
     --wp-surface: #ffffff;
-    --wp-surface-2: #eaf2ee;
-    --wp-ink: #13201b;
-    --wp-muted: #55645d;
-    --wp-line: #dce3df;
-    --wp-accent: #0b6e4f;
-    --wp-accent-soft: #e9f6f1;
-    --wp-save: #0b8a55;
-    --wp-save-ink: #06603b;
-    --wp-thumb: #f1f7f5;
+    --wp-surface-2: #eef0f3;
+    --wp-ink: #1b1e22;
+    --wp-muted: #5e6166;
+    --wp-line: #e0e1e4;
+    --wp-accent: #0957d6;
+    --wp-accent-soft: #f1f3f7;
+    --wp-save: #2072f6;
+    --wp-save-ink: #084cb9;
+    --wp-thumb: #f4f6f8;
     --wp-radius: 18px;
-    --wp-shadow: 0 1px 2px rgb(23 45 37 / 5%), 0 10px 28px -18px rgb(23 45 37 / 22%);
+    --wp-shadow: 0 1px 2px rgb(37 41 47 / 5%), 0 10px 28px -18px rgb(37 41 47 / 22%);
   }
   html[data-theme="dark"] {
-    --wp-canvas: #0c1512;
-    --wp-surface: #13201b;
-    --wp-surface-2: #182a23;
-    --wp-ink: #eef5f1;
-    --wp-muted: #a3b5ac;
-    --wp-line: #26392f;
-    --wp-accent: #a3e8cf;
-    --wp-accent-soft: #203f34;
-    --wp-save: #34c98a;
-    --wp-save-ink: #6fe0ad;
-    --wp-thumb: #eaf2ee;
+    --wp-canvas: #121316;
+    --wp-surface: #1b1e22;
+    --wp-surface-2: #23272d;
+    --wp-ink: #f2f3f6;
+    --wp-muted: #adb1b8;
+    --wp-line: #31353d;
+    --wp-accent: #ccdbf2;
+    --wp-accent-soft: #343943;
+    --wp-save: #87b3fa;
+    --wp-save-ink: #b0cdfc;
+    --wp-thumb: #eef0f3;
     --wp-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 12px 30px -18px rgb(0 0 0 / 60%);
   }
 
@@ -51,7 +51,7 @@
     --hp-accent-soft: var(--wp-accent-soft);
   }
   html[data-theme="dark"] body .pcx-header {
-    --hp-bg: rgb(17 34 28 / 94%);
+    --hp-bg: rgb(28 31 36 / 94%);
     --hp-line: var(--wp-line);
     --hp-ink: var(--wp-ink);
     --hp-muted: var(--wp-muted);
@@ -65,9 +65,9 @@
     margin-inline: auto;
   }
   html body .pcx-header__signup { background: var(--wp-accent); color: #fff; box-shadow: none; }
-  html[data-theme="dark"] body .pcx-header__signup { color: #153026; }
+  html[data-theme="dark"] body .pcx-header__signup { color: #272b32; }
   html body .pcx-header .pc-radio__control { background: var(--wp-accent); }
-  html[data-theme="dark"] body .pcx-header .pc-radio__control { color: #153026; }
+  html[data-theme="dark"] body .pcx-header .pc-radio__control { color: #272b32; }
   html body .pcx-header .ref-online__signal { color: var(--wp-save); }
 
   /* ── Home: largura organizada, respiro curto ── */
@@ -284,7 +284,7 @@
   html body .pc26-live-search__panel,
   html body .pcx-search-panel {
     border: 1px solid var(--wp-line); border-radius: 16px;
-    background: var(--wp-surface); box-shadow: 0 24px 56px -20px rgb(23 45 37 / 35%);
+    background: var(--wp-surface); box-shadow: 0 24px 56px -20px rgb(37 41 47 / 35%);
     overflow: hidden;
   }
 

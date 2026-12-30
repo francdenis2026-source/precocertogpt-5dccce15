@@ -9,8 +9,8 @@
   --pc-glass-light-scrolled: rgba(255, 255, 252, 0.84);
   --pc-glass-dark: rgba(24, 24, 27, 0.7);
   --pc-glass-dark-scrolled: rgba(24, 24, 27, 0.84);
-  --pc-glass-line: rgba(24, 36, 32, 0.12);
-  --pc-glass-shadow: 0 12px 34px rgba(15, 28, 25, 0.1);
+  --pc-glass-line: rgba(31, 34, 39, 0.12);
+  --pc-glass-shadow: 0 12px 34px rgba(23, 26, 30, 0.1);
 }
 
 /* The page remains visible beneath the sticky bar; blur is functional, not decorative. */
@@ -410,12 +410,12 @@ html[data-theme="dark"]
   /* --pc-primary-* resolve para dourado aqui, não para o verde da marca.
      Ver mesma nota em app-shell-professional-2026.css. */
   body.pc-app-shell :is(.ref-dock, .pc26-bottom-nav) a.is-active {
-    background: color-mix(in srgb, #0fa958 14%, transparent) !important;
-    color: #087a45 !important;
+    background: color-mix(in srgb, #5392f8 14%, transparent) !important;
+    color: #0a60eb !important;
   }
   html[data-theme="dark"] body.pc-app-shell :is(.ref-dock, .pc26-bottom-nav) a.is-active {
-    background: color-mix(in srgb, #28cc70 18%, transparent) !important;
-    color: #28cc70 !important;
+    background: color-mix(in srgb, #88b4fa 18%, transparent) !important;
+    color: #88b4fa !important;
   }
   body.pc-app-shell :is(.ref-dock, .pc26-bottom-nav) a.is-active::before {
     content: "";

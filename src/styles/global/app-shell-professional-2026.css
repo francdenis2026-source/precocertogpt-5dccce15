@@ -21,20 +21,20 @@
      dois verdes: --pc-forest-* em grandes superfícies (hero, banners,
      overlays fotográficos); --pc-green-* em CTA/menor preço/economia/estado
      ativo. A maioria dos cards comerciais continua branca. */
-  --pc-forest-950:#022C20;
-  --pc-forest-900:#043D2C;
-  --pc-forest-850:#064832;
-  --pc-forest-800:#065F46;
-  --pc-green-600:#047857;
-  --pc-green-500:#10B981;
-  --pc-green-400:#43E875;
+  --pc-forest-950:#132643;
+  --pc-forest-900:#1b355e;
+  --pc-forest-850:#0b3b87;
+  --pc-forest-800:#084cb9;
+  --pc-green-600:#0a5fe9;
+  --pc-green-500:#6ea3f9;
+  --pc-green-400:#b1cdfc;
   --pc-white:#FFFFFF;
   --pc-off-white:#F7F8F6;
-  --pc-surface-soft:#F1F5F2;
-  --pc-graphite:#17231C;
-  /* Era #718078 (4.1:1 sobre branco, abaixo do AA 4.5:1). */
-  --pc-muted-forest:#5e6b64;
-  --pc-border-forest:#DFE7E2;
+  --pc-surface-soft:#f3f4f6;
+  --pc-graphite:#1e2125;
+  /* Era #7a7d82 (4.1:1 sobre branco, abaixo do AA 4.5:1). */
+  --pc-muted-forest:#65686d;
+  --pc-border-forest:#e3e5e8;
 }
 
 @media(max-width:767px){
@@ -50,15 +50,15 @@
   body.pc-app-shell :is(.nx-home,.mh26-page,.msearch26-page,.ref-page,.ref-auth,.search26-page,.sector26-page,.smart-basket-page,.pro-basket-page,.store-pro-page,.product-pro-page,.kelly-page,.sanduba-page){width:100%;max-width:var(--pc-shell-max);min-height:100svh;margin-inline:auto;overflow-x:clip;padding-bottom:max(calc(var(--pc-shell-dock) + 14px),calc(var(--pc-shell-dock) + env(safe-area-inset-bottom)))!important;isolation:isolate}
   body.pc-app-shell :is(.mh26-header,.ref-header,.msearch26-header){z-index:var(--pc-shell-z-header)!important;padding-top:env(safe-area-inset-top);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25)}
   body.pc-app-shell :is(main,#conteudo-principal){scroll-margin-top:calc(var(--pc-shell-header) + env(safe-area-inset-top))}
-  body.pc-app-shell .ref-dock{position:fixed!important;z-index:var(--pc-shell-z-dock)!important;left:50%!important;right:auto!important;bottom:0!important;width:min(100%,var(--pc-shell-max))!important;min-height:var(--pc-shell-dock)!important;transform:translateX(-50%)!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:5px 8px max(5px,env(safe-area-inset-bottom))!important;border:1px solid color-mix(in srgb,var(--pc-border,#dfe3df) 84%,transparent)!important;border-bottom:0!important;border-radius:20px 20px 0 0!important;background:color-mix(in srgb,var(--pc-surface,#fff) 94%,transparent)!important;box-shadow:0 -10px 32px rgb(16 24 40 / 10%)!important;backdrop-filter:blur(20px) saturate(1.35)!important;-webkit-backdrop-filter:blur(20px) saturate(1.35)!important}
-  body.pc-app-shell .ref-dock a{position:relative;min-width:0;min-height:60px;display:grid!important;place-items:center;align-content:center;gap:3px;padding:5px 2px;border-radius:14px;color:var(--pc-muted,#66736d)!important;font-size:11.5px!important;font-weight:720;text-decoration:none;touch-action:manipulation;transition:color var(--pc-shell-motion),background-color var(--pc-shell-motion)}
+  body.pc-app-shell .ref-dock{position:fixed!important;z-index:var(--pc-shell-z-dock)!important;left:50%!important;right:auto!important;bottom:0!important;width:min(100%,var(--pc-shell-max))!important;min-height:var(--pc-shell-dock)!important;transform:translateX(-50%)!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:5px 8px max(5px,env(safe-area-inset-bottom))!important;border:1px solid color-mix(in srgb,var(--pc-border,#e1e2e4) 84%,transparent)!important;border-bottom:0!important;border-radius:20px 20px 0 0!important;background:color-mix(in srgb,var(--pc-surface,#fff) 94%,transparent)!important;box-shadow:0 -10px 32px rgb(16 24 40 / 10%)!important;backdrop-filter:blur(20px) saturate(1.35)!important;-webkit-backdrop-filter:blur(20px) saturate(1.35)!important}
+  body.pc-app-shell .ref-dock a{position:relative;min-width:0;min-height:60px;display:grid!important;place-items:center;align-content:center;gap:3px;padding:5px 2px;border-radius:14px;color:var(--pc-muted,#6d7075)!important;font-size:11.5px!important;font-weight:720;text-decoration:none;touch-action:manipulation;transition:color var(--pc-shell-motion),background-color var(--pc-shell-motion)}
   body.pc-app-shell .ref-dock a svg{width:22px!important;height:22px!important;stroke-width:2}
   /* --pc-primary-strong/--pc-primary-soft resolvem para o dourado de
      destaque (--accent), não para o verde da marca — deixava a aba ativa
      do menu inferior amarela, destoando do resto do site (preço, botões,
      ícone ativo da home usam verde). Cor fixa para bater com a marca. */
-  body.pc-app-shell .ref-dock a.is-active{background:color-mix(in srgb,#047857 14%,transparent)!important;color:#065F46!important}
-  html[data-theme="dark"] body.pc-app-shell .ref-dock a.is-active{background:color-mix(in srgb,#34D399 18%,transparent)!important;color:#34D399!important}
+  body.pc-app-shell .ref-dock a.is-active{background:color-mix(in srgb,#0a5fe9 14%,transparent)!important;color:#084cb9!important}
+  html[data-theme="dark"] body.pc-app-shell .ref-dock a.is-active{background:color-mix(in srgb,#96bdfb 18%,transparent)!important;color:#96bdfb!important}
   body.pc-app-shell .ref-dock a.is-active::before{top:2px;width:22px;height:3px;border-radius:999px;background:currentColor}
   body.pc-app-shell .ref-dock__badge{position:absolute;top:3px;left:calc(50% + 7px);min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px;border:2px solid var(--pc-surface,#fff);border-radius:999px;background:#b42318;color:#fff;font-size:9px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
   body.pc-app-shell :is(a,button,input,select,textarea){touch-action:manipulation}
@@ -78,11 +78,11 @@ html[data-theme="light"]{
   --bg-tertiary:#EEF1F4;
   /* Verde vivo do pacote de referência (--pc-green-600), usado em CTA/menor
      preço/estado ativo. Substitui o verde "marketplace" genérico anterior. */
-  --accent:#047857;
+  --accent:#0a5fe9;
   /* Tom de texto do destaque — precisa de mais contraste que o preenchimento.
      --pc-forest-800 (verde-floresta escuro) dá ~7.7:1 sobre branco. */
-  --accent-strong:#065F46;
-  --accent-soft:#E7F9EE;
+  --accent-strong:#084cb9;
+  --accent-soft:#f2f5fa;
   --text-primary:#18181B;
   /* Era #667085: 5.4:1 sobre branco, mas so 4.39:1 sobre a superficie
      secundaria #EEF1F4, onde ele aparece nos rotulos de 10 a 12px dos cards.
@@ -95,7 +95,7 @@ html[data-theme="light"]{
   --pc-ink:var(--text-primary);
   --pc-muted:var(--text-secondary);
   --pc-border:var(--border-color);
-  --pc-ring:#10B981;
+  --pc-ring:#6ea3f9;
   --pc-primary:var(--accent);
   --pc-primary-strong:var(--accent-strong);
   --pc-primary-soft:var(--accent-soft);
@@ -103,7 +103,7 @@ html[data-theme="light"]{
   --pc-green-strong:var(--accent-strong);
   --pc-green-soft:var(--accent-soft);
   /* --pc-gold e --pc-navy nunca foram mapeados: cada folha caía no próprio
-     fallback (#b77918 dourado e #104c30 verde-escuro), então "dourado" não
+     fallback (#b77918 dourado e #1b417e verde-escuro), então "dourado" não
      era um tom só, e texto escuro-esverdeado sobre dourado dava 2.7:1.
      Mapeados aqui: um dourado só, e tinta neutra para texto sobre ele. */
   --pc-gold:var(--accent);
@@ -147,10 +147,10 @@ html[data-theme="light"] .pc26-home{
   --ink:#18181B!important;
   --muted:#667085!important;
   --border:#E1E5EA!important;
-  --primary:#047857!important;
-  --primary-strong:#065F46!important;
-  --marker:#10B981!important;
-  --marker-soft:#E7F9EE!important;
+  --primary:#0a5fe9!important;
+  --primary-strong:#084cb9!important;
+  --marker:#6ea3f9!important;
+  --marker-soft:#f2f5fa!important;
   --shadow:0 14px 38px rgba(16,24,40,.08)!important;
   background:transparent!important;
   color:#18181B!important;
@@ -159,10 +159,10 @@ html[data-theme="light"] .pc26-home{
 html[data-theme="light"] .pc26-home :is(h1,h2,h3,h4,h5,h6){font-family:"Outfit Variable",Outfit,"Manrope Variable",Manrope,sans-serif!important;color:#18181B!important;letter-spacing:-.025em}
 html[data-theme="light"] .pc26-home :is(p,small,.pc26-product__meta,.pc26-section-heading p){color:#667085!important}
 html[data-theme="light"] .pc26-header{background:rgba(255,255,255,.88)!important;border-color:#E1E5EA!important;box-shadow:0 1px 0 rgba(16,24,40,.03)!important}
-html[data-theme="light"] .pc26-hero{background:radial-gradient(circle at 84% 12%,rgba(15,169,88,.12),transparent 22rem),transparent!important;border-color:#E1E5EA!important}
+html[data-theme="light"] .pc26-hero{background:radial-gradient(circle at 84% 12%,rgba(83,146,248,.12),transparent 22rem),transparent!important;border-color:#E1E5EA!important}
 html[data-theme="light"] :is(.pc26-search,.pc26-hero-search,.pc26-product,.pc26-category,.pc26-proof){background:#FFFFFF!important;border-color:#E1E5EA!important;box-shadow:0 8px 28px rgba(16,24,40,.06)!important}
 html[data-theme="light"] .pc26-product__image{background:#F7F8FA!important;border-color:#E1E5EA!important}
-html[data-theme="light"] .pc26-category i{background:#F2F4F7!important;color:#065F46!important}
+html[data-theme="light"] .pc26-category i{background:#F2F4F7!important;color:#084cb9!important}
 html[data-theme="light"] :is(.pc26-search button,.pc26-hero-search button,.pc26-button){background:#18181B!important;color:#FFFFFF!important}
 html[data-theme="light"] :is(.pc26-search button,.pc26-hero-search button,.pc26-button):hover{background:#2A2A2E!important}
 html[data-theme="light"] .pc26-footer{background:#FFFFFF!important;border-color:#E1E5EA!important}
@@ -170,16 +170,16 @@ html[data-theme="light"] .pc26-prices strong,
 html[data-theme="light"] .pc26-store-badge,
 html[data-theme="light"] .pc26-eyebrow,
 html[data-theme="light"] .pc26-section-heading>div>span,
-html[data-theme="light"] .pc26-section-heading>a{color:#065F46!important}
+html[data-theme="light"] .pc26-section-heading>a{color:#084cb9!important}
 
 @media(max-width:767px){
-  html[data-theme="light"] body.pc-app-shell .mh26-page{--mh-ink:#18181B;--mh-muted:#667085;--mh-line:#E1E5EA;--mh-surface:#FFFFFF;--mh-accent:#047857;background:#F5F6F8!important;color:#18181B!important;font-family:"Manrope Variable",Manrope,Inter,system-ui,sans-serif!important}
+  html[data-theme="light"] body.pc-app-shell .mh26-page{--mh-ink:#18181B;--mh-muted:#667085;--mh-line:#E1E5EA;--mh-surface:#FFFFFF;--mh-accent:#0a5fe9;background:#F5F6F8!important;color:#18181B!important;font-family:"Manrope Variable",Manrope,Inter,system-ui,sans-serif!important}
   html[data-theme="light"] body.pc-app-shell .mh26-header{background:rgba(255,255,255,.94)!important;border-color:#E1E5EA!important;box-shadow:0 4px 18px rgba(16,24,40,.06)!important}
   html[data-theme="light"] body.pc-app-shell .mh26-head-actions>a,
   html[data-theme="light"] body.pc-app-shell .mh26-theme{background:#FFFFFF!important;border-color:#E1E5EA!important;color:#18181B!important}
   html[data-theme="light"] body.pc-app-shell .mh26-hero{background:#F5F6F8!important;color:#18181B!important}
   html[data-theme="light"] body.pc-app-shell .mh26-hero::before{background:#EEF1F4!important;opacity:.72}
-  html[data-theme="light"] body.pc-app-shell .mh26-hero::after{background:linear-gradient(90deg,rgba(245,246,248,.99),rgba(245,246,248,.96) 64%,rgba(245,246,248,.68) 100%),radial-gradient(circle at 88% 16%,rgba(15,169,88,.11),transparent 11rem)!important}
+  html[data-theme="light"] body.pc-app-shell .mh26-hero::after{background:linear-gradient(90deg,rgba(245,246,248,.99),rgba(245,246,248,.96) 64%,rgba(245,246,248,.68) 100%),radial-gradient(circle at 88% 16%,rgba(83,146,248,.11),transparent 11rem)!important}
   html[data-theme="light"] body.pc-app-shell .mh26-hero h1{color:#18181B!important;text-shadow:none!important;font-family:"Outfit Variable",Outfit,Manrope,sans-serif!important}
   html[data-theme="light"] body.pc-app-shell .mh26-hero p{color:#667085!important}
   html[data-theme="light"] body.pc-app-shell .mh26-section{background:#F5F6F8!important}
@@ -188,7 +188,7 @@ html[data-theme="light"] .pc26-section-heading>a{color:#065F46!important}
   html[data-theme="light"] body.pc-app-shell .mh26-product>span strong{color:#18181B!important}
   html[data-theme="light"] body.pc-app-shell .mh26-product>span :is(small,em),
   html[data-theme="light"] body.pc-app-shell .mh26-product>b small{color:#667085!important}
-  html[data-theme="light"] body.pc-app-shell .mh26-product>b{color:#065F46!important}
+  html[data-theme="light"] body.pc-app-shell .mh26-product>b{color:#084cb9!important}
   html[data-theme="light"] body.pc-app-shell .mh26-local{background:#FFFFFF!important;border-color:#E1E5EA!important;color:#18181B!important;box-shadow:0 10px 28px rgba(16,24,40,.07)!important}
   html[data-theme="light"] body.pc-app-shell .mh26-local :is(h2,p){color:#18181B!important}
   html[data-theme="light"] body.pc-app-shell :is(.mh26-search-submit,.mh26-local>a){background:#18181B!important;color:#FFFFFF!important}
@@ -196,20 +196,20 @@ html[data-theme="light"] .pc26-section-heading>a{color:#065F46!important}
   html[data-theme="light"] body.pc-app-shell .ref-dock a{color:#667085!important}
   /* Dourado trocado por verde da marca — ver nota mais acima sobre
      --pc-primary-* resolver para o accent dourado, não para o verde usado
-     no resto do site. #065F46 sobre #E7F9EE passa de 7:1, folga do AA. */
-  html[data-theme="light"] body.pc-app-shell .ref-dock a.is-active{background:#E7F9EE!important;color:#065F46!important}
+     no resto do site. #084cb9 sobre #f2f5fa passa de 7:1, folga do AA. */
+  html[data-theme="light"] body.pc-app-shell .ref-dock a.is-active{background:#f2f5fa!important;color:#084cb9!important}
 }
 
 /* Dark mode — paleta oficial solicitada */
 html[data-theme="dark"]{
-  --bg-primary:#07130E;
-  --bg-secondary:#0E1D16;
-  --bg-tertiary:#14271D;
-  --accent:#34D399;
-  --accent-hover:#10B981;
+  --bg-primary:#0f1113;
+  --bg-secondary:#181a1e;
+  --bg-tertiary:#202329;
+  --accent:#96bdfb;
+  --accent-hover:#6ea3f9;
   --text-primary:#FFFFFF;
-  --text-secondary:#9AA9A1;
-  --border-color:#1C2E24;
+  --text-secondary:#a2a6ac;
+  --border-color:#272a31;
   --pc-canvas:var(--bg-primary);
   --pc-surface:var(--bg-secondary);
   --pc-surface-2:var(--bg-tertiary);
@@ -219,38 +219,38 @@ html[data-theme="dark"]{
   --pc-ring:var(--accent);
   --pc-primary:var(--accent);
   --pc-primary-strong:var(--accent-hover);
-  --pc-primary-soft:rgba(52,211,153,.14);
+  --pc-primary-soft:rgba(150,189,251,.14);
   --pc-green:var(--accent);
   --pc-green-strong:var(--accent-hover);
-  --pc-green-soft:rgba(52,211,153,.14);
+  --pc-green-soft:rgba(150,189,251,.14);
   --pc-gold:var(--accent);
-  --pc-gold-soft:rgba(52,211,153,.16);
+  --pc-gold-soft:rgba(150,189,251,.16);
   /* No escuro o dourado ja e claro o bastante para servir de tinta. */
   --pc-gold-ink:var(--accent);
   --pc-navy:#10161D;
   --pc-navy-2:var(--pc-forest-900);
   color-scheme:dark;
-  background:#07130E!important;
+  background:#0f1113!important;
 }
 
 html[data-theme="dark"],
 html[data-theme="dark"] body,
 html[data-theme="dark"] #root,
 html[data-theme="dark"] .pc26-home,
-html[data-theme="dark"] .nx-home{background-color:#07130E!important}
+html[data-theme="dark"] .nx-home{background-color:#0f1113!important}
 html[data-theme="dark"] body,
-html[data-theme="dark"] #root{min-height:100%;background-image:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(32,32,36,.92) 0%,rgba(18,18,20,.68) 58%,transparent 100%),linear-gradient(180deg,#07130E 0%,#0B1912 48%,#07130E 100%)!important;background-attachment:fixed!important;background-repeat:no-repeat!important;background-size:cover!important;color:#FFFFFF!important}
-html[data-theme="dark"] .pc26-home{--canvas:#07130E!important;--surface:#0E1D16!important;--surface-2:#11201A!important;--ink:#FFFFFF!important;--muted:#9AA9A1!important;--border:#1C2E24!important;--primary:#34D399!important;--primary-strong:#10B981!important;--marker:#34D399!important;--marker-soft:rgba(52,211,153,.14)!important;background:#07130E!important;color:#FFFFFF!important}
-html[data-theme="dark"] .pc26-hero{background:radial-gradient(circle at 85% 18%,rgba(52,211,153,.10),transparent 24rem),#07130E!important}
-html[data-theme="dark"] :is(.pc26-header,.pc26-footer){background-color:#0E1D16!important;border-color:#1C2E24!important}
-html[data-theme="dark"] :is(.pc26-search,.pc26-hero-search,.pc26-product,.pc26-category,.pc26-proof){background-color:#0E1D16!important;border-color:#1C2E24!important}
-html[data-theme="dark"] :is(.pc26-search button,.pc26-hero-search button,.pc26-button){background:#34D399!important;color:#07130E!important}
-html[data-theme="dark"] body.pc-app-shell,html[data-theme="dark"] body.pc-app-shell #root{background-color:var(--bg-primary)!important;background-image:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(32,32,36,.92) 0%,rgba(18,18,20,.68) 58%,transparent 100%),linear-gradient(180deg,var(--bg-primary) 0%,#0B1912 48%,var(--bg-primary) 100%)!important;background-attachment:fixed!important;background-repeat:no-repeat!important;background-size:cover!important;color:var(--text-primary)!important}
+html[data-theme="dark"] #root{min-height:100%;background-image:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(32,32,36,.92) 0%,rgba(18,18,20,.68) 58%,transparent 100%),linear-gradient(180deg,#0f1113 0%,#14161a 48%,#0f1113 100%)!important;background-attachment:fixed!important;background-repeat:no-repeat!important;background-size:cover!important;color:#FFFFFF!important}
+html[data-theme="dark"] .pc26-home{--canvas:#0f1113!important;--surface:#181a1e!important;--surface-2:#1a1d22!important;--ink:#FFFFFF!important;--muted:#a2a6ac!important;--border:#272a31!important;--primary:#96bdfb!important;--primary-strong:#6ea3f9!important;--marker:#96bdfb!important;--marker-soft:rgba(150,189,251,.14)!important;background:#0f1113!important;color:#FFFFFF!important}
+html[data-theme="dark"] .pc26-hero{background:radial-gradient(circle at 85% 18%,rgba(150,189,251,.10),transparent 24rem),#0f1113!important}
+html[data-theme="dark"] :is(.pc26-header,.pc26-footer){background-color:#181a1e!important;border-color:#272a31!important}
+html[data-theme="dark"] :is(.pc26-search,.pc26-hero-search,.pc26-product,.pc26-category,.pc26-proof){background-color:#181a1e!important;border-color:#272a31!important}
+html[data-theme="dark"] :is(.pc26-search button,.pc26-hero-search button,.pc26-button){background:#96bdfb!important;color:#0f1113!important}
+html[data-theme="dark"] body.pc-app-shell,html[data-theme="dark"] body.pc-app-shell #root{background-color:var(--bg-primary)!important;background-image:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(32,32,36,.92) 0%,rgba(18,18,20,.68) 58%,transparent 100%),linear-gradient(180deg,var(--bg-primary) 0%,#14161a 48%,var(--bg-primary) 100%)!important;background-attachment:fixed!important;background-repeat:no-repeat!important;background-size:cover!important;color:var(--text-primary)!important}
 html[data-theme="dark"] body.pc-app-shell :is(.nx-home,.msearch26-page,.ref-page,.ref-auth,.search26-page,.sector26-page,.smart-basket-page,.pro-basket-page,.store-pro-page,.product-pro-page,.kelly-page,.sanduba-page){background-color:transparent!important;background-image:none!important;color:var(--text-primary)!important}
-@media(max-width:767px){html[data-theme="dark"] body.pc-app-shell .mh26-page{--mh-ink:#FFFFFF;--mh-muted:#9AA9A1;--mh-line:#1C2E24;--mh-surface:#0E1D16;--mh-accent:#34D399;background:#07130E!important;color:#FFFFFF!important}html[data-theme="dark"] body.pc-app-shell .mh26-header{background:#0E1D16!important;border-color:#1C2E24!important}html[data-theme="dark"] body.pc-app-shell .mh26-hero{background:#07130E!important}html[data-theme="dark"] body.pc-app-shell .mh26-hero::before{background:#0E1D16!important;opacity:.42}html[data-theme="dark"] body.pc-app-shell .mh26-hero::after{background:linear-gradient(90deg,#07130E 0%,rgba(18,18,20,.97) 62%,rgba(18,18,20,.62) 100%),radial-gradient(circle at 88% 16%,rgba(52,211,153,.12),transparent 11rem)!important}html[data-theme="dark"] body.pc-app-shell .mh26-section{background:#07130E!important}html[data-theme="dark"] body.pc-app-shell .mh26-product{background:#0E1D16!important;border-color:#1C2E24!important}html[data-theme="dark"] body.pc-app-shell .mh26-local{background:#0E1D16!important;border-color:#1C2E24!important}html[data-theme="dark"] body.pc-app-shell :is(.mh26-search-submit,.mh26-local>a){background:#34D399!important;color:#07130E!important}}
+@media(max-width:767px){html[data-theme="dark"] body.pc-app-shell .mh26-page{--mh-ink:#FFFFFF;--mh-muted:#a2a6ac;--mh-line:#272a31;--mh-surface:#181a1e;--mh-accent:#96bdfb;background:#0f1113!important;color:#FFFFFF!important}html[data-theme="dark"] body.pc-app-shell .mh26-header{background:#181a1e!important;border-color:#272a31!important}html[data-theme="dark"] body.pc-app-shell .mh26-hero{background:#0f1113!important}html[data-theme="dark"] body.pc-app-shell .mh26-hero::before{background:#181a1e!important;opacity:.42}html[data-theme="dark"] body.pc-app-shell .mh26-hero::after{background:linear-gradient(90deg,#0f1113 0%,rgba(18,18,20,.97) 62%,rgba(18,18,20,.62) 100%),radial-gradient(circle at 88% 16%,rgba(150,189,251,.12),transparent 11rem)!important}html[data-theme="dark"] body.pc-app-shell .mh26-section{background:#0f1113!important}html[data-theme="dark"] body.pc-app-shell .mh26-product{background:#181a1e!important;border-color:#272a31!important}html[data-theme="dark"] body.pc-app-shell .mh26-local{background:#181a1e!important;border-color:#272a31!important}html[data-theme="dark"] body.pc-app-shell :is(.mh26-search-submit,.mh26-local>a){background:#96bdfb!important;color:#0f1113!important}}
 html[data-theme="dark"] body.pc-app-shell .ref-dock{border-color:var(--border-color)!important;background:rgba(32,32,36,.96)!important;box-shadow:0 -12px 34px rgb(0 0 0 / 28%)!important}
 html[data-theme="dark"] body.pc-app-shell .ref-dock a{color:var(--text-secondary)!important}
-html[data-theme="dark"] body.pc-app-shell .ref-dock a.is-active{background:rgba(52,211,153,.16)!important;color:#34D399!important}
+html[data-theme="dark"] body.pc-app-shell .ref-dock a.is-active{background:rgba(150,189,251,.16)!important;color:#96bdfb!important}
 html[data-theme="dark"] body.pc-app-shell .ref-dock__badge{border-color:var(--bg-secondary)}
 html[data-theme="dark"] body.pc-app-shell :is(h1,h2,h3,h4,h5,h6,strong){color:var(--text-primary)}
 html[data-theme="dark"] body.pc-app-shell :is(p,small,.muted,[class*="subtitle"],[class*="description"]){color:var(--text-secondary)}

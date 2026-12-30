@@ -202,7 +202,7 @@ export function BasketSessionFlow() {
 }
 
 const styles: Record<string, React.CSSProperties> = {
-  wrap: { position: "fixed", right: 18, bottom: 18, zIndex: 99990, width: "min(520px, calc(100vw - 32px))", display: "grid", gridTemplateColumns: "42px minmax(0,1fr) auto 30px", alignItems: "center", gap: 10, padding: 12, borderRadius: 16, border: "1px solid rgba(15,118,110,.22)", background: "rgba(255,255,255,.97)", color: "var(--pc-color-foreground)", boxShadow: "0 18px 52px rgba(15,23,42,.18)", backdropFilter: "blur(12px)" },
+  wrap: { position: "fixed", right: 18, bottom: 18, zIndex: 99990, width: "min(520px, calc(100vw - 32px))", display: "grid", gridTemplateColumns: "42px minmax(0,1fr) auto 30px", alignItems: "center", gap: 10, padding: 12, borderRadius: 16, border: "1px solid rgba(10,95,233,.22)", background: "rgba(255,255,255,.97)", color: "var(--pc-color-foreground)", boxShadow: "0 18px 52px rgba(15,23,42,.18)", backdropFilter: "blur(12px)" },
   icon: { width: 40, height: 40, borderRadius: 12, display: "grid", placeItems: "center", background: "var(--pc-color-background)", color: "var(--pc-color-primary)" },
   copy: { minWidth: 0, display: "grid", gap: 2 },
   title: { fontSize: 13.5 },

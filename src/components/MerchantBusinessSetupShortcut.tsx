@@ -15,7 +15,7 @@ export function MerchantBusinessSetupShortcut() {
     fontWeight: 850,
     fontSize: 13,
     textDecoration: "none",
-    boxShadow: "0 14px 35px rgba(15,56,42,.24)",
+    boxShadow: "0 14px 35px rgba(25,49,87,.24)",
     border: "1px solid rgba(255,255,255,.16)",
   };
 
@@ -27,10 +27,10 @@ export function MerchantBusinessSetupShortcut() {
       <a href="/painel-lojista/catalogo" title="Gerenciar cardápio, variações e adicionais" style={{...base,background:"#155e75"}}>
         <Layers3 size={17}/> Estúdio de catálogo
       </a>
-      <a href="/painel-lojista/gestao" title="Gerenciar catálogo, entrega, financeiro e equipe" style={{...base,background:"#183d2b"}}>
+      <a href="/painel-lojista/gestao" title="Gerenciar catálogo, entrega, financeiro e equipe" style={{...base,background:"#193564"}}>
         <Boxes size={17}/> Gestão da loja
       </a>
-      <a href="/painel-lojista/configurar-negocio" title="Configurar tipo de negócio" style={{...base,background:"#0f766e"}}>
+      <a href="/painel-lojista/configurar-negocio" title="Configurar tipo de negócio" style={{...base,background:"#0a5fe9"}}>
         <Settings2 size={17}/> Configurar negócio
       </a>
     </div>

@@ -25,14 +25,14 @@ const FEATURED_VIDEOS: { id: string; title: string; tag: string }[] = [
 // YouTube). O link de cada uma abre a playlist completa lá, com todos os
 // créditos e a contagem sempre atualizada.
 const PLAYLISTS: { name: string; count: number; list: string; tone: string }[] = [
-  { name: "Pura Nostalgia", count: 26, list: "PLjTQpPhqwFTTHQqyK7xNPKrpa17dcLu84", tone: "#13875f" },
-  { name: "Inspiração", count: 10, list: "PLjTQpPhqwFTR0eS7mn0iWRgc5M7o_xK_D", tone: "#35e7ff" },
+  { name: "Pura Nostalgia", count: 26, list: "PLjTQpPhqwFTTHQqyK7xNPKrpa17dcLu84", tone: "#1c6ff6" },
+  { name: "Inspiração", count: 10, list: "PLjTQpPhqwFTR0eS7mn0iWRgc5M7o_xK_D", tone: "#bcd5fc" },
   { name: "As Ruas Têm Memória", count: 6, list: "PLjTQpPhqwFTRQ_-vf7Pea-qklld9-BAax", tone: "#ff3d9a" },
   { name: "Sertanejo", count: 5, list: "PLjTQpPhqwFTT-w_sl3GZZPe9wB7J9ANOJ", tone: "#f5a524" },
-  { name: "Rap Nacional", count: 5, list: "PLjTQpPhqwFTQzf7QNrHGKafcww7w30jyq", tone: "#22c55e" },
+  { name: "Rap Nacional", count: 5, list: "PLjTQpPhqwFTQzf7QNrHGKafcww7w30jyq", tone: "#7dadfa" },
   { name: "Piseiro e Forró", count: 5, list: "PLjTQpPhqwFTQmQgNOmSnew-tAE2pgy3R3", tone: "#f97316" },
   { name: "Funk Brazil", count: 3, list: "PLjTQpPhqwFTTatkdQLiFb97fzIlrCll5T", tone: "#eab308" },
-  { name: "Dance/Pop/90", count: 2, list: "PLjTQpPhqwFTSgfH-WKO28sA0wwCKGlPMJ", tone: "#35e7ff" },
+  { name: "Dance/Pop/90", count: 2, list: "PLjTQpPhqwFTSgfH-WKO28sA0wwCKGlPMJ", tone: "#bcd5fc" },
   { name: "Rock", count: 1, list: "PLjTQpPhqwFTS_hytojaEao_igOUidM2cO", tone: "#ff3d9a" },
 ];
 

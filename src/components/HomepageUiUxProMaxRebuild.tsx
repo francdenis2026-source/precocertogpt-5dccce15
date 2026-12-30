@@ -21,10 +21,10 @@ function installStyles() {
       --uipro-slate-200: #e2e8f0;
       --uipro-slate-100: #f1f5f9;
       --uipro-slate-50: #f8fafc;
-      --uipro-green-700: #15803d;
-      --uipro-green-600: #16a34a;
-      --uipro-green-500: #22c55e;
-      --uipro-green-400: #4ade80;
+      --uipro-green-700: #0b65f5;
+      --uipro-green-600: #498cf7;
+      --uipro-green-500: #7dadfa;
+      --uipro-green-400: #a5c6fb;
       --uipro-gold-500: #f59e0b;
       --uipro-radius-sm: 12px;
       --uipro-radius-md: 18px;
@@ -108,7 +108,7 @@ function installStyles() {
       width: 700px;
       height: 700px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(34,197,94,.18), rgba(34,197,94,0) 68%);
+      background: radial-gradient(circle, rgba(125,173,250,.18), rgba(125,173,250,0) 68%);
       pointer-events: none;
       z-index: 1;
     }
@@ -141,10 +141,10 @@ function installStyles() {
       align-items: center !important;
       min-height: 30px !important;
       padding: 5px 10px !important;
-      border: 1px solid rgba(74,222,128,.28) !important;
+      border: 1px solid rgba(165,198,251,.28) !important;
       border-radius: 999px !important;
-      background: rgba(34,197,94,.10) !important;
-      color: #bbf7d0 !important;
+      background: rgba(125,173,250,.10) !important;
+      color: #dfeafb !important;
       font-size: .78rem !important;
       font-weight: 800 !important;
       letter-spacing: .045em !important;
@@ -312,9 +312,9 @@ function installStyles() {
       font-weight: 720 !important;
     }
     body.pc-home-uipro .category-rail a:hover {
-      background: #f0fdf4 !important;
-      border-color: #bbf7d0 !important;
-      color: #166534 !important;
+      background: #f8fafd !important;
+      border-color: #dfeafb !important;
+      color: #0850c3 !important;
       transform: translateY(-1px) !important;
     }
 
@@ -360,7 +360,7 @@ function installStyles() {
 
     body.pc-home-uipro .featured-products {
       background:
-        radial-gradient(circle at 90% 15%, rgba(34,197,94,.08), transparent 26%),
+        radial-gradient(circle at 90% 15%, rgba(125,173,250,.08), transparent 26%),
         #ffffff !important;
     }
 
@@ -477,7 +477,7 @@ function installStyles() {
     body.pc-home-uipro .section--soft {
       background:
         linear-gradient(180deg, rgba(248,250,252,.94), rgba(241,245,249,.98)),
-        radial-gradient(circle at 10% 20%, rgba(34,197,94,.06), transparent 28%) !important;
+        radial-gradient(circle at 10% 20%, rgba(125,173,250,.06), transparent 28%) !important;
       border-block: 1px solid #edf2f7 !important;
     }
     body.pc-home-uipro .price-table-card {
@@ -547,13 +547,13 @@ function installStyles() {
     body.pc-home-uipro section.professional {
       overflow: hidden !important;
       background:
-        radial-gradient(circle at 82% 20%, rgba(74,222,128,.16), transparent 28%),
+        radial-gradient(circle at 82% 20%, rgba(165,198,251,.16), transparent 28%),
         linear-gradient(135deg, var(--uipro-navy-950), var(--uipro-navy-900)) !important;
       color: #fff !important;
     }
     body.pc-home-uipro section.professional .section-heading h2 { color: #fff !important; }
     body.pc-home-uipro section.professional .section-heading p { color: #cbd8e2 !important; }
-    body.pc-home-uipro section.professional .eyebrow { color: #86efac !important; }
+    body.pc-home-uipro section.professional .eyebrow { color: #c6dbfd !important; }
     body.pc-home-uipro section.professional .inline-link,
     body.pc-home-uipro section.professional .button {
       color: #fff !important;
@@ -567,9 +567,9 @@ function installStyles() {
       border-radius: 28px !important;
       background:
         radial-gradient(circle at 85% 20%, rgba(255,255,255,.17), transparent 24%),
-        linear-gradient(135deg, #15803d, #0f5f31) !important;
+        linear-gradient(135deg, #0b65f5, #084bb7) !important;
       color: #fff !important;
-      box-shadow: 0 28px 70px rgba(21,128,61,.22) !important;
+      box-shadow: 0 28px 70px rgba(11,101,245,.22) !important;
     }
     body.pc-home-uipro .final-cta h2 {
       color: #fff !important;
@@ -578,12 +578,12 @@ function installStyles() {
       letter-spacing: -.04em !important;
       text-wrap: balance !important;
     }
-    body.pc-home-uipro .final-cta p { color: #dcfce7 !important; font-size: 1.02rem !important; }
+    body.pc-home-uipro .final-cta p { color: #f0f5fb !important; font-size: 1.02rem !important; }
     body.pc-home-uipro .final-cta .button {
       min-height: 50px !important;
       border-radius: 14px !important;
       background: #fff !important;
-      color: #14532d !important;
+      color: #204785 !important;
       font-weight: 850 !important;
     }
 

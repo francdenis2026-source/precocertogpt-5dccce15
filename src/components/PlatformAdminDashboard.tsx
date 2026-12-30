@@ -217,7 +217,7 @@ const s: Record<string, React.CSSProperties> = {
   secondary: { background: "white", border: "1px solid var(--pc-color-border)", borderRadius: 11, padding: "10px 14px", display: "flex", gap: 7, alignItems: "center", fontWeight: 750, cursor: "pointer" },
   banner: { maxWidth: 1300, margin: "0 auto 14px", padding: "16px 18px", borderRadius: 15, background: "color-mix(in srgb,var(--pc-color-success) 8%,var(--pc-color-surface))", border: "1px solid color-mix(in srgb,var(--pc-color-success) 25%,var(--pc-color-border))", display: "flex", gap: 12, alignItems: "flex-start" },
   grid: { maxWidth: 1300, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 },
-  card: { background: "white", border: "1px solid var(--pc-color-border)", borderRadius: 16, padding: 20, boxShadow: "0 7px 26px rgba(20,50,34,.04)" },
+  card: { background: "white", border: "1px solid var(--pc-color-border)", borderRadius: 16, padding: 20, boxShadow: "0 7px 26px rgba(40,45,52,.04)" },
   icon: { width: 38, height: 38, borderRadius: 12, background: "var(--pc-color-background)", display: "grid", placeItems:"center", color:"var(--pc-color-primary)", marginBottom: 18 },
   label: { display: "block", fontSize: 10, fontWeight: 900, letterSpacing: ".11em", opacity: .55 },
   value: { display: "block", fontSize: 28, letterSpacing: "-.04em", margin: "5px 0" },

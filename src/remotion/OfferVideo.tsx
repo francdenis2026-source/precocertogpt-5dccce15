@@ -31,8 +31,8 @@ export type OfferVideoProps = {
 const palette = {
   navy: "#071C2A",
   navy2: "#0B2A3E",
-  green: "#63D990",
-  greenDark: "#0B5B3A",
+  green: "#a2c4fb",
+  greenDark: "#0748b0",
   gold: "#D7B45A",
   cream: "#F6F3EA",
   ink: "#10212D",
@@ -100,7 +100,7 @@ const IntroScene: React.FC<Pick<OfferVideoProps, "city" | "headline" | "subheadl
       <div style={{ position: "absolute", top: 112, left: 76 }}><BrandMark /></div>
       <div style={{ position: "absolute", left: 76, right: 76, bottom: 178 }}>
         <FadeUp from={0.35 * fps}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 14, padding: "12px 18px", borderRadius: 999, backgroundColor: "rgba(99,217,144,.14)", border: "1px solid rgba(99,217,144,.36)", color: palette.green, fontSize: 30, fontWeight: 800, letterSpacing: 1.2 }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 14, padding: "12px 18px", borderRadius: 999, backgroundColor: "rgba(162,196,251,.14)", border: "1px solid rgba(162,196,251,.36)", color: palette.green, fontSize: 30, fontWeight: 800, letterSpacing: 1.2 }}>
             OFERTAS LOCAIS · {city.toUpperCase()}
           </div>
         </FadeUp>
@@ -121,7 +121,7 @@ const OfferScene: React.FC<{ offer: OfferVideoItem; index: number; total: number
   const economy = offer.previousPrice && offer.previousPrice > offer.price ? offer.previousPrice - offer.price : 0;
   return (
     <AbsoluteFill style={{ backgroundColor: palette.cream, color: palette.ink, padding: "88px 68px 70px", overflow: "hidden" }}>
-      <div style={{ position: "absolute", width: 520, height: 520, borderRadius: "50%", right: -150, top: -180, backgroundColor: "rgba(99,217,144,.18)" }} />
+      <div style={{ position: "absolute", width: 520, height: 520, borderRadius: "50%", right: -150, top: -180, backgroundColor: "rgba(162,196,251,.18)" }} />
       <div style={{ position: "absolute", width: 320, height: 320, borderRadius: "50%", left: -130, bottom: -120, backgroundColor: "rgba(215,180,90,.16)" }} />
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <BrandMark inverse={false} />
@@ -143,7 +143,7 @@ const OfferScene: React.FC<{ offer: OfferVideoItem; index: number; total: number
             <div style={{ color: "#AFC0C8", fontSize: 24, fontWeight: 750 }}>MENOR PREÇO ENCONTRADO</div>
             <div style={{ marginTop: 8, color: palette.green, fontFamily: "Outfit, Inter, sans-serif", fontSize: 78, fontWeight: 900, letterSpacing: -2.5 }}>{money.format(offer.price)}</div>
           </div>
-          {economy > 0 && <div style={{ padding: "13px 17px", borderRadius: 16, backgroundColor: "rgba(99,217,144,.12)", color: palette.green, fontSize: 25, fontWeight: 850 }}>economize {money.format(economy)}</div>}
+          {economy > 0 && <div style={{ padding: "13px 17px", borderRadius: 16, backgroundColor: "rgba(162,196,251,.12)", color: palette.green, fontSize: 25, fontWeight: 850 }}>economize {money.format(economy)}</div>}
         </div>
       </FadeUp>
       <FadeUp from={0.7 * fps} style={{ marginTop: 28 }}>
@@ -161,13 +161,13 @@ const EndScene: React.FC<Pick<OfferVideoProps, "city" | "cta">> = ({ city, cta }
   const { fps } = useVideoConfig();
   return (
     <AbsoluteFill style={{ backgroundColor: palette.navy, color: palette.white, display: "grid", placeItems: "center", textAlign: "center", padding: 76 }}>
-      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 38%, rgba(99,217,144,.19), transparent 34%)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 38%, rgba(162,196,251,.19), transparent 34%)" }} />
       <div style={{ position: "relative", display: "grid", justifyItems: "center" }}>
         <BrandMark />
         <div style={{ marginTop: 70, color: palette.gold, fontSize: 30, fontWeight: 850, letterSpacing: 1.5 }}>COMPARE ANTES DE COMPRAR</div>
         <div style={{ marginTop: 26, maxWidth: 900, fontFamily: "Outfit, Inter, sans-serif", fontSize: 84, lineHeight: 1.02, fontWeight: 850, letterSpacing: -3.8, opacity: interpolate(frame, [0, .55 * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(.16,1,.3,1) }) }}>{cta}</div>
         <div style={{ marginTop: 36, color: "#B9C9D0", fontSize: 34 }}>Preços e comércio local de {city}</div>
-        <div style={{ marginTop: 68, display: "inline-flex", padding: "18px 30px", borderRadius: 999, backgroundColor: palette.green, color: "#062319", fontSize: 31, fontWeight: 900 }}>precocerto.app</div>
+        <div style={{ marginTop: 68, display: "inline-flex", padding: "18px 30px", borderRadius: 999, backgroundColor: palette.green, color: "#1c1e23", fontSize: 31, fontWeight: 900 }}>precocerto.app</div>
       </div>
     </AbsoluteFill>
   );

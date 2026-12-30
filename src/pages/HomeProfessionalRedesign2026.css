@@ -13,29 +13,29 @@
      superfícies neutras; o escuro usa azul luminoso sobre marinho profundo. */
   --h-canvas: #f4f6f5;
   --h-surface: #ffffff;
-  --h-surface-2: #eaf2ee;
-  --h-border: #dce3df;
+  --h-surface-2: #eef0f3;
+  --h-border: #e0e1e4;
   --h-border-strong: #bdcadb;
-  --h-ink: #13201b;
-  /* #66756d dava 4.4:1 sobre --h-surface-2/--h-primary-soft (abaixo de
+  --h-ink: #1b1e22;
+  /* #6f7277 dava 4.4:1 sobre --h-surface-2/--h-primary-soft (abaixo de
      4.5:1). Escurecido mais um pouco para folgar em qualquer superfície
      clara do tema. */
-  --h-muted: #55645d;
+  --h-muted: #5e6166;
   /* Era #8993a1: 3.11:1 sobre a superfície branca, abaixo do mínimo AA de
      4.5:1 e usado justamente nos rótulos pequenos (preço anterior, "menor
      preço", datas de atualização). Escurecido para 4.7:1 e, na revisão
      seguinte, para 4.9:1+ por segurança. */
-  --h-subtle: #55645d;
+  --h-subtle: #5e6166;
 
   /* Azul principal com contraste AA sobre texto branco. */
-  --h-primary: #0b6e4f;
-  --h-primary-dark: #075a40;
-  --h-primary-soft: #e3f3ec;
+  --h-primary: #0957d6;
+  --h-primary-dark: #0748af;
+  --h-primary-soft: #ecf0f4;
   --h-on-primary: #ffffff;
 
   /* Azul-marinho profundo para hero, banners e blocos institucionais. */
   --h-forest: #16345f;
-  --h-forest-deep: #0a2e23;
+  --h-forest-deep: #152847;
 
   --h-accent: #f59e0b;
   --h-accent-dark: #9a5b00;
@@ -67,21 +67,21 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .pcx-home {
-    --h-canvas: #0c1512;
-    --h-surface: #13201b;
-    --h-surface-2: #182a23;
+    --h-canvas: #121316;
+    --h-surface: #1b1e22;
+    --h-surface-2: #23272d;
     --h-border: rgba(255, 255, 255, 0.08);
     --h-border-strong: rgba(255, 255, 255, 0.14);
     --h-ink: #f4f6f5;
     --h-muted: #a9b7c9;
     --h-subtle: #a9b7c9;
 
-    --h-primary: #4cc79a;
-    --h-primary-dark: #7fddb8;
-    --h-primary-soft: #173a2d;
-    --h-on-primary: #0c1512;
+    --h-primary: #88b4fa;
+    --h-primary-dark: #afcdfc;
+    --h-primary-soft: #18335f;
+    --h-on-primary: #121316;
     --h-forest: #102a4c;
-    --h-forest-deep: #0c221a;
+    --h-forest-deep: #1b1e23;
 
     --h-accent: #fbbf24;
     --h-accent-dark: #d99a16;
@@ -96,21 +96,21 @@
   }
 }
 [data-theme="dark"] .pcx-home {
-  --h-canvas: #0c1512;
-  --h-surface: #13201b;
-  --h-surface-2: #182a23;
+  --h-canvas: #121316;
+  --h-surface: #1b1e22;
+  --h-surface-2: #23272d;
   --h-border: rgba(255, 255, 255, 0.08);
   --h-border-strong: rgba(255, 255, 255, 0.14);
   --h-ink: #f4f6f5;
   --h-muted: #a9b7c9;
   --h-subtle: #a9b7c9;
 
-  --h-primary: #4cc79a;
-  --h-primary-dark: #7fddb8;
-  --h-primary-soft: #173a2d;
-  --h-on-primary: #0c1512;
+  --h-primary: #88b4fa;
+  --h-primary-dark: #afcdfc;
+  --h-primary-soft: #18335f;
+  --h-on-primary: #121316;
   --h-forest: #102a4c;
-  --h-forest-deep: #0c221a;
+  --h-forest-deep: #1b1e23;
 
   --h-accent: #fbbf24;
   --h-accent-dark: #d99a16;
@@ -420,8 +420,8 @@ html[data-theme="dark"] .pcx-home :is(.pc26-search button, .pc26-hero-search but
     box-shadow: none !important;
   }
   .pcx-header__radio-slot .pc-radio.is-playing {
-    background: var(--h-primary-soft, #e7f6ec) !important;
-    border-color: var(--h-primary, #0fa958) !important;
+    background: var(--h-primary-soft, #f0f3f7) !important;
+    border-color: var(--h-primary, #5392f8) !important;
   }
   .pcx-header__radio-slot .pc-radio__play {
     flex: 0 0 auto; min-width: 0;
@@ -503,8 +503,8 @@ html[data-theme="dark"] .pcx-home :is(.pc26-search button, .pc26-hero-search but
    do clique. Âmbar para claro, azul-índigo para escuro. */
 .pcx-header__theme[data-active-theme="light"] { background: #fff6df; border-color: #e7b64e; color: #92660c; }
 .pcx-header__theme[data-active-theme="light"]:hover { background: #fdedc4; border-color: #d9a53a; }
-.pcx-header__theme[data-active-theme="dark"] { background: #16233f; border-color: #67cba6; color: #bff4e0; }
-.pcx-header__theme[data-active-theme="dark"]:hover { background: #1c2b4d; border-color: #84e0be; }
+.pcx-header__theme[data-active-theme="dark"] { background: #16233f; border-color: #92bafa; color: #dfe9fa; }
+.pcx-header__theme[data-active-theme="dark"]:hover { background: #1c2b4d; border-color: #b5d0fc; }
 @media (max-width: 480px) {
   .pcx-header__theme { width: 36px; height: 36px; }
   .pcx-header__theme svg { width: 16px; height: 16px; }
@@ -676,9 +676,9 @@ html[data-theme="dark"] .pcx-home :is(.pc26-search button, .pc26-hero-search but
    globais sempre-claros (--pc-white, --pc-surface-soft etc.), não --h-*. */
 .pcx-hero {
   --hero-ink: #ffffff;
-  /* Era #d9e8df (cinza-esverdeado desbotado sobre o fundo escuro do herói).
+  /* Era #e1e5ea (cinza-esverdeado desbotado sobre o fundo escuro do herói).
      Clareado para reduzir o efeito "lavado" e reforçar o contraste. */
-  --hero-muted: #eef7f1;
+  --hero-muted: #f3f5f8;
   --hero-border: rgba(255, 255, 255, 0.28);
   --hero-border-strong: rgba(255, 255, 255, 0.4);
   --hero-glass: rgba(255, 255, 255, 0.12);
@@ -906,10 +906,10 @@ html[data-theme="light"] .pcx-hero::before {
   white-space: nowrap;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #0b6e4f;
+  color: #0957d6;
 }
 .pcx-hero__panel-live i {
-  width: 6px; height: 6px; border-radius: 50%; background: #0b6e4f;
+  width: 6px; height: 6px; border-radius: 50%; background: #0957d6;
   /* WCAG 2.2.2 (Pause, Stop, Hide): conteúdo que pisca automaticamente por
      mais de 5s precisa de um jeito de pausar. Em vez de expor um controle,
      limitamos a animação a 2 ciclos (3.6s < 5s) e ela termina no estado
@@ -1016,7 +1016,7 @@ html[data-theme="light"] .pcx-hero::before {
   align-items: center;
   padding: 0.1rem 0.35rem;
   border-radius: 999px;
-  background: #0b6e4f;
+  background: #0957d6;
   color: var(--pc-white);
   font-style: normal;
   font-size: 0.8rem;
@@ -1179,7 +1179,7 @@ html[data-theme="light"] .pcx-hero::before {
      degradê original (55%/100%) derrubava o contraste do texto branco
      pra ~2,1:1 (precisa 3:1) exatamente onde o final da frase e a segunda
      linha caem — mesmo bug já visto na versão verde deste banner. Fecha
-     em #0b6e4f (o azul mais saturado do meio), que sozinho garante
+     em #0957d6 (o azul mais saturado do meio), que sozinho garante
      ~5,2:1. */
   .pcx-hero__mobile-banner {
     display: flex;
@@ -1188,11 +1188,11 @@ html[data-theme="light"] .pcx-hero::before {
     margin-top: 0.9rem;
     padding: 0.75rem 0.9rem;
     border-radius: var(--h-radius-lg);
-    background: linear-gradient(120deg, #0a2e23 0%, #0b6e4f 70%);
+    background: linear-gradient(120deg, #152847 0%, #0957d6 70%);
     color: #fff;
   }
   .pcx-hero__mobile-banner svg {
-    /* #bdf3d2 (menta) era resíduo da paleta verde anterior — destoava do
+    /* #dde7f9 (menta) era resíduo da paleta verde anterior — destoava do
        azul novo. #7dd3fc é o mesmo acento claro já usado no resto do
        hero (chip de localização, stats, sugestões). */
     width: 20px; height: 20px; flex-shrink: 0; color: #7dd3fc;
@@ -1219,8 +1219,8 @@ html[data-theme="light"] .pcx-hero::before {
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 .pcx-hero .pc26-hero-search:focus-within {
-  border-color: #0b6e4f !important;
-  box-shadow: 0 0 0 4px color-mix(in srgb, #0b6e4f 22%, transparent), 0 12px 30px rgba(5, 14, 28, 0.32) !important;
+  border-color: #0957d6 !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, #0957d6 22%, transparent), 0 12px 30px rgba(5, 14, 28, 0.32) !important;
 }
 .pcx-hero .pc26-live-search__icon { width: 20px; height: 20px; color: var(--hero-panel-muted); }
 .pcx-hero .pc26-hero-search input {
@@ -1359,7 +1359,7 @@ html[data-theme="light"] .pcx-hero::before {
   cursor: pointer;
 }
 .pcx-hero .pc26-live-results__all--gate {
-  background: linear-gradient(120deg, #0c221a, #0d2b4a 55%, #0b6e4f);
+  background: linear-gradient(120deg, #1b1e23, #0d2b4a 55%, #0957d6);
   color: #fff;
 }
 .pcx-hero .pc26-live-results__all--gate svg { width: 15px; height: 15px; }
@@ -1580,15 +1580,15 @@ html[data-theme="light"] .pcx-hero::before {
 .pcx-category i.pcx-category--red { background: color-mix(in srgb, #e8503f 16%, var(--h-surface)); color: #c03a2a; }
 .pcx-category i.pcx-category--amber { background: color-mix(in srgb, #e8a83f 18%, var(--h-surface)); color: #935f0c; }
 .pcx-category i.pcx-category--orange { background: color-mix(in srgb, #ef8a3f 18%, var(--h-surface)); color: #a4540f; }
-.pcx-category i.pcx-category--blue { background: color-mix(in srgb, #72dcb5 16%, var(--h-surface)); color: #47a381; }
-.pcx-category i.pcx-category--violet { background: color-mix(in srgb, #6ed5af 16%, var(--h-surface)); color: #5b3ec2; }
+.pcx-category i.pcx-category--blue { background: color-mix(in srgb, #accafc 16%, var(--h-surface)); color: #5392f8; }
+.pcx-category i.pcx-category--violet { background: color-mix(in srgb, #a1c4fb 16%, var(--h-surface)); color: #5b3ec2; }
 .pcx-category i.pcx-category--pink { background: color-mix(in srgb, #e563a0 16%, var(--h-surface)); color: #b23d78; }
 .pcx-category i.pcx-category--slate { background: var(--h-surface-2); color: var(--h-muted); }
 [data-theme="dark"] .pcx-category i.pcx-category--red { background: rgba(232,80,63,.16); color: #f3897a; }
 [data-theme="dark"] .pcx-category i.pcx-category--amber { background: rgba(232,168,63,.16); color: #f0c675; }
 [data-theme="dark"] .pcx-category i.pcx-category--orange { background: rgba(239,138,63,.16); color: #f4ab72; }
-[data-theme="dark"] .pcx-category i.pcx-category--blue { background: rgba(79,125,232,.18); color: #b6ead7; }
-[data-theme="dark"] .pcx-category i.pcx-category--violet { background: rgba(110,213,175,.18); color: #ade9d3; }
+[data-theme="dark"] .pcx-category i.pcx-category--blue { background: rgba(79,125,232,.18); color: #d3e0f4; }
+[data-theme="dark"] .pcx-category i.pcx-category--violet { background: rgba(161,196,251,.18); color: #d0ddf3; }
 [data-theme="dark"] .pcx-category i.pcx-category--pink { background: rgba(229,99,160,.18); color: #f0a5c8; }
 .pcx-category__text { display: grid; gap: 0.1rem; min-width: 0; }
 .pcx-category strong { display: block; font-size: 0.85rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1774,7 +1774,7 @@ html[data-theme="light"] .pcx-hero::before {
 /* Este bloco é escuro (fundo floresta, título branco) — --h-primary é
    verde de superfície clara e ficava quase ilegível aqui (1.7:1). Usamos um
    verde-menta claro específico para texto sobre fundo escuro. */
-.pcx-spotlight__copy h2 strong { color: #7fe3a8; font-weight: 800; }
+.pcx-spotlight__copy h2 strong { color: #b6d1fc; font-weight: 800; }
 .pcx-spotlight__copy p {
   margin: 0 0 0.85rem;
   color: rgba(255, 255, 255, 0.88);
@@ -1834,7 +1834,7 @@ html[data-theme="light"] .pcx-hero::before {
 .pcx-home a.pcx-spotlight__cta { color: var(--h-forest-deep); }
 .pcx-spotlight__cta svg { width: 16px; height: 16px; transition: transform 150ms ease; }
 @media (hover: hover) and (pointer: fine) {
-  .pcx-spotlight__cta:hover { background: #eaf3f2; }
+  .pcx-spotlight__cta:hover { background: #eff1f4; }
   .pcx-spotlight__cta:hover svg { transform: translateX(3px); }
 }
 .pcx-spotlight__link {
@@ -1858,7 +1858,7 @@ html[data-theme="light"] .pcx-hero::before {
   border-top: 1px dashed rgba(255, 255, 255, 0.24);
 }
 .pcx-spotlight__mock-saving span { font-size: 0.75rem; color: rgba(255, 255, 255, 0.72); font-weight: 700; }
-.pcx-spotlight__mock-saving strong { font-size: 1.05rem; color: #7fe3a8; font-weight: 900; }
+.pcx-spotlight__mock-saving strong { font-size: 1.05rem; color: #b6d1fc; font-weight: 900; }
 
 /* ── App/versão web — destaque logo após a faixa de confiança ────────────
    Mesma técnica de foto em camadas do .pcx-spotlight (backdrop desfocado +
@@ -1899,7 +1899,7 @@ html[data-theme="light"] .pcx-hero::before {
   font-size: clamp(1.15rem, 2.4vw, 1.55rem);
   line-height: 1.25;
 }
-.pcx-appshowcase__copy h2 strong { color: #7fddb8; font-weight: 800; }
+.pcx-appshowcase__copy h2 strong { color: #afcdfc; font-weight: 800; }
 .pcx-appshowcase__copy p {
   margin: 0 0 1rem;
   color: rgba(255, 255, 255, 0.82);
@@ -2272,7 +2272,7 @@ div.pcx-skeleton.pcx-store-row { aspect-ratio: auto; height: 4.4rem; }
 /* Mesmo acento único usado no rodapé das demais páginas (PublicChromeRedesign2026.css)
    — cor da marca só no destaque, em vez de uma cor por link. */
 @media (hover: hover) and (pointer: fine) {
-  .pcx-home .pcx-footer__nav a:hover { background: rgba(255, 255, 255, 0.07); color: var(--pc-gold, #0b6e4f); }
+  .pcx-home .pcx-footer__nav a:hover { background: rgba(255, 255, 255, 0.07); color: var(--pc-gold, #0957d6); }
 }
 /* O botao mantinha o preenchimento claro do desenho anterior (--h-primary-soft,
    um verde bem claro) e recebeu tinta branca quando o rodape passou a ser
@@ -2284,7 +2284,7 @@ div.pcx-skeleton.pcx-store-row { aspect-ratio: auto; height: 4.4rem; }
   background: transparent;
   color: #fff;
 }
-.pcx-home .pcx-footer__cta:hover { background: var(--pc-gold, #0b6e4f); border-color: var(--pc-gold, #0b6e4f); color: #ffffff; }
+.pcx-home .pcx-footer__cta:hover { background: var(--pc-gold, #0957d6); border-color: var(--pc-gold, #0957d6); color: #ffffff; }
 .pcx-home .pcx-footer__meta { border-top-color: rgba(255, 255, 255, 0.08); }
 /* 4.6:1 sobre #10161d. */
 .pcx-home .pcx-footer__meta,
@@ -2355,13 +2355,13 @@ div.pcx-skeleton.pcx-store-row { aspect-ratio: auto; height: 4.4rem; }
    ligada ao que cada uma quer dizer (economia=verde, comércio=âmbar,
    segurança=azul — a única que já fazia sentido ficar como estava,
    comunidade/orgulho local=rosa-vermelho do coração). */
-.pcx-trustbar__list li:nth-child(1) .pcx-trustbar__icon{background:#dff2e6;color:#1c6b3f}
+.pcx-trustbar__list li:nth-child(1) .pcx-trustbar__icon{background:#eaeef3;color:#0955d0}
 .pcx-trustbar__list li:nth-child(2) .pcx-trustbar__icon{background:#faecd2;color:#935f0c}
-.pcx-trustbar__list li:nth-child(3) .pcx-trustbar__icon{background:#e1e9fb;color:#47a381}
+.pcx-trustbar__list li:nth-child(3) .pcx-trustbar__icon{background:#e1e9fb;color:#5392f8}
 .pcx-trustbar__list li:nth-child(4) .pcx-trustbar__icon{background:#fbe1ec;color:#b23d78}
-[data-theme="dark"] .pcx-trustbar__list li:nth-child(1) .pcx-trustbar__icon{background:#1c3327;color:#6fd6a0}
+[data-theme="dark"] .pcx-trustbar__list li:nth-child(1) .pcx-trustbar__icon{background:#2a2f36;color:#a1c4fb}
 [data-theme="dark"] .pcx-trustbar__list li:nth-child(2) .pcx-trustbar__icon{background:#3a2f18;color:#f0c675}
-[data-theme="dark"] .pcx-trustbar__list li:nth-child(3) .pcx-trustbar__icon{background:#1c2740;color:#b6ead7}
+[data-theme="dark"] .pcx-trustbar__list li:nth-child(3) .pcx-trustbar__icon{background:#1c2740;color:#d3e0f4}
 [data-theme="dark"] .pcx-trustbar__list li:nth-child(4) .pcx-trustbar__icon{background:#3a2030;color:#f0a5c8}
 .pcx-trustbar__icon svg { width: 18px; height: 18px; }
 .pcx-trustbar__list strong { display: block; font-size: 0.86rem; font-weight: 800; color: var(--h-ink); line-height: 1.25; }

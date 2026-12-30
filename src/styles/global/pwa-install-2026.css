@@ -12,10 +12,10 @@
   min-width: 38px;
   height: 38px;
   padding: 0 9px;
-  border: 1px solid color-mix(in srgb, var(--h-primary, #0fa958) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--h-primary, #5392f8) 45%, transparent);
   border-radius: 10px;
-  background: var(--h-primary-soft, #e7f6ec);
-  color: var(--h-primary-dark, #087a45);
+  background: var(--h-primary-soft, #f0f3f7);
+  color: var(--h-primary-dark, #0a60eb);
   font: 800 .7rem/1 var(--h-font, Manrope, system-ui, sans-serif);
   cursor: pointer;
 }

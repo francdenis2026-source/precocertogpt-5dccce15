@@ -44,7 +44,7 @@ export function PriceChangeBadge({ current, previous, capturedAt, promo }: {
       style={{
         display: "inline-flex", alignItems: "center", gap: 4, padding: "2px 6px",
         borderRadius: 999, fontSize: "0.75rem", fontWeight: 800, whiteSpace: "nowrap",
-        background: up ? "#fde8e8" : "#e3f6ea", color: up ? "#b42318" : "#146c3a",
+        background: up ? "#fde8e8" : "#eef2f7", color: up ? "#b42318" : "#0955d1",
       }}
     >
       <Icon aria-hidden="true" width={12} height={12} />

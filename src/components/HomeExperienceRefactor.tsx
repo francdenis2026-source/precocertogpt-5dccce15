@@ -18,8 +18,8 @@ function installStyles() {
       --pc-text-2: #c8d4df;
       --pc-text-3: #8fa2b4;
       --pc-border: rgba(148,163,184,.16);
-      --pc-brand: #22c55e;
-      --pc-brand-hover: #16a34a;
+      --pc-brand: #7dadfa;
+      --pc-brand-hover: #498cf7;
       --pc-shadow: 0 18px 48px rgba(0,0,0,.18);
       background: var(--pc-bg);
     }
@@ -49,7 +49,7 @@ function installStyles() {
     }
     body.pc-home-v3 .hero-wash {
       background:
-        radial-gradient(circle at 75% 42%, rgba(34,197,94,.08), transparent 30%),
+        radial-gradient(circle at 75% 42%, rgba(125,173,250,.08), transparent 30%),
         linear-gradient(90deg, rgba(7,26,41,.98) 0%, rgba(7,26,41,.94) 43%, rgba(7,26,41,.76) 70%, rgba(7,26,41,.70) 100%) !important;
     }
     body.pc-home-v3 .hero-content {
@@ -111,11 +111,11 @@ function installStyles() {
       padding-inline: 19px !important;
       border-radius: 12px !important;
       background: var(--pc-brand) !important;
-      color: #052e16 !important;
+      color: #142746 !important;
       box-shadow: none !important;
       font-weight: 800 !important;
     }
-    body.pc-home-v3 .search-combo__button:hover { background: #4ade80 !important; transform: none !important; }
+    body.pc-home-v3 .search-combo__button:hover { background: #a5c6fb !important; transform: none !important; }
     body.pc-home-v3 .hero-actions > .button--white {
       min-height: 62px !important;
       border-radius: 16px !important;
@@ -167,7 +167,7 @@ function installStyles() {
     body.pc-home-v3 .search-result-item__name { color: #0f172a !important; font-size: .94rem !important; }
     body.pc-home-v3 .search-result-item__meta,
     body.pc-home-v3 .search-result-item__store { color: #64748b !important; }
-    body.pc-home-v3 .search-result-item__price { color: #15803d !important; }
+    body.pc-home-v3 .search-result-item__price { color: #0b65f5 !important; }
     body.pc-home-v3 .suggestions-footer { background: #f8fafc !important; border-radius: 10px; }
 
     body.pc-home-v3 .hero-insight {
@@ -276,13 +276,13 @@ function installStyles() {
     body.pc-home-v3 .price-row { border-color: var(--border) !important; }
 
     body.pc-home-v3 .decision-dock{margin-top:18px;margin-bottom:18px;min-height:124px;padding:18px 20px;display:grid;grid-template-columns:120px minmax(220px,.75fr) minmax(480px,1.25fr);align-items:center;gap:20px;background:linear-gradient(125deg,#0b2133,#102f42);border:1px solid rgba(148,163,184,.18);border-radius:18px;color:#fff;box-shadow:0 14px 38px rgba(7,26,41,.12)}
-    body.pc-home-v3 .decision-dock__visual{height:88px;border-radius:14px;background:rgba(34,197,94,.08);display:grid;place-items:center}
-    body.pc-home-v3 .decision-dock__visual svg{width:105px;height:70px;fill:none;stroke:#4ade80;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    body.pc-home-v3 .decision-dock__visual{height:88px;border-radius:14px;background:rgba(125,173,250,.08);display:grid;place-items:center}
+    body.pc-home-v3 .decision-dock__visual svg{width:105px;height:70px;fill:none;stroke:#a5c6fb;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
     body.pc-home-v3 .decision-dock__copy h2{font-size:1.3rem;margin:5px 0;letter-spacing:-.03em;color:#fff}
     body.pc-home-v3 .decision-dock__links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
     body.pc-home-v3 .decision-dock__links a{min-height:66px;padding:11px;border-radius:12px;color:#e7eef4;text-decoration:none;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;transition:.2s ease}
     body.pc-home-v3 .decision-dock__links a:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
-    body.pc-home-v3 .decision-dock__links svg{width:17px;color:#4ade80}.decision-dock__links span{display:grid}.decision-dock__links small{color:#9fb2c1;font-size:.68rem}
+    body.pc-home-v3 .decision-dock__links svg{width:17px;color:#a5c6fb}.decision-dock__links span{display:grid}.decision-dock__links small{color:#9fb2c1;font-size:.68rem}
 
     body.pc-home-v3 .how-compact{margin-top:28px;margin-bottom:20px;padding:28px;display:grid;grid-template-columns:minmax(250px,.7fr) minmax(520px,1.3fr);gap:28px;align-items:center;border:1px solid var(--border);border-radius:20px;background:var(--surface)}
     body.pc-home-v3 .how-compact__intro h2{font-size:1.75rem;letter-spacing:-.04em;margin:6px 0}.how-compact__intro p{font-size:.86rem;color:var(--muted);margin:0 0 12px}.how-compact__intro a{font-size:.8rem;font-weight:850;color:var(--green);display:inline-flex;align-items:center;gap:5px;text-decoration:none}.how-compact__intro a svg{width:15px}
@@ -290,7 +290,7 @@ function installStyles() {
     body.pc-home-v3 .how-compact__steps article{min-height:126px;padding:14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);display:grid;grid-template-columns:auto 1fr;gap:5px 10px;align-items:center}
     body.pc-home-v3 .how-compact__steps svg{width:42px;height:42px;fill:none;stroke:var(--green);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;grid-row:1/3}.how-compact__steps article>span{font-size:.62rem;font-weight:950;color:var(--muted)}.how-compact__steps article div{display:grid}.how-compact__steps b{font-size:.92rem}.how-compact__steps small{font-size:.7rem;color:var(--muted)}
     body.pc-home-v3 .final-cta--compact{min-height:0!important;padding:20px 24px!important;display:grid!important;grid-template-columns:58px 1fr auto!important;align-items:center!important;gap:18px!important;margin:18px auto 28px!important}
-    body.pc-home-v3 .final-cta--compact .final-cta__mark{width:54px;height:54px;border-radius:14px;background:rgba(74,222,128,.1);display:grid;place-items:center}.final-cta__mark svg{width:35px;fill:none;stroke:#4ade80;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.final-cta--compact h2{font-size:1.35rem!important;margin:3px 0!important}.final-cta--compact p{font-size:.78rem!important;margin:0!important}.final-cta--compact>a{white-space:nowrap}
+    body.pc-home-v3 .final-cta--compact .final-cta__mark{width:54px;height:54px;border-radius:14px;background:rgba(165,198,251,.1);display:grid;place-items:center}.final-cta__mark svg{width:35px;fill:none;stroke:#a5c6fb;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.final-cta--compact h2{font-size:1.35rem!important;margin:3px 0!important}.final-cta--compact p{font-size:.78rem!important;margin:0!important}.final-cta--compact>a{white-space:nowrap}
 
     body.pc-home-v3 .store-grid {
       display: grid !important;
@@ -326,7 +326,7 @@ function installStyles() {
       box-shadow: none !important;
     }
     body.pc-home-v3 .final-cta .cta-stat { display: none !important; }
-    body.pc-home-v3 .final-cta .button--gold { background: var(--green) !important; color: #052e16 !important; box-shadow: none !important; }
+    body.pc-home-v3 .final-cta .button--gold { background: var(--green) !important; color: #142746 !important; box-shadow: none !important; }
 
     body.pc-home-v3 .professional .dashboard-preview { display: none !important; }
     body.pc-home-v3 .professional {

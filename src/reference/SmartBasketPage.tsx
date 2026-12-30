@@ -203,7 +203,7 @@ function exportBasketImage(){
     const ctx=canvas.getContext("2d");
     if(!ctx){setExportMsg("Não foi possível gerar a imagem agora.");return;}
     ctx.fillStyle="#ffffff";ctx.fillRect(0,0,width,height);
-    ctx.fillStyle="#022C20";ctx.fillRect(0,0,width,headerH);
+    ctx.fillStyle="#132643";ctx.fillRect(0,0,width,headerH);
     ctx.fillStyle="#ffffff";ctx.font="bold 24px sans-serif";ctx.fillText("PreçoCerto Feijó",24,36);
     ctx.font="14px sans-serif";
     ctx.fillText(`Cesta Inteligente — ${now.toLocaleDateString("pt-BR")} às ${now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`,24,66);

@@ -21,7 +21,7 @@
 
 .adm-acc__pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--px-line); font-size: 0.74rem; font-weight: 700; color: var(--px-ink); }
 .adm-acc__pill svg { width: 13px; height: 13px; }
-.adm-acc__pill--ok { background: #ecfdf3; border-color: #a6e3bd; color: #146c3a; }
+.adm-acc__pill--ok { background: #f7f9fd; border-color: #c6d7f1; color: #0955d1; }
 .adm-acc__pill--warn { background: #fff8e6; border-color: #f2d48a; color: #7a5300; }
 .adm-acc__pill--bad { background: #fff0ef; border-color: #efc1bd; color: #8f3029; }
 
@@ -35,7 +35,7 @@
 .adm-acc__table .spin { animation: adm-acc-spin 0.9s linear infinite; }
 @keyframes adm-acc-spin { to { transform: rotate(360deg); } }
 
-html[data-theme="dark"] .adm-acc__pill--ok { background: rgba(20, 108, 58, 0.22); border-color: rgba(166, 227, 189, 0.4); color: #a6e3bd; }
+html[data-theme="dark"] .adm-acc__pill--ok { background: rgba(9, 85, 209, 0.22); border-color: rgba(198, 215, 241, 0.4); color: #c6d7f1; }
 html[data-theme="dark"] .adm-acc__pill--warn { background: rgba(122, 83, 0, 0.25); border-color: rgba(242, 212, 138, 0.4); color: #f2d48a; }
 html[data-theme="dark"] .adm-acc__pill--bad { background: rgba(143, 48, 41, 0.25); border-color: rgba(239, 193, 189, 0.4); color: #efc1bd; }
 html[data-theme="dark"] .adm-acc__actions .adm-acc__danger,

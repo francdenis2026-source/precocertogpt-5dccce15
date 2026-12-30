@@ -13,12 +13,12 @@ const RULES: Array<[RegExp, LucideIcon, string]> = [
   [/cerveja|vinho|whisky|vodka|cachaca/, Wine, "#8a5a1f"],
   [/limpeza|sabao|detergente|desinfet|amaciante/, SprayCan, "#2f7fb5"],
   [/bucal|dent|creme dental|escova/, Smile, "#2f8fa8"],
-  [/cabelo|shampoo|condicionador/, Scissors, "#58a78a"],
+  [/cabelo|shampoo|condicionador/, Scissors, "#5c98f8"],
   [/higiene|sabonete|desodorante|absorvente/, ShowerHead, "#3c8fbd"],
   [/perfum|cuidados_pele|pele|cosmet/, Sparkles, "#b0548a"],
   [/acougue|carne|frango|calabresa|linguica|salsicha/, Beef, "#b5452f"],
   [/peixe|pescado/, Fish, "#2f7fa8"],
-  [/hortifruti|fruta|verdura|legume/, Apple, "#3f9a45"],
+  [/hortifruti|fruta|verdura|legume/, Apple, "#3f85f7"],
   [/laticinio|leite|queijo|iogurte/, Milk, "#4d7fb8"],
   [/bebidas_em_po|cafe|achocolat/, Coffee, "#7a4b2a"],
   [/refrigerante|bebida|suco/, CupSoda, "#d0592b"],
@@ -29,7 +29,7 @@ const RULES: Array<[RegExp, LucideIcon, string]> = [
   [/pronto|sopa/, Soup, "#c0662f"],
   [/congelado|sorvete/, Snowflake, "#3a8fc0"],
   [/infantil|bebe|fralda/, Baby, "#d07aa0"],
-  [/medicamento|farmacia|suplemento/, Pill, "#2f9a7a"],
+  [/medicamento|farmacia|suplemento/, Pill, "#4187f7"],
   [/papelaria/, PenLine, "#5a6bb5"],
   [/pet|racao/, PawPrint, "#8a6a3f"],
   [/condimento|tempero|molho|oleo/, Droplets, "#b58a1f"],
@@ -40,7 +40,7 @@ export function categoryVisual(category?: string | null, name?: string | null) {
   const hay = norm(`${category || ""} ${name || ""}`);
   const cat = norm(category || "");
   const rule = RULES.find(([re]) => re.test(cat)) ?? RULES.find(([re]) => re.test(hay));
-  return { Icon: rule?.[1] ?? Package, color: rule?.[2] ?? "#609481" };
+  return { Icon: rule?.[1] ?? Package, color: rule?.[2] ?? "#5b8ad6" };
 }
 
 export function CategoryPlaceholder({ category, name, className = "", showLabel = true }: { category?: string | null; name?: string | null; className?: string; showLabel?: boolean }) {

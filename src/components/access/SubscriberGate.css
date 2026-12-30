@@ -112,7 +112,7 @@
 .pc-sub-gate__whatsapp-link {
   display: flex; align-items: center; justify-content: center; gap: 7px;
   min-height: 40px; margin-bottom: 16px; border-radius: 999px;
-  color: #128c4a; font-size: 0.8rem; font-weight: 700; text-decoration: none;
+  color: #2374f6; font-size: 0.8rem; font-weight: 700; text-decoration: none;
 }
 .pc-sub-gate__whatsapp-link svg { width: 15px; height: 15px; }
 .pc-sub-gate__whatsapp-link:hover { text-decoration: underline; }
@@ -152,7 +152,7 @@
 .pc-sub-gate__redeem-row button:disabled { opacity: 0.6; cursor: default; }
 .pc-sub-gate__redeem-row button .spin { width: 16px; height: 16px; animation: pc-sub-gate-spin 0.9s linear infinite; }
 .pc-sub-gate__msg { margin: 8px 0 0; font-size: 0.78rem; font-weight: 600; color: #dc2626; }
-.pc-sub-gate__msg--ok { color: #16a34a; }
+.pc-sub-gate__msg--ok { color: #498cf7; }
 
 .pc-sub-gate__actions { display: flex; gap: 8px; }
 .pc-sub-gate__cta,

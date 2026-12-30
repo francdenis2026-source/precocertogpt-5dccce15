@@ -1,7 +1,7 @@
 /* Revisão responsiva: regras limitadas ao chrome e às famílias públicas.
    Preserva cores de lojas, componentes administrativos e regras comerciais. */
-:root { --review-brand: #087843; --review-radius: 18px; }
-html[data-theme="dark"] { --review-brand: #73e3a6; }
+:root { --review-brand: #0a5ee7; --review-radius: 18px; }
+html[data-theme="dark"] { --review-brand: #b3cffc; }
 :where(a, button, input, select, textarea):focus-visible {
   outline: 3px solid var(--review-brand); outline-offset: 3px;
 }
@@ -23,15 +23,15 @@ html { scroll-padding-top: 88px; }
    não um número inventado) mas nunca aparecia. */
 
 /* Hero: uma busca principal, fotografia em enquadramento próprio e dados reais. */
-.pcx-home .pcx-hero { min-height: 480px; padding-block: 36px; background: #073b2b; border: 0; }
-.pcx-home .pcx-hero::before { background: linear-gradient(120deg, #073b2b, #0c513b); }
+.pcx-home .pcx-hero { min-height: 480px; padding-block: 36px; background: #1a335b; border: 0; }
+.pcx-home .pcx-hero::before { background: linear-gradient(120deg, #1a335b, #15448f); }
 .pcx-home .pcx-hero__inner { width: min(1400px, 100%); grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr); gap: 48px; align-items: center; }
 .pcx-home .pcx-hero h1 { max-width: 18ch; font-size: clamp(36px, 3.9vw, 52px); line-height: 1.08; letter-spacing: -.035em; text-shadow: none; }
-.pcx-home .pcx-hero h1 strong { color: #94edb8; font-weight: 750; }
+.pcx-home .pcx-hero h1 strong { color: #c7dcfd; font-weight: 750; }
 .pcx-home .pcx-hero h1 strong::after { display: none; }
 .pcx-home .pcx-hero__lead { margin: 18px 0 24px; font-size: 16px; max-width: 45ch; }
 .pcx-home .pcx-hero__visual { display: flex; align-items: flex-end; align-self: stretch; width: 100%; max-width: none; min-height: 420px; padding: 16px; border-radius: 24px; background: var(--pcx-hero-photo) 69% center / cover; }
-.pcx-home .pcx-hero__panel { width: 100%; padding: 14px; background: #fff; box-shadow: 0 8px 30px #00241826; border-radius: 16px; }
+.pcx-home .pcx-hero__panel { width: 100%; padding: 14px; background: #fff; box-shadow: 0 8px 30px #101e3626; border-radius: 16px; }
 .pcx-home .pcx-hero__panel::before { display: none; }
 .pcx-home .pcx-hero__panel li { padding: 8px; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; }
 .pcx-home .pcx-hero__panel-thumb { width: 34px; height: 34px; grid-row: 1; }
@@ -50,7 +50,7 @@ html { scroll-padding-top: 88px; }
 .pcx-home .pcx-hero__suggestions a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; font-size: 12px; border-radius: 8px; }
 .pcx-home .pcx-hero .pc26-hero-search { border-radius: 14px !important; box-shadow: 0 6px 24px #001a2526 !important; }
 .pcx-home .pcx-hero .pc26-hero-search input { font-size: 16px !important; }
-.pcx-home .pcx-hero .pc26-live-search__submit { background: #087843 !important; color: #fff !important; min-width: 44px; min-height: 44px; justify-content: center; }
+.pcx-home .pcx-hero .pc26-live-search__submit { background: #0a5ee7 !important; color: #fff !important; min-width: 44px; min-height: 44px; justify-content: center; }
 .pcx-home .pcx-hero .pc26-live-search__submit svg { display: block !important; width: 18px !important; height: 18px !important; color: #fff !important; flex-shrink: 0; }
 .pcx-home .pcx-trustbar__inner { padding-block: 16px; }
 .pcx-home .pcx-section { padding-block: clamp(28px, 4vw, 52px); }
@@ -62,7 +62,7 @@ html { scroll-padding-top: 88px; }
 .pc-recovery { min-height: 80dvh; max-width: 600px; margin: auto; padding: 64px 24px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 18px; color: var(--px-ink); }
 .pc-recovery h1 { font-size: clamp(28px, 5vw, 40px); margin: 0; }
 .pc-recovery p { color: var(--px-muted); line-height: 1.6; }
-.pc-recovery button, .pc-retry-button, .pc-catalog-notice button { min-height: 44px; padding: 10px 18px; border: 0; border-radius: 10px; background: #087843; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+.pc-recovery button, .pc-retry-button, .pc-catalog-notice button { min-height: 44px; padding: 10px 18px; border: 0; border-radius: 10px; background: #0a5ee7; color: white; font: inherit; font-weight: 700; cursor: pointer; }
 .pc-catalog-notice { width: min(1400px, calc(100% - 32px)); margin: 16px auto; padding: 20px; background: var(--px-surface); border: 1px solid var(--px-line); border-radius: 14px; }
 .pc-catalog-notice p { margin: 0 0 12px; }
 /* A trava de altura única (sem rolagem) da tela de login vive em
@@ -90,14 +90,14 @@ html { scroll-padding-top: 88px; }
 .pharmacy-directory-page .pc26-sector-hero { min-height: 220px; border-radius: 20px; padding: 32px; }
 .pharmacy-directory-page .pharmacy-directory__hero-copy { padding: 0; }
 .pharmacy-directory-page .pharmacy-directory__hero h1 { font-size: clamp(32px, 4vw, 46px); line-height: 1.12; }
-.pharmacy-directory-page .pharmacy-establishment { border-radius: 16px; box-shadow: 0 3px 16px #14281e06; }
+.pharmacy-directory-page .pharmacy-establishment { border-radius: 16px; box-shadow: 0 3px 16px #21242a06; }
 .pharmacy-directory-page .pharmacy-establishment__identity h2 { overflow-wrap: anywhere; }
-.pharmacy-directory-page .pharmacy-establishment__action { background: #0b6e4f; color: #fff; min-height: 44px; }
+.pharmacy-directory-page .pharmacy-establishment__action { background: #0957d6; color: #fff; min-height: 44px; }
 .pharmacy-directory-page .pharmacy-footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .pharmacy-directory-page .pharmacy-footer nav a { min-height: 44px; display: inline-flex; align-items: center; }
 .pharmacy-directory-page .pharmacy-footer p,
 .pharmacy-directory-page .pharmacy-footer > small,
-.pharmacy-directory-page .pharmacy-footer__brand > span { color: #c4d9cf !important; font-size: 12px; line-height: 1.6; }
+.pharmacy-directory-page .pharmacy-footer__brand > span { color: #d0d5dc !important; font-size: 12px; line-height: 1.6; }
 .ref-footer .ref-shell { width: min(1400px, calc(100% - 40px)) !important; margin-inline: auto; }
 
 /* Layout do formulário de colaboração: ver src/reference/CollaborationPage.css
@@ -347,7 +347,7 @@ footer.ref-footer .ref-footer__legal svg { width: 12px !important; height: 12px 
   position: absolute;
   inset: -1px;
   z-index: -1;
-  border: 1px solid color-mix(in srgb, var(--ra, #237454) 42%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ra, #095de4) 42%, transparent);
   border-radius: inherit;
   opacity: 0;
   pointer-events: none;
@@ -365,8 +365,8 @@ footer.ref-footer .ref-footer__legal svg { width: 12px !important; height: 12px 
   70%, 100% { opacity: 0; transform: scale(1.07); }
 }
 @keyframes pc-radio-control {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ra, #237454) 0%, transparent); }
-  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--ra, #237454) 16%, transparent); }
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ra, #095de4) 0%, transparent); }
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--ra, #095de4) 16%, transparent); }
 }
 @keyframes pc-radio-eq {
   from { transform: scaleY(.35); opacity: .56; }
@@ -432,22 +432,22 @@ footer.ref-footer .ref-footer__legal svg { width: 12px !important; height: 12px 
   }
   .pcx-home .pcx-hero::before {
     background-image: linear-gradient(105deg,
-      rgba(3, 35, 26, .90) 0%,
-      rgba(5, 55, 39, .76) 42%,
-      rgba(5, 55, 39, .28) 100%) !important;
+      rgba(27, 30, 35, .90) 0%,
+      rgba(24, 47, 84, .76) 42%,
+      rgba(24, 47, 84, .28) 100%) !important;
   }
   .pcx-home .pcx-hero::after {
     display: block !important;
-    background: linear-gradient(180deg, rgba(2, 20, 15, .15), transparent 28%, rgba(2, 24, 17, .35) 100%) !important;
+    background: linear-gradient(180deg, rgba(15, 17, 19, .15), transparent 28%, rgba(18, 20, 23, .35) 100%) !important;
     pointer-events: none;
   }
   .pcx-home .pcx-hero h1 {
     color: #fff !important;
-    text-shadow: 0 2px 18px rgba(0, 24, 16, .28);
+    text-shadow: 0 2px 18px rgba(18, 20, 23, .28);
   }
-  .pcx-home .pcx-hero h1 strong { color: #c5f5d7 !important; }
-  .pcx-home .pcx-hero__lead { color: rgba(247, 255, 250, .9) !important; text-shadow: 0 1px 10px rgba(0, 24, 16, .22); }
-  .pcx-home .pcx-hero .pc-location__chip { background: rgba(4, 35, 26, .62) !important; border-color: rgba(197, 245, 215, .28) !important; }
+  .pcx-home .pcx-hero h1 strong { color: #e1ebfa !important; }
+  .pcx-home .pcx-hero__lead { color: rgba(252, 253, 254, .9) !important; text-shadow: 0 1px 10px rgba(18, 20, 23, .22); }
+  .pcx-home .pcx-hero .pc-location__chip { background: rgba(27, 30, 35, .62) !important; border-color: rgba(225, 235, 250, .28) !important; }
 }
 
 @media (min-width: 761px) and (max-width: 1080px) {
@@ -475,9 +475,9 @@ footer.ref-footer .ref-footer__legal svg { width: 12px !important; height: 12px 
   /* A foto vertical já traz a identidade verde; o véu verde anterior deixava
      a primeira dobra monocromática. Um carvão neutro preserva o contraste e
      deixa a fotografia respirar. */
-  .pcx-home .pcx-hero { padding-block: 28px; min-height: 0; background: #18241f var(--pcx-hero-mobile-photo) 78% 40% / cover no-repeat; }
-  .pcx-home .pcx-hero::before { background: linear-gradient(96deg, rgba(10, 21, 19, .82) 0%, rgba(12, 25, 22, .66) 45%, rgba(12, 22, 20, .20) 100%); }
-  .pcx-home .pcx-hero::after { display: block; background: linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 32%, rgba(7, 14, 13, .30) 100%); pointer-events: none; }
+  .pcx-home .pcx-hero { padding-block: 28px; min-height: 0; background: #1f2226 var(--pcx-hero-mobile-photo) 78% 40% / cover no-repeat; }
+  .pcx-home .pcx-hero::before { background: linear-gradient(96deg, rgba(17, 19, 22, .82) 0%, rgba(21, 23, 26, .66) 45%, rgba(18, 20, 23, .20) 100%); }
+  .pcx-home .pcx-hero::after { display: block; background: linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 32%, rgba(12, 13, 15, .30) 100%); pointer-events: none; }
   .pcx-home .pcx-hero__inner { grid-template-columns: minmax(0, 1fr); padding-inline: 20px; gap: 0; }
   .pcx-home .pcx-hero__visual { display: none; }
   .pcx-home .pcx-hero h1 { font-size: clamp(30px, 7.8vw, 42px); max-width: 19ch; }
@@ -580,7 +580,7 @@ html[data-theme="dark"] .ref-auth__card form input { background: #10141b !import
     place-items: center;
     border-radius: 50%;
     background: #d6ae4e;
-    color: #151b16;
+    color: #181a1c;
     font-size: 11px;
     font-weight: 900;
   }

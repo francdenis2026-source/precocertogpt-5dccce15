@@ -586,8 +586,8 @@ function installFoundationStyles() {
 
     /* Footer principal: High contrast accessibility update */
     .site-footer {
-      background: #081a14 !important;
-      color: #dce9e2 !important;
+      background: #15171a !important;
+      color: #e3e6eb !important;
     }
 
     .site-footer a {
@@ -607,7 +607,7 @@ function installFoundationStyles() {
     }
 
     .site-footer p {
-      color: #dce9e2 !important;
+      color: #e3e6eb !important;
     }
 
     .footer-bottom, .footer-place, .footer-tagline {
