@@ -1,3 +1,4 @@
+import { snapshotPricesVisible } from '../data/catalogSnapshot';
 import { supabase } from './supabase';
 import { loadSessionProfile } from './roles';
 
@@ -8,7 +9,8 @@ const FALLBACK = false;
 export async function loadAllPricesVisible(): Promise<boolean> {
   if (!supabase) return FALLBACK;
   const { data, error } = await supabase.from('platform_settings').select('all_prices_visible').eq('id', 'global').maybeSingle();
-  if (error || !data) return FALLBACK;
+  // Banco fora do ar: vale a última configuração salva pelo administrador.
+  if (error || !data) return (await snapshotPricesVisible()) ?? FALLBACK;
   return Boolean(data.all_prices_visible);
 }
 

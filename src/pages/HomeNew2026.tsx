@@ -239,7 +239,7 @@ export function HomeNew2026() {
       setSyncFailed(false);
       try {
         const value = await fetchSectorCatalog(loadAttempt > 0);
-        if (active) setCatalog(value);
+        if (active) { setCatalog(value); setSyncFailed(Boolean(value.stale)); }
       } catch {
         if (active) setSyncFailed(true);
       } finally {

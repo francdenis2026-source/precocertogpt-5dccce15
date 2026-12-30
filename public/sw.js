@@ -1,4 +1,4 @@
-const CACHE_VERSION = "20261212-hero-compacto-datas-1";
+const CACHE_VERSION = "20261230-catalogo-estatico-1";
 const SHELL_CACHE = `precocerto-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `precocerto-runtime-${CACHE_VERSION}`;
 const DADOS_CACHE = `precocerto-dados-${CACHE_VERSION}`;
@@ -138,6 +138,12 @@ self.addEventListener("fetch", event => {
        Antes o worker desistia de tudo que fosse externo, e por isso não havia
        dado nenhum disponível offline: a casca abria vazia. */
     if (ehCatalogoPublico(url)) event.respondWith(catalogo(request));
+    return;
+  }
+
+  // Cópia estática do catálogo: mesma regra dos dados do banco.
+  if (url.pathname === "/catalogo/catalogo.json") {
+    event.respondWith(catalogo(request));
     return;
   }
 

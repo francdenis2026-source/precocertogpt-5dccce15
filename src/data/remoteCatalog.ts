@@ -1,4 +1,3 @@
-import { supabase } from "../lib/supabase";
 import {
   buildCatalog,
   verifiedDatasetMetrics,
@@ -7,6 +6,7 @@ import {
   type Product,
   type StoreRow,
 } from "./catalog";
+import { loadRawCatalog } from "./catalogSnapshot";
 import { withManualAdditions } from "./manualEstablishments";
 
 /**
@@ -154,26 +154,12 @@ export type CatalogResult = CatalogPayload & { source: CatalogSource; error?: st
 
 const round = (value: number) => Math.round(value * 100) / 100;
 const toNumber = (value: number | string | null) => (value === null ? NaN : Number(value));
-const DATABASE_PAGE_SIZE = 1000;
 const CATALOG_CACHE_TTL_MS = 5 * 60_000; // equilíbrio: não rebaixa a cada navegação, mas preço novo entra em minutos, não em 1h
 const CATALOG_REQUEST_TIMEOUT_MS = 20_000;
 const CATALOG_RETRY_DELAY_MS = 350;
 
 let cachedCatalog: { value: CatalogResult; expiresAt: number } | null = null;
 let pendingCatalog: Promise<CatalogResult> | null = null;
-
-function withTimeout<T>(request: Promise<T>, timeoutMs: number): Promise<T> {
-  return new Promise<T>((resolve, reject) => {
-    const timer = globalThis.setTimeout(() => reject(new Error("A consulta de preços excedeu 5 segundos.")), timeoutMs);
-    request.then(value => {
-      globalThis.clearTimeout(timer);
-      resolve(value);
-    }, error => {
-      globalThis.clearTimeout(timer);
-      reject(error);
-    });
-  });
-}
 
 const wait = (durationMs: number) => new Promise<void>(resolve => globalThis.setTimeout(resolve, durationMs));
 
@@ -317,72 +303,13 @@ const productIdentity = (product: ProductRow) => product.barcode
       `spec:${identitySpecification(product)}`,
     ].join("|");
 
-/**
- * `products`/`prices` já passam de 3-4 mil linhas: paginar uma página de
- * cada vez, esperando cada `await` terminar antes de pedir a próxima,
- * transformava o carregamento inicial da home numa fila de 4-5 requisições
- * sequenciais de ~200-2600ms cada (a home ficava "cinza" por vários
- * segundos até tudo terminar). A primeira página já traz o total de linhas
- * (`count: "exact"`), então as páginas restantes — cujo número já é
- * conhecido de antemão — saem todas de uma vez em paralelo, limitadas pela
- * página mais lenta em vez da soma de todas.
- */
-async function fetchAllRows(
-  table: "establishments" | "products" | "prices",
-  columns: string,
-  orderColumn: string,
-) {
-  const first = await supabase!
-    .from(table)
-    .select(columns, { count: "exact" })
-    .order(orderColumn, { ascending: true })
-    .range(0, DATABASE_PAGE_SIZE - 1);
-
-  if (first.error) return { data: [] as unknown[], error: first.error };
-
-  const rows: unknown[] = [...(first.data ?? [])];
-  const total = first.count ?? rows.length;
-
-  const remainingStarts: number[] = [];
-  for (let from = DATABASE_PAGE_SIZE; from < total; from += DATABASE_PAGE_SIZE) remainingStarts.push(from);
-
-  if (remainingStarts.length) {
-    const pages = await Promise.all(remainingStarts.map(from =>
-      supabase!
-        .from(table)
-        .select(columns)
-        .order(orderColumn, { ascending: true })
-        .range(from, from + DATABASE_PAGE_SIZE - 1),
-    ));
-    for (const page of pages) {
-      if (page.error) return { data: rows, error: page.error };
-      rows.push(...(page.data ?? []));
-    }
-  }
-
-  return { data: rows, error: null };
-}
-
 async function loadCatalog(query = ""): Promise<CatalogResult> {
   const local = buildCatalog(query);
 
-  if (!supabase) {
-    return { ...local, source: "local", error: "Supabase não configurado." };
-  }
-
   try {
-    const [establishments, products, prices] = await Promise.all([
-      fetchAllRows("establishments", "id, name, slug, neighborhood, brand_color, kind, address, logo_url", "id"),
-      fetchAllRows("products", "id, name, brand, category, size, unit, barcode, image_url, created_at", "id"),
-      fetchAllRows("prices", "*", "id"),
-    ]);
+    const raw = await loadRawCatalog(CATALOG_REQUEST_TIMEOUT_MS);
 
-    const failure = establishments.error ?? products.error ?? prices.error;
-    if (failure) {
-      return { ...local, source: "local", error: failure.message };
-    }
-
-    const rawStoreRows = (establishments.data ?? []) as unknown as EstablishmentRow[];
+    const rawStoreRows = raw.establishments as unknown as EstablishmentRow[];
     // Doce Dia é um único estabelecimento (mercado + padaria): cada unidade
     // cadastrada separadamente é unificada num só para não duplicar preços.
     const storeGroupOf = (name?: string | null) => (/doce\s*dia/i.test(name ?? "") ? "doce-dia" : null);
@@ -405,33 +332,16 @@ async function loadCatalog(query = ""): Promise<CatalogResult> {
     const isMislabeledMeat = (product: ProductRow) =>
       normalize(product.name || "").startsWith("carne moida")
       && !/carne|acougue/.test(normalize(product.category || ""));
-    const productRows = ((products.data ?? []) as unknown as ProductRow[]).filter(product =>
+    const productRows = (raw.products as unknown as ProductRow[]).filter(product =>
       normalize(product.name || "") !== "test product" && !isMislabeledMeat(product),
     );
-    const priceRows = ((prices.data ?? []) as unknown as PriceRow[])
+    const priceRows = (raw.prices as unknown as PriceRow[])
       .filter(row => Number.isFinite(toNumber(row.value)))
       .map(row => ({ ...row, establishment_id: canonicalStoreId(row.establishment_id) }));
 
     if (!storeRows.length || !productRows.length || !priceRows.length) {
       return { ...local, source: "local", error: "Banco conectado, porém sem dados de preços." };
     }
-
-    /**
-     * Colunas opcionais de vitrine (cidade, horário, foto, WhatsApp). Só existem
-     * depois de rodar db/sql/fase2_ofertas_lojas_cidades.sql — por isso a
-     * consulta é separada e falha em silêncio quando ainda não foram criadas.
-     */
-    const storeExtras = new Map<string, Partial<EstablishmentRow>>();
-    try {
-      const { data: extraRows } = await supabase!
-        .from("establishments")
-        .select("id, city, opening_hours, storefront_image_url, whatsapp")
-        .limit(2000);
-      for (const row of (extraRows ?? []) as EstablishmentRow[]) storeExtras.set(String(row.id), row);
-    } catch {
-      /* colunas ainda não criadas: as páginas seguem com os dados básicos */
-    }
-
 
     const q = normalizeCatalogTerm(query);
     const storesById = new Map(storeRows.map(store => [String(store.id), store]));
@@ -577,7 +487,6 @@ async function loadCatalog(query = ""): Promise<CatalogResult> {
 
     const stores: StoreRow[] = storeRows
       .map(store => {
-        const extra = storeExtras.get(String(store.id));
         const slug = storeSlugById.get(String(store.id)) || String(store.id);
         return {
           id: store.id,
@@ -588,11 +497,11 @@ async function loadCatalog(query = ""): Promise<CatalogResult> {
           kind: store.kind ?? undefined,
           address: formatStoreAddress(store.address),
           logoUrl: store.logo_url ?? undefined,
-          city: storeCityFrom(store.address) ?? extra?.city ?? undefined,
+          city: storeCityFrom(store.address) ?? store.city ?? undefined,
 
-          openingHours: extra?.opening_hours ?? undefined,
-          photoUrl: extra?.storefront_image_url ?? undefined,
-          whatsapp: extra?.whatsapp ?? undefined,
+          openingHours: store.opening_hours ?? undefined,
+          photoUrl: store.storefront_image_url ?? undefined,
+          whatsapp: store.whatsapp ?? undefined,
           products: NON_PRICE_CATALOG_COUNTS[slug] ?? (productIdsByStore.get(String(store.id))?.size ?? 0),
         };
       })
@@ -616,6 +525,7 @@ async function loadCatalog(query = ""): Promise<CatalogResult> {
     return {
       ...merged,
       source: "supabase",
+      stale: raw.stale,
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : "Falha ao consultar o banco.";
@@ -625,12 +535,10 @@ async function loadCatalog(query = ""): Promise<CatalogResult> {
 
 async function loadCatalogResilient(query = ""): Promise<CatalogResult> {
   const local = buildCatalog(query);
-  if (!supabase) return { ...local, source: "local", error: "Supabase não configurado." };
-
   let lastError = "Não foi possível atualizar o catálogo agora.";
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
-      const result = await withTimeout(loadCatalog(query), CATALOG_REQUEST_TIMEOUT_MS);
+      const result = await loadCatalog(query);
       if (result.source === "supabase" || !result.error) return result;
       lastError = result.error;
     } catch (error) {

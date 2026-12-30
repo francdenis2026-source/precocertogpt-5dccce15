@@ -75,6 +75,8 @@ export type CatalogPayload = {
   stores: StoreRow[];
   metrics: PlatformMetrics;
   updatedAt: string;
+  /** O banco não respondeu: são os últimos dados salvos, não os de agora. */
+  stale?: boolean;
 };
 
 // Mantidos por compatibilidade com módulos antigos, mas sem contagens/linhas demo.

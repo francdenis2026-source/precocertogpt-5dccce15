@@ -24,7 +24,7 @@
     "video:render": "remotion render src/remotion/index.ts PrecoCertoOfertasVertical out/precocerto-ofertas-vertical.mp4",
     "video:still": "remotion still src/remotion/index.ts PrecoCertoOfertasVertical out/precocerto-ofertas-preview.png --frame=180",
     "predev": "node scripts/generate-sitemap.mjs && node scripts/prepare-editorial-images.mjs",
-    "prebuild": "node scripts/generate-sitemap.mjs && node scripts/prepare-editorial-images.mjs"
+    "prebuild": "node scripts/build-catalog-snapshot.mjs && node scripts/generate-sitemap.mjs && node scripts/prepare-editorial-images.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

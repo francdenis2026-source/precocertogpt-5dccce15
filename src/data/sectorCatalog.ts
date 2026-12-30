@@ -1,3 +1,4 @@
+import { loadedEstablishments } from "./catalogSnapshot";
 import { supabase } from "../lib/supabase";
 import { fetchCatalog, NON_PRICE_CATALOG_COUNTS } from "./remoteCatalog";
 import type { CatalogPayload, Product, StoreRow } from "./catalog";
@@ -203,15 +204,16 @@ const addressCity = (value: RealEstablishmentRow["address"]) => {
  * indisponíveis. O catálogo de preços pode falhar sem apagar a tabela de lojas.
  */
 async function mergeRealEstablishments(catalog: CatalogPayload): Promise<CatalogPayload> {
-  if (!supabase) return withoutDemoEstablishments(catalog);
-
-  const { data, error } = await supabase
-    .from("establishments")
-    .select("id,name,slug,neighborhood,brand_color,kind,address,logo_url,whatsapp,opening_hours")
-    .order("name", { ascending: true })
-    .limit(2000);
-
-  if (error || !data?.length) return withoutDemoEstablishments(catalog);
+  let rows = loadedEstablishments() as RealEstablishmentRow[] | null;
+  if (!rows && supabase) {
+    const { data } = await supabase
+      .from("establishments")
+      .select("id,name,slug,neighborhood,brand_color,kind,address,logo_url,whatsapp,opening_hours")
+      .order("name", { ascending: true })
+      .limit(2000);
+    rows = data as RealEstablishmentRow[] | null;
+  }
+  if (!rows?.length) return withoutDemoEstablishments(catalog);
 
   const productCounts = new Map<string, number>();
   for (const product of catalog.products) {
@@ -220,7 +222,7 @@ async function mergeRealEstablishments(catalog: CatalogPayload): Promise<Catalog
     }
   }
 
-  const realRows = data as RealEstablishmentRow[];
+  const realRows = rows;
   const realIds = new Set(realRows.map(row => String(row.id)));
   const realNames = new Set(realRows.map(row => normalizeName(row.name)));
 
