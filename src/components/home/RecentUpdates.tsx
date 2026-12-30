@@ -101,7 +101,7 @@ const plural = (n: number, one: string, many: string) => `${integer.format(n)} $
 function Variation({ change }: { change: Change }) {
   if (!hasVariation(change)) {
     return (
-      <span className="ph-update__price">
+      <span className="pcs-update__price">
         <b>{money.format(change.value)}</b>
         <small>preço conferido</small>
       </span>
@@ -111,11 +111,11 @@ function Variation({ change }: { change: Change }) {
   const delta = (change.value - previous) / previous;
   const up = delta > 0;
   return (
-    <span className="ph-update__price">
+    <span className="pcs-update__price">
       <b>{money.format(change.value)}</b>
       <small>
         <s>{money.format(previous)}</s>
-        <span className={`ph-update__delta ${up ? "is-up" : "is-down"}`}>
+        <span className={`pcs-update__delta ${up ? "is-up" : "is-down"}`}>
           {up ? <ArrowUpRight aria-hidden="true" /> : <ArrowDownRight aria-hidden="true" />}
           <span className="sr-only">{up ? "subiu" : "baixou"} </span>{percent.format(delta).replace("-", "−")}
         </span>
@@ -129,22 +129,22 @@ export function RecentUpdates({ products, stores }: { products: Product[]; store
   if (!groups.length) return null;
 
   return (
-    <section className="ph-section ph-wrap" aria-labelledby="ph-updates-title">
-      <header className="ph-section__head">
+    <section className="pcs-wrap pcs-section" aria-labelledby="pcs-updates-title">
+      <header>
         <div>
-          <h2 id="ph-updates-title">Últimas atualizações</h2>
+          <h2 id="pcs-updates-title">Últimas atualizações</h2>
           <p>Preços conferidos na última nota de cada loja.</p>
         </div>
       </header>
-      <ul className="ph-updates">
+      <ul className="pcs-updates">
         {groups.map(group => {
           const shown = shownOf(group).slice(0, 3);
           const rest = group.changes.length - shown.length;
           return (
-            <li key={group.key} className="ph-update">
-              <header className="ph-update__head">
-                <span className="ph-update__icon"><Store aria-hidden="true" /></span>
-                <div className="ph-update__who">
+            <li key={group.key} className="pcs-update">
+              <header className="pcs-update__head">
+                <span className="pcs-update__icon"><Store aria-hidden="true" /></span>
+                <div className="pcs-update__who">
                   <strong><StoreNameLink name={readableName(group.store)} slug={group.storeSlug} id={group.storeId} /></strong>
                   <small>
                     {plural(group.changes.length, "preço conferido", "preços conferidos")}
@@ -153,35 +153,35 @@ export function RecentUpdates({ products, stores }: { products: Product[]; store
                 </div>
                 <time dateTime={group.capturedAt}>{dayLabel(group.capturedAt)}</time>
               </header>
-              <ul className="ph-update__items">
+              <ul className="pcs-update__items">
                 {shown.map(change => (
                   <li key={change.productId}>
-                    <span className="ph-update__name">{readableName(change.name)}</span>
+                    <span className="pcs-update__name">{readableName(change.name)}</span>
                     <Variation change={change} />
                   </li>
                 ))}
               </ul>
-              {rest > 0 && <p className="ph-update__more">e mais {plural(rest, "produto", "produtos")} com preço conferido</p>}
+              {rest > 0 && <p className="pcs-update__more">e mais {plural(rest, "produto", "produtos")} com preço conferido</p>}
             </li>
           );
         })}
       </ul>
-      <p className="ph-updates__note">Os outros produtos de cada loja mantêm o último preço registrado.</p>
+      <p className="pcs-updates__note">Os outros produtos de cada loja mantêm o último preço registrado.</p>
     </section>
   );
 }
 
 export function ShareReceiptsBanner() {
   return (
-    <section className="ph-wrap ph-notes-banner" aria-labelledby="ph-notes-title">
-      <div className="ph-notes-banner__copy">
+    <section className="pcs-note" aria-labelledby="pcs-receipts-title">
+      <div>
         <Receipt aria-hidden="true" />
         <div>
-          <h2 id="ph-notes-title">Ajude a manter os preços de Feijó atualizados</h2>
+          <h2 id="pcs-receipts-title">Ajude a manter os preços de Feijó atualizados</h2>
           <p>Compartilhe as notas das suas compras. Cada nota ajuda outras pessoas a economizar.</p>
         </div>
       </div>
-      <Link className="ph-btn ph-btn--primary" to="/colaborar">Enviar minhas notas <ArrowRight aria-hidden="true" /></Link>
+      <Link className="pcs-btn pcs-btn--quiet" to="/colaborar">Enviar minhas notas <ArrowRight aria-hidden="true" /></Link>
     </section>
   );
 }

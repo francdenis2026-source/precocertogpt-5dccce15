@@ -29,9 +29,9 @@ const MEAT_TERMS = new Set([
   "salsicha", "bacon", "costelinha", "toucinho", "calabresa", "peixe", "peixaria", "camarao", "charque", "mocoto", "dobradinha", "figado", "bucho", "rabada",
 ]);
 
-const isMeatCategory = (product: Product) => /acougue|carne|aves/.test(normalizeSearchText(product.category || ""));
+export const isMeatCategory = (product: Product) => /acougue|carne|aves/.test(normalizeSearchText(product.category || ""));
 
-function hasMeatIntent(normalizedQuery: string) {
+export function hasMeatIntent(normalizedQuery: string) {
   return normalizedQuery.split(" ").some(token => MEAT_TERMS.has(token));
 }
 

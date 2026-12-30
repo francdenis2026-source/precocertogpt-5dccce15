@@ -1,7 +1,9 @@
-import { StoreNameLink } from "../components/catalog/StoreNameLink";
+import { shopSearch } from "../lib/shopSearch";
+import { ProductCard } from "../shop/ProductCard";
+import { useIsGuest } from "../shop/useIsGuest";
 import { useEffect, useState, type CSSProperties } from "react";
 import { CatalogViewToggle, useCatalogView } from "../components/catalog/CatalogViewToggle";
-import { ArrowRight, Search, X, BadgeCheck, BookOpen, BriefcaseBusiness, Croissant, Grid2X2, HeartPulse, LockKeyhole, MapPin, Pill, Plus, Sandwich, Scale, ShieldCheck, ShoppingBasket, Sparkles, Store, UserPlus, type LucideIcon } from "lucide-react";
+import { ArrowRight, Search, X, BadgeCheck, BookOpen, BriefcaseBusiness, Croissant, Grid2X2, HeartPulse, MapPin, Pill, Plus, Sandwich, Scale, ShieldCheck, ShoppingBasket, Sparkles, Store, UserPlus, type LucideIcon } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import type { CatalogPayload } from "../data/catalog";
 import { businessGroups, type BusinessGroupId } from "../data/businessTaxonomy";
@@ -10,13 +12,9 @@ import { getStoreLogoUrl } from "../data/storeLogos";
 import { sectorHeroImage } from "../data/sectorHeroImages";
 import { AppDock, PublicHeader } from "./PublicChrome";
 import { CategoryOffers } from "../components/offers/CategoryOffers";
-import { ProductThumb as CatalogProductThumb } from "../components/catalog/ProductThumb";
-import { useFavorites } from "../features/favorites/FavoritesProvider";
-import { usePriceVisibility } from "../hooks/usePriceVisibility";
 import "./PharmacyDirectory.css";
 import "./CulturalProfiles.css";
-import { CatalogDateTag, priceDateOf } from "../components/catalog/UpdatedTag";
-import { searchProducts, suggestProducts } from "../lib/productSearch";
+import { suggestProducts } from "../lib/productSearch";
 
 const SECTOR_FREE_PREVIEW_LIMIT = 4;
 
@@ -191,17 +189,14 @@ function SectorProductList({ catalog, sector }: { catalog: CatalogPayload | null
   const [catalogView, setCatalogView] = useCatalogView();
   const [query, setQuery] = useState("");
   const location = useLocation();
-  const { userId } = useFavorites();
-  const { allPricesVisible } = usePriceVisibility();
-  const isGuest = !userId && !allPricesVisible;
+  const isGuest = useIsGuest();
   if (!catalog) return null;
   const allProducts = sectorProducts(catalog, sector);
   const term = query.trim();
-  const filtered = term.length >= 2 ? searchProducts(allProducts, term) : allProducts;
+  const filtered = term.length >= 2 ? shopSearch(allProducts, term).items : allProducts;
   const products = filtered.slice(0, term.length >= 2 ? 24 : 12);
   const suggestions = term.length >= 2 ? suggestProducts(allProducts, term, 6) : [];
   if (!allProducts.length) return null;
-  const money = (value: number) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const shownProducts = isGuest ? products.slice(0, SECTOR_FREE_PREVIEW_LIMIT) : products;
   const teaserProducts = isGuest ? products.slice(SECTOR_FREE_PREVIEW_LIMIT) : [];
   const lockedTotal = isGuest ? Math.max(0, allProducts.length - SECTOR_FREE_PREVIEW_LIMIT) : 0;
@@ -233,26 +228,9 @@ function SectorProductList({ catalog, sector }: { catalog: CatalogPayload | null
     {term.length >= 2 && !filtered.length && (
       <p className="sector-search__empty">Nenhum produto de {sector.shortLabel.toLowerCase()} com esse nome. <Link to={`/buscar?q=${encodeURIComponent(term)}`}>Buscar em todas as categorias</Link></p>
     )}
-    <div className="sector-product-list__grid" data-view={catalogView}>
-      {shownProducts.map(product => (
-        <Link key={product.id} className="sector-product-card" to={`/produto/${product.slug || product.id}`}>
-          <span className="sector-product-card__media"><CatalogProductThumb product={product} size="md" /></span>
-          <small>{[product.brand, product.size].filter(Boolean).join(" · ") || sector.shortLabel}</small>
-          <strong>{product.name}</strong>
-          <span className="sector-product-card__store"><Store aria-hidden="true" /> <StoreNameLink name={product.establishment} slug={product.establishmentSlug} id={product.establishmentId} /></span>
-          <span className="sector-product-card__price"><em>Menor preço</em><b>{money(product.minPrice)}</b><CatalogDateTag createdAt={product.createdAt} updatedAt={priceDateOf(product)} category={product.category} /></span>
-        </Link>
-      ))}
-      {teaserProducts.map(product => (
-        <Link key={product.id} className="sector-product-card sector-product-card--teaser" to={signupHref} aria-label={`Crie sua conta para ver o preço de ${product.name}`}>
-          <span className="sector-product-card__media"><CatalogProductThumb product={product} size="md" /></span>
-          <small>{[product.brand, product.size].filter(Boolean).join(" · ") || sector.shortLabel}</small>
-          <strong>{product.name}</strong>
-          <span className="sector-product-card__store"><Store aria-hidden="true" /> <StoreNameLink name={product.establishment} slug={product.establishmentSlug} id={product.establishmentId} /></span>
-          <span className="sector-product-card__price sector-product-card__price--blurred"><em>Menor preço</em><b>{money(product.minPrice)}</b></span>
-          <i className="sector-product-card__lock"><LockKeyhole aria-hidden="true" /></i>
-        </Link>
-      ))}
+    <div className="pcs-grid" data-view={catalogView}>
+      {shownProducts.map(product => <ProductCard key={product.id} product={product} />)}
+      {teaserProducts.map(product => <ProductCard key={product.id} product={product} lockedTo={signupHref} />)}
     </div>
     {isGuest && lockedTotal > 0 && <div className="sector-product-gate"><div className="sector-product-gate__icon"><Sparkles aria-hidden="true" /></div><div className="sector-product-gate__copy"><h3>Veja mais {lockedTotal} {lockedTotal === 1 ? "preço" : "preços"} nesta categoria</h3><p>Visitantes veem uma prévia. Crie uma conta gratuita para comparar 100% dos preços de {sector.shortLabel.toLowerCase()} em Feijó.</p></div><div className="sector-product-gate__actions"><Link className="pc-btn pc-btn--primary" to={signupHref}><UserPlus aria-hidden="true" /> Criar conta grátis</Link><Link className="sector-product-gate__login" to={loginHref}>Já tenho conta</Link></div></div>}
   </section>;

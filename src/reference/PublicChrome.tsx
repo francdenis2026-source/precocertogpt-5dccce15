@@ -12,18 +12,13 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
-  ArrowLeft, BadgeCheck, Building2, Code2, Heart, Home, Info, LayoutDashboard, Mail,
-  MapPin, Menu, MessageCircle, Moon, Search, ShieldCheck, ShoppingBag, ShoppingBasket,
-  SlidersHorizontal, Store, Sun, UserRound, X,
-  ListChecks,
+  ArrowLeft, BadgeCheck, Building2, Code2, Heart, Info, LayoutDashboard, Mail,
+  MapPin, MessageCircle, Moon, Search, ShieldCheck, ShoppingBag, ShoppingBasket,
+  Store, Sun, UserRound, X,
 } from "lucide-react";
-import { OnlinePresence } from "../components/OnlinePresence";
-import { HeaderRadioPlayer } from "../components/PersistentRadio";
 import { prefetchRoute } from "../lib/routePrefetch";
-import { useBodyScrollLock } from "../hooks/useBodyScrollLock";
 import { useSiteTheme } from "../hooks/useSiteTheme";
-import { businessGroups } from "../data/businessTaxonomy";
-import { loadSessionProfile, supabase } from "../lib/roles";
+import { ShopHeader } from "../shop/ShopHeader";
 import "./ReferenceExperience.css";
 import "./CompactViewportPages.css";
 import "./ReferenceResponsive.css";
@@ -150,31 +145,6 @@ function useBasket() {
   return { items, update, count: items.reduce((sum, item) => sum + item.quantity, 0) };
 }
 
-// Só precisa saber se há sessão ou não (o cartão de conta em si — avatar,
-// nome, menu — já é responsabilidade de UserAccountHub, portado para dentro
-// de .ref-header__actions). Um hook local, em vez de importar
-// useCurrentProfile de UserAccountExperience.tsx, evita import circular:
-// aquele arquivo já importa PublicHeader/PublicFooter daqui.
-function useSignedIn() {
-  const [signedIn, setSignedIn] = useState(false);
-  useEffect(() => {
-    let active = true;
-    const refresh = async () => {
-      const profile = await loadSessionProfile();
-      if (active) setSignedIn(Boolean(profile));
-    };
-    void refresh();
-    window.addEventListener("pc:auth-changed", refresh);
-    const subscription = supabase?.auth.onAuthStateChange(() => { window.setTimeout(() => void refresh(), 0); });
-    return () => {
-      active = false;
-      window.removeEventListener("pc:auth-changed", refresh);
-      subscription?.data.subscription.unsubscribe();
-    };
-  }, []);
-  return signedIn;
-}
-
 export function ThemeButton() {
   const { theme, toggleTheme } = useSiteTheme();
   const dark = theme === "dark";
@@ -186,154 +156,9 @@ export function ThemeButton() {
 
 type PublicSection = "home" | "sectors" | "search" | "basket" | "stores" | "profile";
 
-function sectionFromPath(pathname: string): PublicSection | undefined {
-  if (pathname === "/") return "home";
-  if (["/explorar", ...businessGroups.map(group => group.href)].some((path) => pathname === path || pathname.startsWith(`${path}/`))) return "sectors";
-  if (pathname.startsWith("/buscar") || pathname.startsWith("/produto/")) return "search";
-  if (pathname.startsWith("/estabelecimentos") || pathname.startsWith("/estabelecimento/") || pathname.startsWith("/loja/")) return "stores";
-  if (pathname.startsWith("/cesta")) return "basket";
-  if (pathname.startsWith("/favoritos") || pathname.startsWith("/minha-conta")) return "profile";
-  return undefined;
-}
-
-// A barra compacta (só com "Voltar") não recebia nenhum contexto da página:
-// quem caía direto em /buscar, /cesta ou numa loja específica via link
-// compartilhado não tinha nenhuma pista visual de onde estava. Um título
-// padrão por rota cobre todas as páginas de uma vez; páginas com conteúdo
-// dinâmico (como o nome da loja) podem sobrepor via a prop `title`/`logo`.
-function defaultBackBarTitle(pathname: string): string | undefined {
-  if (pathname === "/buscar") return "Buscar produtos";
-  if (pathname === "/explorar") return "Onde comprar";
-  if (pathname === "/estabelecimentos") return "Estabelecimentos";
-  if (pathname.startsWith("/estabelecimento/") || pathname.startsWith("/loja/")) return "Estabelecimento";
-  if (pathname === "/cesta" || pathname === "/cesta-basica") return "Sua cesta";
-  if (pathname === "/cesta-inteligente") return "Cesta inteligente";
-  return undefined;
-}
-
-export function PublicHeader({ current, backOnly = false, title }: { current?: PublicSection; backOnly?: boolean; title?: string; logo?: string }) {
-  const [menu, setMenu] = useState(false);
-  const [scrolled, setScrolled] = useState(() => typeof window !== "undefined" && window.scrollY > 10);
-  const { count } = useBasket();
-  const signedIn = useSignedIn();
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
-  const activeSection = sectionFromPath(pathname) ?? current;
-  const activeProps = (section: PublicSection) => ({
-    className: activeSection === section ? "is-active" : "",
-    "aria-current": activeSection === section ? ("page" as const) : undefined,
-  });
-  const [lastPathname, setLastPathname] = useState(pathname);
-  if (lastPathname !== pathname) {
-    setLastPathname(pathname);
-    setMenu(false);
-  }
-  useEffect(() => {
-    if (!menu) return;
-    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setMenu(false); };
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
-  }, [menu]);
-  useBodyScrollLock(menu);
-  useEffect(() => {
-    document.body.classList.toggle("pc-menu-open", menu);
-    return () => document.body.classList.remove("pc-menu-open");
-  }, [menu]);
-  useEffect(() => {
-    // Um único limiar (scrollY > 10) trocava a classe is-scrolled a cada
-    // pixel de vaivém em torno de 10px — comum ao rolar devagar ou no
-    // "elástico" do bounce/overscroll do mobile — e cada troca muda fundo,
-    // sombra e blur do header instantaneamente. O resultado visível era a
-    // barra "tremendo" e, no instante da troca, o conteúdo por trás ficando
-    // visível por baixo do vidro fosco. Histerese (liga acima de 24px,
-    // desliga só abaixo de 6px) faz a barra assentar num dos dois estados
-    // em vez de alternar a cada pequeno movimento. requestAnimationFrame
-    // garante no máximo uma atualização por frame, já que "scroll" pode
-    // disparar dezenas de vezes durante uma rolagem com inércia.
-    let ticking = false;
-    let isScrolled = window.scrollY > 10;
-    const syncScrolledState = () => {
-      ticking = false;
-      const y = window.scrollY;
-      const next = isScrolled ? y > 6 : y > 24;
-      if (next !== isScrolled) {
-        isScrolled = next;
-        setScrolled(next);
-      }
-    };
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(syncScrolledState);
-    };
-    syncScrolledState();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  if (backOnly) {
-    const barTitle = title ?? defaultBackBarTitle(pathname);
-    return <header className={`ref-header ref-header--back-only${scrolled ? " is-scrolled" : ""}`} data-glass-header="true">
-    <div className="ref-shell ref-header__inner">
-      <div className="ref-header__back-row">
-        <button className="ref-header__back" type="button" onClick={() => window.history.length > 1 ? navigate(-1) : navigate("/")} aria-label="Voltar para a página anterior">
-          <ArrowLeft aria-hidden="true" />
-          <span>Voltar</span>
-        </button>
-        {barTitle && <div className="ref-header__context">
-          {barTitle && <strong className="ref-header__context-title">{barTitle}</strong>}
-        </div>}
-      </div>
-      <nav className="pc-inner-nav" aria-label="Atalhos do site">
-        <Link to="/explorar" onClick={event => { if (pathname === "/explorar") { event.preventDefault(); document.getElementById("setores")?.scrollIntoView({ behavior: "smooth", block: "start" }); } }}>Categorias</Link><Link to="/buscar">Buscar preços</Link><Link to="/estabelecimentos">Lojas</Link>
-      </nav>
-      <div className="ref-header__actions"><Link className="ref-header__home" to="/" aria-label="Ir para a página inicial"><Home aria-hidden="true" /><span>Início</span></Link>{pathname === "/" && <HeaderRadioPlayer />}<ThemeButton /></div>
-    </div>
-  </header>;
-  }
-  return <header className={`ref-header${scrolled ? " is-scrolled" : ""}`} data-glass-header="true">
-    <div className="ref-shell ref-header__inner">
-      <Link className="ref-header__app-brand" to="/" aria-label="Preço Certo, página inicial"><img src="/preco-certo-mark.svg?v=17" alt="" width="36" height="36"/><span><strong>Preço Certo</strong><small>Feijó, Acre</small></span></Link>
-      <nav className="ref-nav" aria-label="Navegação principal">
-        <Link {...activeProps("home")} to="/">Início</Link>
-        <Link {...activeProps("sectors")} to="/explorar">Onde comprar</Link>
-        <Link {...activeProps("search")} to="/buscar">Buscar</Link>
-        <Link {...activeProps("stores")} to="/estabelecimentos">Estabelecimentos</Link>
-        <Link {...activeProps("basket")} to="/cesta-basica">Lista {count > 0 && <b>{count}</b>}</Link>
-        <Link to="/minha-lista">Minha lista</Link>
-      </nav>
-      <div className="ref-header__utility">
-        <span className="ref-location"><MapPin aria-hidden="true" /><span><small>Você está em</small><strong>Feijó, AC</strong></span></span>
-        {activeSection === "home" && <OnlinePresence />}
-      </div>
-      <div className="ref-header__actions">
-        {pathname === "/" && <HeaderRadioPlayer />}
-        <ThemeButton />
-        <Link className={`ref-favorites-link${activeSection === "profile" ? " is-active" : ""}`} aria-current={activeSection === "profile" ? "page" : undefined} to="/favoritos" aria-label="Favoritos"><Heart /></Link>
-        {!signedIn && <Link className="ref-signin" to="/login">Entrar</Link>}
-        <button type="button" className="ref-menu" aria-label={menu ? "Fechar menu" : "Abrir menu"} aria-expanded={menu} aria-controls="public-mobile-menu" onClick={() => setMenu(value => !value)}>{menu ? <X /> : <Menu />}</button>
-      </div>
-    </div>
-    {menu && <button type="button" className="ref-mobile-menu__scrim" aria-label="Fechar menu" onClick={() => setMenu(false)} />}
-    {menu && <nav id="public-mobile-menu" className="ref-mobile-menu" aria-label="Menu">
-      <div className="ref-mobile-menu__head">
-        <strong>Menu</strong>
-        <button type="button" className="ref-mobile-menu__close" aria-label="Fechar menu" onClick={() => setMenu(false)}><X aria-hidden="true" /></button>
-      </div>
-      {/* .ref-signin some em telas estreitas (vira só o ícone do hamburguer) —
-          sem esta entrada, quem não estava logado ficava sem nenhum jeito de
-          chegar em /login no mobile. */}
-      {!signedIn && <Link to="/login" onClick={() => setMenu(false)}><UserRound aria-hidden="true" /> Entrar ou criar conta</Link>}
-      <Link {...activeProps("sectors")} to="/explorar" onClick={() => setMenu(false)}><SlidersHorizontal aria-hidden="true" /> Onde comprar</Link>
-      <Link {...activeProps("search")} to="/buscar" onClick={() => setMenu(false)}><Search aria-hidden="true" /> Buscar no PreçoCerto</Link>
-      <Link {...activeProps("stores")} to="/estabelecimentos" onClick={() => setMenu(false)}><Store aria-hidden="true" /> Estabelecimentos</Link>
-      <Link {...activeProps("basket")} to="/cesta-basica" onClick={() => setMenu(false)}><ShoppingBasket aria-hidden="true" /> Lista de compras</Link>
-      <Link to="/minha-lista" onClick={() => setMenu(false)}><ListChecks aria-hidden="true" /> Minha lista (comparar preços)</Link>
-      <Link {...activeProps("profile")} to="/favoritos" onClick={() => setMenu(false)}><Heart aria-hidden="true" /> Meus favoritos</Link>
-      <Link to="/lojista" onClick={() => setMenu(false)}><Building2 aria-hidden="true" /> Para negócios</Link>
-      <div className="ref-mobile-menu__radio"><HeaderRadioPlayer /></div>
-      <div className="ref-mobile-menu__footer"><ThemeButton /><span>Alterar tema</span></div>
-    </nav>}
-  </header>;
+/** Cabeçalho das páginas internas: o mesmo do início, com "voltar" quando pedido. */
+export function PublicHeader({ backOnly = false }: { current?: PublicSection; backOnly?: boolean; title?: string; logo?: string }) {
+  return <ShopHeader back={backOnly} />;
 }
 
 /* Rodape unico do site.

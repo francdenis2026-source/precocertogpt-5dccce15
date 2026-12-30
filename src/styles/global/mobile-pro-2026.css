@@ -216,7 +216,7 @@
   :is(.ref-auth, .auth-page, .pc-auth) :is(input, button) { min-height: 52px; }
 
   /* Rodapé compacto, sem ficar atrás do dock */
-  .ref-footer, .pcx-footer, footer { padding-bottom: calc(var(--mp-dock-h) + 20px) !important; }
+  .ref-footer, .pcx-footer { padding-bottom: calc(var(--mp-dock-h) + 20px) !important; }
   .ref-footer__inner { gap: 20px !important; }
 
   /* ---------- Dock: sóbrio, açaí no ativo, verde só economia ---------- */

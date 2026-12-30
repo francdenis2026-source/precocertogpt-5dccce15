@@ -28,7 +28,7 @@ useEffect(()=>{
   return()=>{document.body.style.overflow=previousBodyOverflow;html.style.overflow=previousHtmlOverflow;};
 },[open]);
 return <div className="pc-user-root" ref={rootRef}><button className="pc-user-trigger" type="button" aria-expanded={open} aria-haspopup="menu" aria-label={`Conta de ${profile.name}, abrir menu`} onClick={()=>setOpen(value=>!value)}><span className="pc-user-avatar">{initials(profile.name)}</span><span className="pc-user-trigger__text"><small>{profile.isAdmin?"Admin":"Olá,"}</small><strong>{shortName(profile.name)}</strong></span><ChevronDown /></button>{open&&<><div className="pc-user-backdrop" aria-hidden="true" onClick={()=>setOpen(false)}/><AccountMenu profile={profile} onClose={()=>setOpen(false)}/></>}</div>;}
-const ACCOUNT_DOCK_SELECTORS=".mh26-head-actions,.nx-header__actions,.hp-header__actions,.ref-header__actions,.pdp-topbar nav,.pcx-header__tools,.acc-top-actions";
+const ACCOUNT_DOCK_SELECTORS=".pcs-header__account,.mh26-head-actions,.nx-header__actions,.hp-header__actions,.ref-header__actions,.pdp-topbar nav,.pcx-header__tools,.acc-top-actions";
 export function UserAccountHub(){const{profile}=useCurrentProfile();const[target,setTarget]=useState<Element|null>(null);const location=useLocation();useEffect(()=>{
   if(!profile){setTarget(null);return;}
   // Painéis como o admin montam a própria barra em etapas (perfil, dados,

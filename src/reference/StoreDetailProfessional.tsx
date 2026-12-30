@@ -8,29 +8,26 @@ import servicesHeroPhoto from "../assets/sectors-2026/sector-services-v3.jpg";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useGSAP, gsap, ScrollTrigger } from "../lib/lightMotion";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { AlertTriangle, ArrowRight, BadgeCheck, ChevronLeft, ChevronRight, Clock3, Heart, Home, Info, LockKeyhole, MapPin, MessageCircle, PackageSearch, Search, ShieldCheck, SlidersHorizontal, Sparkles, Store, Tag, UserPlus } from "lucide-react";
+import { AlertTriangle, ArrowRight, BadgeCheck, ChevronLeft, ChevronRight, Clock3, Heart, Home, Info, MapPin, MessageCircle, PackageSearch, Search, ShieldCheck, SlidersHorizontal, Sparkles, Store, UserPlus } from "lucide-react";
 import { fetchCatalog } from "../data/remoteCatalog";
 import type { CatalogPayload, Product } from "../data/catalog";
-import { resolveProductImage } from "../data/productImageResolver";
+import { useIsGuest } from "../shop/useIsGuest";
 import { getStoreLogoUrl } from "../data/storeLogos";
 import { groupForStore } from "../data/businessTaxonomy";
 import { marketplaceSectors } from "./MarketplaceSectors";
-import { MinimalTopBar } from "./PublicChrome";
-import { useFavorites } from "../features/favorites/FavoritesProvider";
+import { AppDock, PublicFooter, PublicHeader } from "./PublicChrome";
+import { shopSearch } from "../lib/shopSearch";
+import { ProductCard } from "../shop/ProductCard";
 import { useStoreFavorites } from "../features/favorites/StoreFavoritesProvider";
-import { PriceChangeBadge, PriceChangeRibbon, StoreUpdateBadge } from "../components/catalog/PriceChangeBadge";
+import { StoreUpdateBadge } from "../components/catalog/PriceChangeBadge";
 import { priceChange, priceKept } from "../lib/priceChange";
 import { buildStoreUpdates, isRecentUpdate } from "../lib/storeUpdates";
-import { usePriceVisibility } from "../hooks/usePriceVisibility";
-import { ProductCardActions } from "../components/catalog/ProductCardActions";
-import { CategoryPlaceholder } from "../components/catalog/CategoryPlaceholder";
 import { CatalogViewToggle, useCatalogView } from "../components/catalog/CatalogViewToggle";
-import { formatProductSpec, humanizeCategory, properCaseIfShouting, whatsappHref } from "./storeDisplayFormat";
+import { humanizeCategory, properCaseIfShouting, whatsappHref } from "./storeDisplayFormat";
 import { categoryKey, dedupeCategories, formatCategoryLabel } from "../lib/categoryLabels";
 import "./StoreDetailProfessional.css";
 import "./StoreExperienceAcai2026.css";
 import "./StoreSectorHero.css";
-import { CatalogDateTag } from "../components/catalog/UpdatedTag";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -109,21 +106,12 @@ function cleanBrand(value?: string | null) {
   return brand;
 }
 
-function ProductImage({ product }: { product: Product }) {
-  const source = resolveProductImage(product);
-  const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [source]);
-  if (source && !failed) return <img src={source} alt={product.name} width="200" height="160" loading="lazy" onError={() => setFailed(true)} />;
-  return <span className="store-pro-fallback"><CategoryPlaceholder category={product.category} name={product.name} /></span>;
-}
 
 export function StoreDetailProfessional() {
   const { identifier = "" } = useParams();
   const location = useLocation();
-  const { userId } = useFavorites();
   const { isStoreFavorite, toggleStoreFavorite } = useStoreFavorites();
-  const { allPricesVisible } = usePriceVisibility();
-  const isGuest = !userId && !allPricesVisible;
+  const isGuest = useIsGuest();
   const [catalog, setCatalog] = useState<CatalogPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
@@ -252,12 +240,9 @@ export function StoreDetailProfessional() {
   }, [location.search, categories]);
 
   const filteredProducts = useMemo(() => {
-    const term = normalize(query);
-    const filtered = allProducts.filter(product => {
-      const matchesCategory = category === "Todos" || categoryKey(product.category) === categoryKey(category);
-      const matchesQuery = !term || normalize(`${product.name} ${product.brand || ""} ${product.category || ""} ${product.size || ""}`).includes(term);
-      return matchesCategory && matchesQuery;
-    });
+    // Mesma busca do cabeçalho: entende acento, medida e erro de digitação.
+    const found = query.trim() ? shopSearch(allProducts, query).items : allProducts;
+    const filtered = found.filter(product => category === "Todos" || categoryKey(product.category) === categoryKey(category));
     return [...filtered].sort((a, b) => {
       if (sort === "price-asc") return a.minPrice - b.minPrice || a.name.localeCompare(b.name, "pt-BR");
       if (sort === "price-desc") return b.minPrice - a.minPrice || a.name.localeCompare(b.name, "pt-BR");
@@ -299,7 +284,7 @@ export function StoreDetailProfessional() {
     </main>
   );
   if (!store || !catalog) return <div className="ref-page store-pro-page pc-noheader-page">
-    <MinimalTopBar variant="light" />
+    <PublicHeader backOnly />
     <main className="store-pro-state">
       <Store aria-hidden="true" />
       <h1>Estabelecimento não encontrado</h1>
@@ -334,7 +319,7 @@ export function StoreDetailProfessional() {
   const displayName = properCaseIfShouting(store.name);
 
   return <div className={`ref-page store-pro-page pc-noheader-page${isBonsAmigos ? " store-pro-page--bons-amigos" : ""}`} ref={pageRef}>
-    <MinimalTopBar variant="light" />
+    <PublicHeader backOnly />
     <main id="conteudo-principal" className="store-pro-shell">
       {/* A linha de topo com o endereço só existe quando não há um endereço
           cadastrado: quando há, o card "Endereço" logo abaixo já mostra o
@@ -440,33 +425,9 @@ export function StoreDetailProfessional() {
           <CatalogViewToggle value={catalogView} onChange={setCatalogView} className="store-pro-view" />
         </div>
 
-        {visibleProducts.length ? <div className="ref-product-grid store-pro-grid" data-view={catalogView}>
-          {shownProducts.map(product => {
-            const brandKnown = cleanBrand(product.brand) !== "Marca não informada";
-            const change = priceChange(product.minPrice, product.previousPrice, product.capturedAt);
-            return <Link key={product.id} to={`/produto/${product.slug || product.id}?oferta=${encodeURIComponent(String(store.id))}`} className={change ? `has-price-${change.dir}` : undefined}>
-          <div className="store-pro-product-image"><ProductImage product={product} /><PriceChangeRibbon current={product.minPrice} previous={product.previousPrice} capturedAt={product.capturedAt} /><ProductCardActions product={product} className="pca-row--overlay-left" showFavorite={false} showCart={false} /></div>
-          <small className="store-pro-category">{humanizeCategory(product.category)}</small>
-          <strong>{properCaseIfShouting(product.name)}</strong>
-          {/* Sempre ocupa a linha (mesmo sem marca conhecida) para as fileiras
-              do grid manterem a mesma altura; sem marca, a linha fica vazia
-              em vez de anunciar a ausência dela. */}
-          <span className={`store-pro-brand${brandKnown ? "" : " store-pro-brand--empty"}`} aria-hidden={brandKnown ? undefined : true}>{brandKnown && <><Tag aria-hidden="true"/><b>Marca</b> {cleanBrand(product.brand)}</>}</span>
-          <span className="store-pro-spec">{formatProductSpec(product.size, product.unit)}</span>
-          <footer><em>Preço aqui</em><b>{brl.format(product.minPrice)}</b><PriceChangeBadge current={product.minPrice} previous={product.previousPrice} capturedAt={product.capturedAt} promo={product.promo} /><CatalogDateTag createdAt={product.createdAt} updatedAt={product.capturedAt} category={product.category} className="store-pro-upd" /></footer>
-        </Link>;
-          })}
-          {teaserProducts.map(product => {
-            const brandKnown = cleanBrand(product.brand) !== "Marca não informada";
-            return <Link key={product.id} to={signupHref} className="store-pro-product--teaser" aria-label={`Crie sua conta para ver o preço de ${product.name}`}>
-          <div className="store-pro-product-image"><ProductImage product={product} /></div>
-          <small className="store-pro-category">{humanizeCategory(product.category)}</small>
-          <strong>{properCaseIfShouting(product.name)}</strong>
-          <span className={`store-pro-brand${brandKnown ? "" : " store-pro-brand--empty"}`} aria-hidden={brandKnown ? undefined : true}>{brandKnown && <><Tag aria-hidden="true"/><b>Marca</b> {cleanBrand(product.brand)}</>}</span>
-          <footer className="store-pro-product__blur"><em>Preço aqui</em><b>{brl.format(product.minPrice)}</b></footer>
-          <i className="store-pro-product__lock"><LockKeyhole aria-hidden="true"/></i>
-        </Link>;
-          })}
+        {visibleProducts.length ? <div className="pcs-grid" data-view={catalogView}>
+          {shownProducts.map((product, index) => <ProductCard key={product.id} product={product} atStore={store.id} eager={index < 6} />)}
+          {teaserProducts.map(product => <ProductCard key={product.id} product={product} atStore={store.id} lockedTo={signupHref} />)}
         </div> : <div className="store-pro-empty"><PackageSearch /><h3>Nenhum produto encontrado</h3><p>Tente outro nome ou remova algum filtro.</p><button type="button" className="pc-btn pc-btn--ghost" onClick={() => { setQuery(""); setCategory("Todos"); }}>Limpar filtros</button></div>}
 
         {isGuest && lockedTotal > 0 ? <div className="store-pro-gate"><div className="store-pro-gate__icon"><Sparkles aria-hidden="true" /></div><div className="store-pro-gate__copy"><h3>Veja os outros {lockedTotal} {lockedTotal === 1 ? "produto" : "produtos"} deste catálogo</h3><p>Visitantes veem uma prévia. Crie uma conta gratuita para comparar 100% dos preços deste e de outros estabelecimentos de Feijó.</p></div><div className="store-pro-gate__actions"><Link className="pc-btn pc-btn--primary" to={signupHref}><UserPlus aria-hidden="true" /> Criar conta grátis</Link><Link className="store-pro-gate__login" to={loginHref}>Já tenho conta</Link></div></div> : pageCount > 1 && <nav className="store-pro-pagination" aria-label="Paginação do catálogo">
@@ -482,6 +443,7 @@ export function StoreDetailProfessional() {
           : <a className="pc-btn pc-btn--ghost" href={mapsHref} target="_blank" rel="noreferrer">Ver no mapa <ArrowRight aria-hidden="true" /></a>}
       </aside>
     </main>
-    <footer className="store-pro-legal">© {new Date().getFullYear()} PreçoCerto · Feijó, Acre</footer>
+    <PublicFooter />
+    <AppDock current="stores" />
   </div>;
 }

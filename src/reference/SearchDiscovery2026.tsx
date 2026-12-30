@@ -1,43 +1,36 @@
-/* The catalog-derived filter guards intentionally reconcile dependent controls after data changes. */
-/* eslint-disable react-hooks/set-state-in-effect */
-import { FormEvent, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent, useEffect, useMemo, useRef, useState } from "react";
-import { useGSAP, gsap, ScrollTrigger } from "../lib/lightMotion";
-import { ArrowRight, BadgeCheck, Building2, Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, ExternalLink, Heart, LockKeyhole, MapPin, PackageSearch, RotateCcw, Search, ShoppingBasket, ShoppingCart, Sparkles, SlidersHorizontal, Store, TrendingDown, UserPlus, X } from "lucide-react";
+import {ProductPhoto} from "../shop/ProductPhoto";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ArrowRight, BadgeCheck, Building2, Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, ExternalLink, Heart, LockKeyhole, MapPin, PackageSearch, RotateCcw, Search, ShoppingBasket, ShoppingCart, SlidersHorizontal, Store, TrendingDown, X } from "lucide-react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import type { CatalogPayload, Product, StoreRow } from "../data/catalog";
-import { fetchSectorCatalog, productHasSectorOffer, sectorStores } from "../data/sectorCatalog";
+import { productRecency } from "../data/featuredRotation";
+import { fetchSectorCatalog, getCachedSectorCatalog, productHasSectorOffer, sectorStores } from "../data/sectorCatalog";
 import { getMarketplaceSector, marketplaceSectors, type MarketplaceSectorId } from "./MarketplaceSectors";
-import { resolveProductImage } from "../data/productImageResolver";
 import { AppDock, PublicFooter, PublicHeader } from "./PublicChrome";
-import { dedupeEquivalentProducts, productSearchScore, sortByRelevanceThenPrice } from "../lib/productSearch";
+import { readableName } from "../lib/displayName";
+import { dedupeEquivalentProducts } from "../lib/productSearch";
+import { searchStores, shopSearch } from "../lib/shopSearch";
+import { ProductCard, ProductCardSkeleton } from "../shop/ProductCard";
+import { useIsGuest } from "../shop/useIsGuest";
 import { useFavorites } from "../features/favorites/FavoritesProvider";
-import { usePriceVisibility } from "../hooks/usePriceVisibility";
 import { addToBasketWithAuthGuard } from "../lib/basket";
 import { useProductOnlineSales } from "../lib/onlineSalesAvailability";
-import { ProductThumb as CatalogProductThumb } from "../components/catalog/ProductThumb";
-import { ProductCardActions } from "../components/catalog/ProductCardActions";
 import { CatalogViewToggle, useCatalogView } from "../components/catalog/CatalogViewToggle";
 import { trackSearch } from "../lib/analytics";
 import { categoryKey, dedupeCategories, formatCategoryLabel } from "../lib/categoryLabels";
 import "./SearchDiscovery2026.css";
-import "./CompactViewportPages.css";
-import { CatalogDateTag, priceDateOf } from "../components/catalog/UpdatedTag";
-import { priceChange } from "../lib/priceChange";
-import { PriceChangeBadge } from "../components/catalog/PriceChangeBadge";
-import { StoreNameLink } from "../components/catalog/StoreNameLink";
-
-gsap.registerPlugin(ScrollTrigger);
+import "../shop/results.css";
+import { CatalogDateTag } from "../components/catalog/UpdatedTag";
 
 const FREE_PREVIEW_LIMIT=4;
-const PAGE_SIZE=20;
+const PAGE_SIZE=24;
 const brl=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
 const intBr=new Intl.NumberFormat("pt-BR");
 const normalize=(value:string)=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR").trim();
-type SortMode="relevance"|"lowest"|"highest"|"name"|"stores";
+type SortMode="relevance"|"recent"|"lowest"|"highest"|"name"|"stores";
 function ProductComparisonModal({product,onClose}:{product:Product;onClose:()=>void}){
  const closeRef=useRef<HTMLButtonElement>(null);
  const dialogRef=useRef<HTMLElement>(null);
- const image=resolveProductImage(product);
  const offers=(product.offers?.length?product.offers:[{establishmentId:product.establishmentId,establishmentSlug:product.establishmentSlug,establishment:product.establishment,neighborhood:product.neighborhood,storeColor:product.storeColor,value:product.minPrice,capturedAt:product.capturedAt}]).slice().sort((a,b)=>a.value-b.value);
  const lowest=offers[0]?.value??product.minPrice;
  const highest=offers.at(-1)?.value??product.maxPrice;
@@ -101,7 +94,7 @@ function ProductComparisonModal({product,onClose}:{product:Product;onClose:()=>v
      <button ref={closeRef} type="button" className="search26-modal__close" onClick={onClose} aria-label="Fechar detalhes do produto"><X aria-hidden="true"/></button>
     </div>
     <div className="search26-modal__hero-main">
-     <div className="search26-modal__hero-media">{image?<img src={image} alt={product.name}/>:<PackageSearch aria-hidden="true"/>}</div>
+     <ProductPhoto product={product} eager/>
      <div className="search26-modal__hero-copy">
       <h2 id="search26-modal-title">{product.name}</h2>
       {descriptor&&<p id="search26-modal-description">{descriptor}</p>}
@@ -138,7 +131,8 @@ function ProductComparisonModal({product,onClose}:{product:Product;onClose:()=>v
 }
 
 const SORT_OPTIONS:{id:SortMode;label:string}[]=[
- {id:"relevance",label:"Relevantes (menor preço)"},
+ {id:"relevance",label:"Relevância"},
+ {id:"recent",label:"Mais recentes"},
  {id:"lowest",label:"Menor preço"},
  {id:"highest",label:"Maior preço"},
  {id:"stores",label:"Mais estabelecimentos"},
@@ -281,110 +275,234 @@ function SearchFiltersModal({
  </div>;
 }
 
+const SORTS:SortMode[]=["relevance","recent","lowest","highest","name","stores"];
+const priceOf=(product:Product)=>product.minPrice>0?product.minPrice:Number.POSITIVE_INFINITY;
+const amount=(value:string)=>{const parsed=Number(value.replace(",","."));return Number.isFinite(parsed)&&parsed>0?parsed:0};
+const byName=(a:Product,b:Product)=>a.name.localeCompare(b.name,"pt-BR");
+
+/**
+ * Página de resultados. O termo e os filtros vivem só na URL: link
+ * compartilhado, "voltar", menu e a busca do cabeçalho mostram sempre a mesma
+ * lista, sem estado paralelo para sair de sincronia.
+ */
 export function SearchDiscovery2026(){
- const pageRef=useRef<HTMLDivElement>(null);
- const location=useLocation();
- const{userId}=useFavorites();
- const{allPricesVisible}=usePriceVisibility();
- const isGuest=!userId&&!allPricesVisible;
- const[params,setParams]=useSearchParams();
- const initialQuery=params.get("q")||"";
- const[catalog,setCatalog]=useState<CatalogPayload|null>(null),[loading,setLoading]=useState(true);
- const[query,setQuery]=useState(initialQuery),[appliedQuery,setAppliedQuery]=useState(initialQuery);
- const[sector,setSector]=useState<MarketplaceSectorId>((getMarketplaceSector(params.get("setor"))?.id||"all") as MarketplaceSectorId);
- const[selectedStores,setSelectedStores]=useState<string[]>(()=>{const raw=params.get("lojas")||params.get("loja");return raw&&raw!=="all"?raw.split(",").filter(Boolean):[]}),[category,setCategory]=useState(params.get("categoria")||"all"),[neighborhood,setNeighborhood]=useState(params.get("bairro")||"all");
- const[minPrice,setMinPrice]=useState(params.get("min")||""),[maxPrice,setMaxPrice]=useState(params.get("max")||"");
- const[sort,setSort]=useState<SortMode>((params.get("ordem") as SortMode)||"relevance"),[filtersOpen,setFiltersOpen]=useState(false),[page,setPage]=useState(1),[selectedProduct,setSelectedProduct]=useState<Product|null>(null);
- const lastProductTrigger=useRef<HTMLElement|null>(null);
- useEffect(()=>{let active=true;void fetchSectorCatalog().then(data=>{if(active)setCatalog(data)}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[]);
- useEffect(()=>{const timer=window.setTimeout(()=>{const next=query.trim();setAppliedQuery(next);setPage(1);setParams(current=>{const updated=new URLSearchParams(current);if(next)updated.set("q",next);else updated.delete("q");return updated},{replace:true})},180);return()=>window.clearTimeout(timer)},[query,setParams]);
- const activeSector=getMarketplaceSector(sector);
- const stores=useMemo(()=>{if(!catalog)return[];if(!activeSector)return[...catalog.stores].filter(s=>(s.products||0)>0).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));return sectorStores(catalog,activeSector).map(item=>item.store)},[catalog,activeSector]);
- const categories=useMemo(()=>{if(!catalog)return[];const source=activeSector?catalog.products.filter(p=>productHasSectorOffer(p,catalog,activeSector)):catalog.products;return dedupeCategories(source.map(p=>p.category))},[catalog,activeSector]);
- const neighborhoods=useMemo(()=>Array.from(new Set(stores.map(s=>s.neighborhood).filter(Boolean))).sort((a,b)=>a.localeCompare(b,"pt-BR")),[stores]);
- const activeFilters=[sector!=="all",selectedStores.length>0,category!=="all",neighborhood!=="all",Boolean(minPrice),Boolean(maxPrice)].filter(Boolean).length;
- const hasRequest=Boolean(appliedQuery.trim())||activeFilters>0;
- const [catalogView,setCatalogView]=useCatalogView();
- const results=useMemo(()=>{if(!catalog||!hasRequest)return[];const min=Number(minPrice.replace(",",".")),max=Number(maxPrice.replace(",","."));const storeIds=selectedStores.length?new Set(selectedStores):null;const rows=catalog.products.map(product=>({product,score:productSearchScore(product,appliedQuery)})).filter(({product,score:rank})=>{if(appliedQuery.trim()&&rank<=0)return false;if(activeSector&&!productHasSectorOffer(product,catalog,activeSector))return false;if(storeIds&&!storeIds.has(String(product.establishmentId))&&!product.offers?.some(o=>storeIds.has(String(o.establishmentId))))return false;if(category!=="all"&&categoryKey(product.category)!==categoryKey(category))return false;if(neighborhood!=="all"&&normalize(product.neighborhood)!==normalize(neighborhood)&&!product.offers?.some(o=>normalize(o.neighborhood)===normalize(neighborhood)))return false;if(Number.isFinite(min)&&min>0&&product.minPrice<min)return false;if(Number.isFinite(max)&&max>0&&product.minPrice>max)return false;return true});rows.sort((a,b)=>sort==="lowest"?a.product.minPrice-b.product.minPrice:sort==="highest"?b.product.minPrice-a.product.minPrice:sort==="name"?a.product.name.localeCompare(b.product.name,"pt-BR"):sort==="stores"?(b.product.storeCount||0)-(a.product.storeCount||0):b.score-a.score||a.product.minPrice-b.product.minPrice);const list=dedupeEquivalentProducts(rows.map(r=>r.product));if(sort==="relevance")return sortByRelevanceThenPrice(list,appliedQuery);const price=(p:Product)=>p.minPrice>0?p.minPrice:Number.POSITIVE_INFINITY;return list.sort((a,b)=>sort==="lowest"?price(a)-price(b):sort==="highest"?b.minPrice-a.minPrice:sort==="name"?a.name.localeCompare(b.name,"pt-BR"):sort==="stores"?(b.storeCount||0)-(a.storeCount||0)||price(a)-price(b):0)},[catalog,hasRequest,appliedQuery,activeSector,selectedStores,category,neighborhood,minPrice,maxPrice,sort]);
- const featuredProducts=useMemo(()=>catalog?.products.slice().sort((a,b)=>(b.storeCount||0)-(a.storeCount||0)||a.minPrice-b.minPrice).slice(0,4)??[],[catalog]);
- useEffect(()=>setPage(1),[appliedQuery,sector,selectedStores,category,neighborhood,minPrice,maxPrice,sort]);
- // Alimenta "produtos mais buscados": um registro por termo aplicado
- // (já debounced acima), independente de o visitante estar logado ou não.
- useEffect(()=>{if(appliedQuery.trim())trackSearch(appliedQuery)},[appliedQuery]);
- // Quando o tipo de comércio muda, a lista de lojas disponíveis encolhe —
- // remove da seleção qualquer loja marcada que não pertença mais a ela.
- // Só troca a referência do array quando algo realmente saiu, pra não
- // disparar o efeito de novo à toa.
- useEffect(()=>{setSelectedStores(current=>{if(!current.length)return current;const valid=new Set(stores.map(s=>String(s.id)));const filtered=current.filter(id=>valid.has(id));return filtered.length===current.length?current:filtered})},[stores]);
- useEffect(()=>{if(!catalog||category==="all")return;const match=categories.find(c=>categoryKey(c)===categoryKey(category));if(!match)setCategory("all");else if(match!==category)setCategory(match)},[catalog,categories,category]);
- const toggleStore=(id:string)=>setSelectedStores(current=>current.includes(id)?current.filter(x=>x!==id):[...current,id]);
- const clearStores=()=>setSelectedStores([]);
- const syncUrl=(nextQuery=appliedQuery)=>{const next:Record<string,string>={};if(nextQuery.trim())next.q=nextQuery.trim();if(sector!=="all")next.setor=sector;if(selectedStores.length)next.lojas=selectedStores.join(",");if(category!=="all")next.categoria=category;if(neighborhood!=="all")next.bairro=neighborhood;if(minPrice)next.min=minPrice;if(maxPrice)next.max=maxPrice;if(sort!=="relevance")next.ordem=sort;setParams(next,{replace:true})};
- const submit=(e:FormEvent)=>{e.preventDefault();const next=query.trim();setAppliedQuery(next);setPage(1);syncUrl(next)};
- const applyFilters=()=>{setAppliedQuery(query.trim());setPage(1);syncUrl(query.trim());setFiltersOpen(false)};
- const reset=()=>{setQuery("");setAppliedQuery("");setSector("all");setSelectedStores([]);setCategory("all");setNeighborhood("all");setMinPrice("");setMaxPrice("");setSort("relevance");setPage(1);setParams({}, {replace:true})};
- // "Limpar tudo" dentro do painel de filtros: diferente de reset() (usado
- // pelo botão "Nova busca"), preserva o texto pesquisado — a pessoa não
- // esperaria que limpar os filtros também apagasse o que ela digitou.
- const clearAllFilters=()=>{setSector("all");setSelectedStores([]);setCategory("all");setNeighborhood("all");setMinPrice("");setMaxPrice("");setSort("relevance");setPage(1)};
- const openProduct=(product:Product,target:HTMLElement)=>{lastProductTrigger.current=target;setSelectedProduct(product)};
- const openProductOnActivate=(product:Product)=>({
-  onClick:(event:MouseEvent<HTMLElement>)=>openProduct(product,event.currentTarget),
-  onKeyDown:(event:ReactKeyboardEvent<HTMLElement>)=>{if(event.target!==event.currentTarget)return;if(event.key==="Enter"||event.key===" "){event.preventDefault();openProduct(product,event.currentTarget)}},
- });
- const closeProduct=()=>{setSelectedProduct(null);window.setTimeout(()=>lastProductTrigger.current?.focus(),0)};
- useGSAP(()=>{
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  gsap.from(".search26-hero > *, .search26-search, .search26-filterbar",{y:16,opacity:0,duration:.55,stagger:.06,ease:"power3.out"});
- },{scope:pageRef});
- return <div className="search26-page" ref={pageRef}><PublicHeader current="search" /><main id="conteudo-principal" className="search26-shell search26-main">
-  <section className="search26-hero">
-   <div className="search26-hero__copy">
-    <span><Search aria-hidden="true"/> Busca inteligente local</span>
-    <h1>Procure só o que você precisa.</h1>
-    <p>Digite um produto, marca ou loja e compare o menor preço em segundos.</p>
-   </div>
-   <figure className="search26-hero__visual">
-    <img src="/sector-heroes/markets-v3.jpg" alt="Corredor de um mercado local com prateleiras de frutas, verduras e grãos" loading="eager" width="1280" height="960"/>
-    <figcaption><BadgeCheck aria-hidden="true"/><strong>{intBr.format(catalog?.metrics.products||0)} produtos</strong><small>disponíveis para consulta</small></figcaption>
-   </figure>
-  </section>
- <form className="search26-search" onSubmit={submit}><Search aria-hidden="true"/><label className="search26-input-label" htmlFor="product-search">Buscar produto, marca ou estabelecimento</label><input id="product-search" name="produto" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Ex.: arroz, café, Mercado X…" autoComplete="off" aria-describedby="search26-live-hint"/>{query&&<button className="search26-clear" type="button" onClick={()=>setQuery("")} aria-label="Limpar busca"><X aria-hidden="true"/></button>}<button className="pc-btn pc-btn--primary" disabled={!query.trim()&&activeFilters===0}>Buscar <ArrowRight/></button><span id="search26-live-hint" className="sr-only">Os resultados são atualizados automaticamente enquanto você digita.</span></form>
- <section className="search26-filterbar"><button type="button" className={filtersOpen||activeFilters?"is-active":""} onClick={()=>setFiltersOpen(v=>!v)}><SlidersHorizontal/>Filtrar busca{activeFilters>0&&<b>{activeFilters}</b>}<ChevronDown/></button>{hasRequest&&<div className="search26-quick"><label><select value={sort} onChange={e=>setSort(e.target.value as SortMode)} aria-label="Ordenar resultados"><option value="relevance">Relevantes (menor preço)</option><option value="lowest">Menor preço</option><option value="highest">Maior preço</option><option value="stores">Mais estabelecimentos</option><option value="name">Nome A-Z</option></select></label></div>}{hasRequest&&<button type="button" className="search26-reset" onClick={reset}><RotateCcw/>Nova busca</button>}</section>
- {filtersOpen&&<SearchFiltersModal
-   stores={stores} sector={sector} setSector={setSector}
-   selectedStores={selectedStores} toggleStore={toggleStore} clearStores={clearStores}
-   category={category} setCategory={setCategory} categories={categories}
-   neighborhood={neighborhood} setNeighborhood={setNeighborhood} neighborhoods={neighborhoods}
-   minPrice={minPrice} setMinPrice={setMinPrice} maxPrice={maxPrice} setMaxPrice={setMaxPrice}
-   sort={sort} setSort={setSort}
-   activeFilters={activeFilters} resultCount={results.length}
-   onApply={applyFilters} onClose={()=>setFiltersOpen(false)} onClearAll={clearAllFilters}
-  />}
- {!hasRequest?<section className="search26-start"><div className="search26-start__intro"><div className="search26-start-icon"><PackageSearch/></div><div><h2>Pesquise ou abra uma comparação.</h2><p>Escolha uma sugestão abaixo ou use os filtros para chegar direto ao que procura.</p></div><div className="search26-suggestions"><button onClick={()=>{setQuery("arroz");setAppliedQuery("arroz")}}>Arroz</button><button onClick={()=>{setQuery("café");setAppliedQuery("café")}}>Café</button><button onClick={()=>setFiltersOpen(true)}>Usar filtros</button></div></div>{featuredProducts.length>0&&<div className="search26-featured"><header><div><h3>Comparações rápidas</h3></div><small>Clique para ver preços e lojas</small></header><div>{featuredProducts.map(product=><div role="button" tabIndex={0} className="search26-featured-card" key={product.id} {...openProductOnActivate(product)}><div className="search26-thumb"><CatalogProductThumb product={product} size="sm" /><ProductCardActions product={product} className="pca-row--overlay pca-row--compact"/></div><span><small>{formatCategoryLabel(product.category)}</small><strong>{product.name}</strong><em>{product.storeCount||product.offers?.length||1} lojas</em></span><b>{brl.format(product.minPrice)}</b><ArrowRight aria-hidden="true"/></div>)}</div></div>}</section>:
- <section className="search26-results"><header><div><h2 aria-live="polite">{loading?"Consultando catálogo…":`${results.length} ${results.length===1?"resultado":"resultados"}`}</h2></div><small>Selecione um produto para comparar preços</small><CatalogViewToggle value={catalogView} onChange={setCatalogView} className="search26-view" /></header>{!loading&&results.length>0?(()=>{
+  const location=useLocation();
+  const isGuest=useIsGuest();
+  const[params,setParams]=useSearchParams();
+  const[catalog,setCatalog]=useState<CatalogPayload|null>(getCachedSectorCatalog);
+  const[loading,setLoading]=useState(!catalog);
+  const[failed,setFailed]=useState(false);
+  const[attempt,setAttempt]=useState(0);
+  const[filtersOpen,setFiltersOpen]=useState(false);
+  const[selectedProduct,setSelectedProduct]=useState<Product|null>(null);
+  const[catalogView,setCatalogView]=useCatalogView();
+  const lastTrigger=useRef<HTMLElement|null>(null);
+  const topRef=useRef<HTMLHeadingElement>(null);
+
+  useEffect(()=>{
+    let active=true;
+    fetchSectorCatalog(attempt>0)
+      .then(data=>{if(active){setCatalog(data);setFailed(false)}})
+      .catch(()=>{if(active)setFailed(true)})
+      .finally(()=>{if(active)setLoading(false)});
+    return()=>{active=false};
+  },[attempt]);
+
+  const term=(params.get("q")??"").trim();
+  const activeSector=getMarketplaceSector(params.get("setor"));
+  const sector=(activeSector?.id??"all") as MarketplaceSectorId;
+  const storesParam=params.get("lojas")??params.get("loja")??"";
+  const neighborhood=params.get("bairro")??"all";
+  const minPrice=params.get("min")??"";
+  const maxPrice=params.get("max")??"";
+  const categoryParam=params.get("categoria")??"all";
+  const sortParam=params.get("ordem") as SortMode|null;
+
+  /** Muda filtros numa única troca de URL; mexer em filtro volta à página 1. */
+  const patch=(changes:Record<string,string>,keepPage=false)=>{
+    const next=new URLSearchParams(params);
+    if(!keepPage)next.delete("pagina");
+    for(const[key,value]of Object.entries(changes)){
+      if(value&&value!=="all")next.set(key,value);else next.delete(key);
+      if(key==="lojas")next.delete("loja");
+    }
+    setParams(next,{replace:true});
+  };
+
+  const stores=useMemo(()=>{
+    if(!catalog)return[];
+    if(!activeSector)return[...catalog.stores].filter(store=>(store.products||0)>0).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
+    return sectorStores(catalog,activeSector).map(item=>item.store);
+  },[catalog,activeSector]);
+  const categories=useMemo(()=>{
+    if(!catalog)return[];
+    const source=activeSector?catalog.products.filter(product=>productHasSectorOffer(product,catalog,activeSector)):catalog.products;
+    return dedupeCategories(source.map(product=>product.category));
+  },[catalog,activeSector]);
+  const neighborhoods=useMemo(()=>Array.from(new Set(stores.map(store=>store.neighborhood).filter(Boolean))).sort((a,b)=>a.localeCompare(b,"pt-BR")),[stores]);
+  const topCategories=useMemo(()=>{
+    const counts=new Map<string,number>();
+    for(const product of catalog?.products??[]){const key=categoryKey(product.category);if(key)counts.set(key,(counts.get(key)??0)+1)}
+    return[...categories].sort((a,b)=>(counts.get(categoryKey(b))??0)-(counts.get(categoryKey(a))??0)).slice(0,14);
+  },[catalog,categories]);
+
+  // Filtro que não existe (link antigo, loja fora do tipo escolhido) é ignorado.
+  const category=categoryParam==="all"?"all":categories.find(item=>categoryKey(item)===categoryKey(categoryParam))??(catalog?"all":categoryParam);
+  const selectedStores=useMemo(()=>{
+    const valid=new Set(stores.map(store=>String(store.id)));
+    return storesParam.split(",").filter(id=>valid.has(id));
+  },[storesParam,stores]);
+
+  const activeFilters=[sector!=="all",selectedStores.length>0,category!=="all",neighborhood!=="all",Boolean(minPrice),Boolean(maxPrice)].filter(Boolean).length;
+  const browsing=!term&&activeFilters===0;
+  const defaultSort:SortMode=browsing?"recent":"relevance";
+  const sort=sortParam&&SORTS.includes(sortParam)?sortParam:defaultSort;
+
+  const base=useMemo(()=>{
+    if(!catalog)return{items:[] as Product[],exact:0,corrected:null as string|null};
+    if(term)return shopSearch(catalog.products,term);
+    const items=dedupeEquivalentProducts(catalog.products);
+    return{items,exact:items.length,corrected:null};
+  },[catalog,term]);
+
+  const{results,exact}=useMemo(()=>{
+    if(!catalog)return{results:[] as Product[],exact:0};
+    const min=amount(minPrice),max=amount(maxPrice);
+    const storeIds=selectedStores.length?new Set(selectedStores):null;
+    const keep=(product:Product)=>{
+      if(activeSector&&!productHasSectorOffer(product,catalog,activeSector))return false;
+      if(storeIds&&!storeIds.has(String(product.establishmentId))&&!product.offers?.some(offer=>storeIds.has(String(offer.establishmentId))))return false;
+      if(category!=="all"&&categoryKey(product.category)!==categoryKey(category))return false;
+      if(neighborhood!=="all"&&normalize(product.neighborhood||"")!==normalize(neighborhood)&&!product.offers?.some(offer=>normalize(offer.neighborhood||"")===normalize(neighborhood)))return false;
+      return!(min&&product.minPrice<min)&&!(max&&product.minPrice>max);
+    };
+    const same=base.items.slice(0,base.exact).filter(keep);
+    const related=base.items.slice(base.exact).filter(keep);
+    const all=[...same,...related];
+    // Do menor para o maior preço, com o produto procurado antes dos parecidos.
+    if(sort==="relevance")return{results:term?all:all.sort((a,b)=>priceOf(a)-priceOf(b)||byName(a,b)),exact:same.length};
+    if(sort==="recent")all.sort((a,b)=>productRecency(b)-productRecency(a)||priceOf(a)-priceOf(b));
+    else if(sort==="lowest")all.sort((a,b)=>priceOf(a)-priceOf(b));
+    else if(sort==="highest")all.sort((a,b)=>b.minPrice-a.minPrice);
+    else if(sort==="name")all.sort(byName);
+    else all.sort((a,b)=>(b.storeCount||0)-(a.storeCount||0)||priceOf(a)-priceOf(b));
+    return{results:all,exact:all.length};
+  },[catalog,base,term,activeSector,selectedStores,category,neighborhood,minPrice,maxPrice,sort]);
+
+  const matchedStores=useMemo(()=>catalog&&term?searchStores(catalog.stores,term,3):[],[catalog,term]);
+
+  // Alimenta "produtos mais buscados": espera a pessoa parar de digitar para
+  // não registrar cada letra como uma busca.
+  useEffect(()=>{
+    if(!term)return;
+    const timer=window.setTimeout(()=>trackSearch(term),900);
+    return()=>window.clearTimeout(timer);
+  },[term]);
+
   const pageCount=Math.max(1,Math.ceil(results.length/PAGE_SIZE));
-  const safePage=Math.min(page,pageCount);
-  const startResult=results.length?(safePage-1)*PAGE_SIZE+1:0;
-  const endResult=Math.min(safePage*PAGE_SIZE,results.length);
-  const visibleResults=results.slice((safePage-1)*PAGE_SIZE,safePage*PAGE_SIZE);
-  const shownResults=isGuest?visibleResults.slice(0,FREE_PREVIEW_LIMIT):visibleResults;
-  const teaserResults=isGuest?visibleResults.slice(FREE_PREVIEW_LIMIT,FREE_PREVIEW_LIMIT+3):[];
+  const page=Math.min(pageCount,Math.max(1,Math.trunc(Number(params.get("pagina")))||1));
+  const start=(page-1)*PAGE_SIZE;
+  const visible=results.slice(start,isGuest?start+FREE_PREVIEW_LIMIT+3:start+PAGE_SIZE);
   const lockedCount=isGuest?Math.max(0,results.length-FREE_PREVIEW_LIMIT):0;
-  const signupHref=`/cadastro?redirect=${encodeURIComponent(`${location.pathname}${location.search}`)}`;
-  return <>
-   <div className="search26-grid" data-view={catalogView}>
-    {shownResults.map(product=>{const change=priceChange(product.minPrice,product.previousPrice,product.capturedAt);return <div role="button" tabIndex={0} className={`search26-card ref-catalog-card${change?` has-price-${change.dir}`:""}`} key={product.id} {...openProductOnActivate(product)} aria-haspopup="dialog"><div className="search26-thumb"><CatalogProductThumb product={product} size="sm" /><ProductCardActions product={product} className="pca-row--overlay pca-row--compact"/></div><div className="search26-copy"><small>{formatCategoryLabel(product.category)} · {product.brand}</small><strong>{product.name}</strong><span><Store/><StoreNameLink name={product.establishment} slug={product.establishmentSlug} id={product.establishmentId} /><em>{product.neighborhood}</em></span></div><div className="search26-price"><small>menor preço</small><strong>{brl.format(product.minPrice)}</strong><em>{product.storeCount||product.offers?.length||1} {(product.storeCount||product.offers?.length||1)===1?"estabelecimento":"estabelecimentos"}</em><PriceChangeBadge current={product.minPrice} previous={product.previousPrice} capturedAt={product.capturedAt} promo={product.promo} /><CatalogDateTag createdAt={product.createdAt} updatedAt={priceDateOf(product)} category={product.category}/></div><ArrowRight/></div>;})}
-    {teaserResults.map(product=><Link to={signupHref} className="search26-card search26-card--teaser" key={product.id} aria-label={`Crie sua conta para ver o preço de ${product.name}`}><div className="search26-thumb"><CatalogProductThumb product={product} size="sm" /></div><div className="search26-copy"><small>{formatCategoryLabel(product.category)} · {product.brand}</small><strong>{product.name}</strong><span><Store/>{product.establishment}<em>{product.neighborhood}</em></span></div><div className="search26-price search26-price--blurred"><small>menor preço</small><strong aria-label="Preço disponível após cadastro">R$ ••,••</strong><em>{product.storeCount||product.offers?.length||1} lojas</em></div><i className="search26-card__lock"><LockKeyhole aria-hidden="true"/></i></Link>)}
-   </div>
-   {lockedCount>0?<div className="search26-gate"><div className="search26-gate__icon"><Sparkles aria-hidden="true"/></div><div className="search26-gate__copy"><h3>Veja os outros {lockedCount} {lockedCount===1?"preço":"preços"} desta busca</h3><p>Visitantes veem uma prévia do catálogo. Crie uma conta gratuita para comparar 100% dos preços e estabelecimentos de Feijó.</p></div><div className="search26-gate__actions"><Link className="pc-btn pc-btn--primary" to={signupHref}><UserPlus aria-hidden="true"/> Criar conta grátis</Link><Link className="search26-gate__login" to={`/login?redirect=${encodeURIComponent(`${location.pathname}${location.search}`)}`}>Já tenho conta</Link></div></div>:pageCount>1&&<nav className="store-pro-pagination" aria-label="Paginação dos resultados">
-    <span>Mostrando {startResult}-{endResult} de {results.length}</span>
-    <div>
-     <button type="button" disabled={safePage===1} onClick={()=>setPage(v=>Math.max(1,v-1))} aria-label="Página anterior"><ChevronLeft/></button>
-     {Array.from({length:pageCount},(_,index)=>index+1).filter(number=>number===1||number===pageCount||Math.abs(number-safePage)<=1).map((number,index,list)=><span key={number}>{index>0&&number-list[index-1]>1&&<i>…</i>}<button type="button" className={number===safePage?"is-active":""} aria-current={number===safePage?"page":undefined} onClick={()=>setPage(number)}>{number}</button></span>)}
-     <button type="button" disabled={safePage===pageCount} onClick={()=>setPage(v=>Math.min(pageCount,v+1))} aria-label="Próxima página"><ChevronRight/></button>
+  const here=encodeURIComponent(`${location.pathname}${location.search}`);
+  const signupHref=`/cadastro?redirect=${here}`;
+  const dividerAt=sort==="relevance"&&exact>0&&exact<results.length?exact-start:-1;
+
+  const setPage=(next:number)=>{
+    patch({pagina:next>1?String(next):""},true);
+    topRef.current?.scrollIntoView({block:"start"});
+  };
+  const clearFilters=()=>setParams(term?{q:term}:{},{replace:true});
+  const openProduct=(product:Product,trigger:HTMLElement)=>{lastTrigger.current=trigger;setSelectedProduct(product)};
+  const closeProduct=useCallback(()=>{setSelectedProduct(null);window.setTimeout(()=>lastTrigger.current?.focus(),0)},[]);
+  const closeFilters=useCallback(()=>setFiltersOpen(false),[]);
+
+  const shownTerm=base.corrected??term;
+  const title=term?`Resultados para “${shownTerm}”`:category!=="all"?formatCategoryLabel(category):browsing?"Todos os produtos":"Produtos filtrados";
+  const chips=([
+    activeSector&&{label:activeSector.shortLabel,clear:{setor:""}},
+    category!=="all"&&{label:formatCategoryLabel(category),clear:{categoria:""}},
+    ...selectedStores.map(id=>({label:stores.find(store=>String(store.id)===id)?.name??"Loja",clear:{lojas:selectedStores.filter(other=>other!==id).join(",")}})),
+    neighborhood!=="all"&&{label:neighborhood,clear:{bairro:""}},
+    amount(minPrice)>0&&{label:`A partir de ${brl.format(amount(minPrice))}`,clear:{min:""}},
+    amount(maxPrice)>0&&{label:`Até ${brl.format(amount(maxPrice))}`,clear:{max:""}},
+  ] as Array<{label:string;clear:Record<string,string>}|false|null|undefined>).filter(chip=>!!chip);
+
+  return <div className="pcs-page pcs-results">
+    <PublicHeader current="search"/>
+    <main id="conteudo-principal" className="pcs-wrap">
+      <nav className="pcs-chips" aria-label="Categorias">
+        <button type="button" aria-pressed={category==="all"} onClick={()=>patch({categoria:""})}>Todas</button>
+        {topCategories.map(item=><button type="button" key={item} aria-pressed={item===category} onClick={()=>patch({categoria:item===category?"":item})}>{formatCategoryLabel(item)}</button>)}
+      </nav>
+
+      <div className="pcs-results__head">
+        <div>
+          <h1 ref={topRef}>{title}</h1>
+          <p role="status">{loading&&!catalog?"Carregando os produtos…":<>
+            {intBr.format(results.length)} {results.length===1?"produto":"produtos"}
+            {base.corrected&&<>. Não achamos “{term}”, então mostramos <strong>{base.corrected}</strong>.</>}
+          </>}</p>
+        </div>
+        <div className="pcs-results__tools">
+          <button type="button" className="pcs-btn pcs-btn--quiet" aria-haspopup="dialog" onClick={()=>setFiltersOpen(true)}><SlidersHorizontal aria-hidden="true"/> Filtrar{activeFilters>0&&<b>{activeFilters}</b>}</button>
+          <label className="pcs-sort"><span className="sr-only">Ordenar por</span>
+            <select value={sort} onChange={event=>patch({ordem:event.target.value===defaultSort?"":event.target.value})}>
+              {SORT_OPTIONS.map(option=><option key={option.id} value={option.id}>{option.label}</option>)}
+            </select><ChevronDown aria-hidden="true"/>
+          </label>
+          <CatalogViewToggle value={catalogView} onChange={setCatalogView}/>
+        </div>
+      </div>
+
+      {chips.length>0&&<div className="pcs-applied" role="group" aria-label="Filtros aplicados">
+        {chips.map(chip=><button type="button" key={chip.label} aria-label={`Remover filtro ${chip.label}`} onClick={()=>patch(chip.clear)}>{chip.label} <X aria-hidden="true"/></button>)}
+        <button type="button" className="is-clear" onClick={clearFilters}>Limpar filtros</button>
+      </div>}
+
+      {matchedStores.length>0&&page===1&&<ul className="pcs-found-stores" aria-label="Lojas encontradas">
+        {matchedStores.map(store=><li key={store.id}><Link to={`/estabelecimento/${store.slug}`}><Store aria-hidden="true"/><span><strong>{readableName(store.name)}</strong><small>Ver a loja, {intBr.format(store.products)} produtos</small></span><ArrowRight aria-hidden="true"/></Link></li>)}
+      </ul>}
+
+      {loading&&!catalog?<div className="pcs-grid" data-view={catalogView} aria-busy="true">{Array.from({length:10},(_,index)=><ProductCardSkeleton key={index}/>)}</div>
+      :!catalog&&failed?<div className="pcs-nothing"><PackageSearch aria-hidden="true"/><h2>Não foi possível carregar os produtos</h2><p>Confira sua internet e tente de novo.</p><button type="button" className="pcs-btn" onClick={()=>{setLoading(true);setAttempt(value=>value+1)}}>Tentar de novo</button></div>
+      :results.length===0?<div className="pcs-nothing"><PackageSearch aria-hidden="true"/><h2>Nenhum produto encontrado</h2>
+        <p>{activeFilters?"Os filtros aplicados não deixaram nenhum produto na lista.":"Tente só o nome do produto, como “arroz” ou “sabão”, sem a marca."}</p>
+        {activeFilters>0?<button type="button" className="pcs-btn" onClick={clearFilters}>Limpar filtros</button>:<Link className="pcs-btn" to="/buscar">Ver todos os produtos</Link>}</div>
+      :<>
+        <div className="pcs-grid" data-view={catalogView}>
+          {visible.map((product,index)=><Fragment key={product.id}>
+            {index===dividerAt&&<h2 className="pcs-grid__divider">Outros produtos com “{shownTerm}”</h2>}
+            <ProductCard product={product} onOpen={openProduct} lockedTo={isGuest&&index>=FREE_PREVIEW_LIMIT?signupHref:undefined} eager={index<6}/>
+          </Fragment>)}
+        </div>
+        {lockedCount>0?<div className="pcs-gate"><LockKeyhole aria-hidden="true"/><span>Crie uma conta gratuita para ver {lockedCount===1?"mais 1 preço":`mais ${intBr.format(lockedCount)} preços`} desta busca.</span><Link className="pcs-btn" to={signupHref}>Criar conta grátis</Link><Link to={`/login?redirect=${here}`}>Já tenho conta</Link></div>
+        :pageCount>1&&<nav className="pcs-pages" aria-label="Páginas de resultados">
+          <span>{intBr.format(start+1)} a {intBr.format(Math.min(start+PAGE_SIZE,results.length))} de {intBr.format(results.length)}</span>
+          <div>
+            <button type="button" disabled={page===1} onClick={()=>setPage(page-1)} aria-label="Página anterior"><ChevronLeft aria-hidden="true"/></button>
+            {Array.from({length:pageCount},(_,index)=>index+1).filter(number=>number===1||number===pageCount||Math.abs(number-page)<=1).map((number,index,list)=><Fragment key={number}>
+              {index>0&&number-list[index-1]>1&&<i aria-hidden="true">…</i>}
+              <button type="button" aria-current={number===page?"page":undefined} aria-label={`Página ${number}`} onClick={()=>setPage(number)}>{number}</button>
+            </Fragment>)}
+            <button type="button" disabled={page===pageCount} onClick={()=>setPage(page+1)} aria-label="Próxima página"><ChevronRight aria-hidden="true"/></button>
+          </div>
+        </nav>}
+      </>}
+    </main>
+    <PublicFooter/><AppDock current="search"/>
+    <div className="search26-page pcs-dialogs">
+      {filtersOpen&&<SearchFiltersModal
+        stores={stores} sector={sector} setSector={value=>patch({setor:value,lojas:""})}
+        selectedStores={selectedStores} toggleStore={id=>patch({lojas:(selectedStores.includes(id)?selectedStores.filter(other=>other!==id):[...selectedStores,id]).join(",")})} clearStores={()=>patch({lojas:""})}
+        category={category} setCategory={value=>patch({categoria:value})} categories={categories}
+        neighborhood={neighborhood} setNeighborhood={value=>patch({bairro:value})} neighborhoods={neighborhoods}
+        minPrice={minPrice} setMinPrice={value=>patch({min:value})} maxPrice={maxPrice} setMaxPrice={value=>patch({max:value})}
+        sort={sort} setSort={value=>patch({ordem:value===defaultSort?"":value})}
+        activeFilters={activeFilters} resultCount={results.length}
+        onApply={closeFilters} onClose={closeFilters} onClearAll={clearFilters}
+      />}
+      {selectedProduct&&<ProductComparisonModal product={selectedProduct} onClose={closeProduct}/>}
     </div>
-   </nav>}
-  </>;
- })():!loading&&<div className="search26-empty"><PackageSearch/><h2>Nenhum resultado compatível</h2><p>Tente outra marca, confira a escrita ou limpe os filtros para ampliar a busca.</p><button type="button" onClick={reset}>Limpar busca e filtros</button></div>}</section>}
- </main><PublicFooter /><AppDock current="search" />{selectedProduct&&<ProductComparisonModal product={selectedProduct} onClose={closeProduct}/>}</div>}
+  </div>;
+}

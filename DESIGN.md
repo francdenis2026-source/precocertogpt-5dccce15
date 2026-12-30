@@ -46,14 +46,21 @@ avatar, CTAs, categorias e dock sem criar outra paleta local.
 Typography uses Manrope Variable as the canonical display/body family. Inter and Outfit remain
 loaded for older page-specific rules while those surfaces migrate to the shared tokens.
 
-### Home comercial (`pc26`)
+### Vitrine de compras (`pcs-`, `src/shop/`)
 
-A página inicial usa uma variação mais funcional do sistema: superfícies minerais, azul-petróleo
-como tinta principal, verde apenas para economia confirmada e amarelo como marcador pontual de
-preço. Os componentes são isolados pelo namespace `.pc26-*`, usam Manrope, raios contidos,
-sombras discretas e densidade de catálogo. O comprovante no hero funciona como evidência local,
-não como decoração. Movimento fica restrito a feedback de controles (140–180 ms), com hover
-apenas em dispositivos compatíveis e desativação completa via `prefers-reduced-motion`.
+O padrão atual do site público (dez/2026). Substitui a antiga home `pc26`. Referência: aplicativo
+de compras. Fundo cinza-claro neutro, superfícies brancas, verde da marca para ação e preço
+confirmado, amarelo só na logomarca e em alertas de preço.
+
+- `ShopHeader.tsx`: o único cabeçalho público (`PublicHeader` o renderiza). Busca sempre visível,
+  navegação secundária no computador e menu no celular. `.pcs-header__account` recebe a conta.
+- `SearchBar.tsx`: sugestões, lojas, buscas recentes e correção de digitação. Em `/buscar`, a URL
+  é o único estado (`q`, `categoria`, `ordem`, `pagina`...).
+- `src/lib/shopSearch.ts`: o único motor de busca de produtos. Produto procurado primeiro, depois
+  os que só citam o termo; cada grupo do menor para o maior preço.
+- `ProductCard.tsx` e `ProductPhoto.tsx`: o único cartão de produto. Foto quadrada, fundo branco
+  também no tema escuro, produto inteiro (`contain`). Sem foto: ícone da categoria e "Sem foto".
+- Estilos em `shop.css` (compartilhado), `home.css` e `results.css`.
 
 ## Primitives (Fase 1)
 
@@ -68,9 +75,7 @@ decorative metrics, always paired with real numbers).
 ## Global chrome
 
 `src/reference/ReferenceExperience.tsx` exports the header, footer and mobile dock used by
-every public and account-facing page: `PublicHeader` (sticky, blurred, search/theme/account/
-favorites actions, `.ref-header__actions` is a stable portal target for the authenticated
-account menu), `PublicFooter`, and `AppDock` (a five-destination bottom bar — Início, Buscar,
+every public and account-facing page: `PublicHeader` (renders `ShopHeader`, see above), `PublicFooter`, and `AppDock` (a five-destination bottom bar — Início, Buscar,
 Cesta, Lojas, Favoritos — shown only under 680px). Their styling lives in `Chrome2026.css`.
 Product-detail and store-detail pages keep a persistent mobile action bar instead of the dock,
 since a single conversion-focused CTA outperforms navigation chrome on a detail page.
