@@ -1,0 +1,42 @@
+/* Microinterações da vitrine: só CSS, só transform/opacity/clip-path.
+   Tudo dentro de no-preference; quem reduz movimento não vê nada disto. */
+@media (prefers-reduced-motion:no-preference){
+  html:root body{
+    /* Botão elástico */
+    :is(.pcs-btn,.pcs-search__go,.pcs-card__fav,.pcs-card__add){transition:transform .36s cubic-bezier(.34,1.56,.64,1),background-color .15s var(--mk-ease)}
+    :is(.pcs-btn,.pcs-search__go):active{transform:scale(.94);transition-duration:.09s}
+    .pcs-card :is(.pcs-card__fav,.pcs-card__add):active{transform:scale(.84);transition-duration:.09s}
+    .pcs-home .pcs-cats .pcs-photo{transition:transform .36s cubic-bezier(.34,1.56,.64,1),border-color .15s var(--mk-ease)}
+    .pcs-home .pcs-cats a:active .pcs-photo{transform:scale(.92);transition-duration:.09s}
+
+    /* Coração que enche e cesta que confirma */
+    .pcs-card__fav.is-on svg{animation:pcs-fill .42s var(--mk-ease)}
+    .pcs-card__add.is-on svg{animation:pcs-pop .4s cubic-bezier(.34,1.56,.64,1)}
+
+    /* Selo de preço assenta */
+    .pcs-home .pcs-card__change{animation:pcs-pop .45s .3s cubic-bezier(.34,1.56,.64,1) backwards}
+
+    /* Busca abre a partir do campo */
+    .pcs-suggest{transform-origin:50% 0;animation:pcs-open .2s var(--mk-ease)}
+
+    /* Primeiros itens sobem ao carregar */
+    .pcs-home .pcs-cats li,.pcs-home .pcs-grid>.pcs-card:nth-child(-n+12):not(.pcs-card--loading){animation:pcs-rise .42s var(--mk-ease) backwards}
+    .pcs-home :is(.pcs-cats li,.pcs-grid>.pcs-card):nth-child(2){animation-delay:.04s}
+    .pcs-home :is(.pcs-cats li,.pcs-grid>.pcs-card):nth-child(3){animation-delay:.08s}
+    .pcs-home :is(.pcs-cats li,.pcs-grid>.pcs-card):nth-child(4){animation-delay:.12s}
+    .pcs-home :is(.pcs-cats li,.pcs-grid>.pcs-card):nth-child(5){animation-delay:.16s}
+    .pcs-home :is(.pcs-cats li,.pcs-grid>.pcs-card):nth-child(n+6){animation-delay:.2s}
+
+    @media (hover:hover) and (pointer:fine){
+      .pcs-home .pcs-photo img{transition:transform .3s var(--mk-ease)}
+      .pcs-home .pcs-card:hover .pcs-photo img{transform:scale(1.05)}
+      .pcs-home .pcs-cats a:hover .pcs-photo{transform:translateY(-3px)}
+      .pcs-home .pcs-section>header>a svg{transition:transform .25s var(--mk-ease)}
+      .pcs-home .pcs-section>header>a:hover svg{transform:translateX(4px)}
+    }
+  }
+}
+@keyframes pcs-fill{0%{clip-path:inset(100% 0 0 0);transform:scale(.8)}65%{transform:scale(1.18)}100%{clip-path:inset(0);transform:none}}
+@keyframes pcs-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes pcs-open{from{opacity:0;transform:scale(.96,.92)}to{opacity:1;transform:none}}
+@keyframes pcs-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}

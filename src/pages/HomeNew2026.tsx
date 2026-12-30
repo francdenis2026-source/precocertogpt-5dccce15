@@ -18,6 +18,7 @@ import { ProductPhoto } from "../shop/ProductPhoto";
 import { ShopHeader } from "../shop/ShopHeader";
 import { useIsGuest } from "../shop/useIsGuest";
 import "../shop/home.css";
+import "../shop/motion.css";
 
 const initialCatalog = buildCatalog();
 const integer = new Intl.NumberFormat("pt-BR");
